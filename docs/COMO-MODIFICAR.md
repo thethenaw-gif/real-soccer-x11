@@ -22,6 +22,7 @@ O mapa ocupa ~280 linhas no **fim** do arquivo (função `mapaDoEstadio`), com u
 | CONFIGURAÇÃO | tudo que dá para ajustar sem mexer no resto (tempos, senhas, liga/desliga) | `CONFIG` |
 | EXTENSÕES | ganchos para scripts extras (como o `estatisticas.js`) ouvirem a partida | `onX11`, `emit`, `X11` |
 | GEOMETRIA DO MAPA | posições fixas: linhas do campo, áreas, escanteio, tiro de meta, lateral | `FIELD`, `BOX`, `CORNER`, `GOALKICK_X`, `THROW_Y` |
+| CHAT DO TIME E AFK | `t mensagem` só para o time, aviso de "pediu a bola" no chat do time, `!afk` | `teamChat`, `afk`, `trackKickTaps` |
 | AVATARES | 🚩 impedimento, 👋 pedir bola, ⚽/👟 gol, GK/❌ na pausa | `updateAvatars`, `trackKickTaps` |
 | STAMINA | segurar X por 1s e soltar = 4s de arrancada, depois 4s de cooldown (🔋 ⚡ ⏳) | `staminaTick`, `staminaAvatar` |
 | COR / PESO DA BOLA | cor da bola e força do chute (powershot) | `setBall`, `resetBall` |

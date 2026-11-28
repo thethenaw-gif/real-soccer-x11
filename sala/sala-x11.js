@@ -85,10 +85,74 @@ const CONFIG = {
     freekickCurve: Number(process.env.FREEKICK_CURVE),
     cornerCurve: Number(process.env.CORNER_CURVE),
     powershot: process.env.POWERSHOT === "true",
+    powershotMax: process.env.POWERSHOR_MAX,               // força do powershot a 100% (peso da bola; a bola normal é 1.65). ORIGINAL: 4.0 (agora -15%)
+    powershotLevelSeconds: process.env.POWERSHOT_LEVEL_SECONDS,      // tempo para carregar cada um dos 3 níveis do powershot. ORIGINAL: 1.0 (agora +10%)
+    ballRequestCooldownSeconds: process.env.BALL_REQUEST_COOLDOWN_SECONDS,
     kmhFactor: Number(process.env.KMH_FACTOR),
 
     discord: process.env.DISCORD_LINK,
     autoMessageMinutes: Number(process.env.AUTO_MESSAGE_MINUTES),
+  roomName: "Real Soccer x11 | Sala Fechada",
+  password: "trocar123",          // senha da sala (null = sem senha)
+  maxPlayers: 25,                  // 22 jogadores + reservas/espectadores
+  public: true,                    // aparece na lista de salas (com senha, só entra quem souber)
+  token: "COLE_SEU_TOKEN_AQUI",    // https://www.haxball.com/headlesstoken
+  geo: { code: "br", lat: -23.548194885253906, lon: -46.61796569824219 },   // bandeira e posição na lista de salas (centro de SP, igual às salas "TODOS JOGAM")
+  noPlayer: true,
+
+  adminPassword: "admin123",       // !admin admin123 vira admin
+  firstPlayerIsAdmin: true,        // primeiro a entrar vira admin se não houver nenhum
+
+  playersPerTeam: 11,
+  matchMinutes: 11,                // duração da partida (um tempo só, como na sala original)
+  maxAddedSeconds: 120,
+  pausesPerTeam: 3,                // pausas por time na partida
+  requireGk: true,                 // só começa com um goleiro (!gk) em cada time
+
+  offside: true,                   // impedimento a partir do meio-campo
+  offsidePauseSeconds: 3,          // pausa para mostrar as linhas do impedimento (0 = não pausa)
+  restartSeconds: 15,              // tempo para cobrar lateral/escanteio/tiro de meta/tiro livre (senão, reverte; 0 = sem limite)
+  restartWarnSeconds: 5,           // aviso no chat quando faltar esse tempo
+  penaltySeconds: 7,               // tempo para cobrar o pênalti (aparece desenhado no gramado, em cima da bola)
+  fouls: true,                     // faltas por segurar quem está com a bola
+  foulSeconds: 3,                  // segundos de contato para virar falta
+  stamina: true,                   // segurar o X e soltar dá uma arrancada (!stamina liga/desliga)
+  staminaChargeSeconds: 1,         // quanto tempo segurando o X para carregar
+  staminaSeconds: 4,               // duração da arrancada
+  staminaCooldownSeconds: 4,       // espera depois da arrancada antes de poder carregar de novo
+  staminaBoost: 0.04,              // força da arrancada (aceleração extra; o normal do boneco é ~0.12)
+  randomEvents: true,              // eventos aleatórios (ver EVENTOS ALEATÓRIOS); !eventos liga/desliga
+  superStaminaChance: 0.05,        // ⚡ super stamina: chance POR PARTIDA (0.05 = ~1 a cada 20 jogos)
+  superStaminaDuration: 25,        //    quanto tempo o evento dura (s)
+  superStaminaSeconds: 10,         //    duração da arrancada durante o evento (s)
+  rainChance: 0.02,                // 🌧️ chuva: chance POR PARTIDA (0.02 = ~1 a cada 50 jogos)
+  rainDuration: 30,                //    quanto tempo a chuva dura (s)
+  rainBallDamping: 0.983,          //    bola freia mais (normal 0.99)
+  rainPlayerDrag: 0.025,           //    força contra o movimento dos jogadores (~-20% de velocidade)
+  strongCurveChance: 0.2,          // chance de um escanteio ou tiro livre vir com "vento forte"
+  strongCurveMultiplier: 2.5,      // quanto a curva fica mais forte nesse evento
+  perfectFreekickChance: 0.15,     // chance de um tiro livre vir com a barra travada em 100%
+  penaltyPower: 0.6,               // força fixa do pênalti (medido no motor: 0.5 → goleiro defende ~50%, 0.6 → ~20%)
+  xg: true,                        // expectativa de gol (xG) em cada chute; !xg mostra o placar de xG
+  shootout: true,                  // empate no fim = disputa de pênaltis (melhores notas batem primeiro)
+  shootoutKicks: 5,                //   cobranças de cada time antes da morte súbita
+  penaltyXg: 0.75,                 // xG do pênalti (com força 0.6 o goleiro defende ~1 em 4)
+  var: true,                       // evento: o bot erra uma decisão de propósito e o VAR corrige
+  varChancePerMatch: 0.018,        //   chance POR PARTIDA de ter um VAR (0.018 ≈ 1 a cada 55 jogos)
+  varDelaySeconds: 3,              //   a decisão errada vale por esse tempo antes do VAR chamar o lance
+  varPauseSeconds: 3,              //   pausa da revisão
+  goalReplay: true,                // recria golaços (de fora da área com power no vermelho) e gols de pênalti
+  replayPauseSeconds: 3,           // pausa depois do golaço para todo mundo ver a recriação               // força fixa do pênalti (0.5 ≈ goleiro defende ~50%, medido no motor)
+  freekickCurve: 0.02,             // comba do tiro livre: andar de lado na hora do chute faz a bola curvar (0 = sem curva)
+  cornerCurve: 0.018,              // curva do escanteio na direção do gol (~17% de desvio num chute médio; 0 = sem curva)
+  powershot: true,
+  powershotMax: 3.4,               // força do powershot a 100% (peso da bola; a bola normal é 1.65). ORIGINAL: 4.0 (agora -15%)
+  powershotLevelSeconds: 1.1,      // tempo para carregar cada um dos 3 níveis do powershot. ORIGINAL: 1.0 (agora +10%)
+  ballRequestCooldownSeconds: 6,   // pedir a bola (X 2x): tempo mínimo entre um aviso e outro no chat do time. ORIGINAL: 3
+  kmhFactor: 5,                    // conversão da velocidade da bola para km/h (estética)
+
+  discord: "https://discord.gg/SEU-LINK",
+  autoMessageMinutes: 4,
 };
 
 
@@ -176,13 +240,13 @@ const CONFIG = {
   const BLOCKER = 2;                       // disco sólido em cima da bola nos primeiros 2s
   const BALL_SKIN = 26;                    // disco preso à bola (mesma cor da bola)
 
-  const BALL_INVMASS = 1.65;               // bola normal
-  const BALL_MAX_INVMASS = 4.0;            // powershot 100%
-  const THROW_INVMASS = 1.8;               // bola no lateral (igual à sala original)
-  const PLAYER_INVMASS = 0.5;
-  const PLAYER_WEIGHTLESS = 999999;        // na bola parada o corpo não empurra a bola
-  const COLOR_WHITE = 0xFFFFFF;
-  const COLOR_WAITING = 0x4A0121;          // bola escura = aguardando cobrança
+const BALL_INVMASS = 1.65;               // bola normal
+const BALL_MAX_INVMASS = CONFIG.powershotMax;   // powershot 100% (original 4.0)
+const THROW_INVMASS = 1.8;               // bola no lateral (igual à sala original)
+const PLAYER_INVMASS = 0.5;
+const PLAYER_WEIGHTLESS = 999999;        // na bola parada o corpo não empurra a bola
+const COLOR_WHITE = 0xFFFFFF;
+const COLOR_WAITING = 0x4A0121;          // bola escura = aguardando cobrança
 
   const RED = 1, BLUE = 2;
   const TEAM_NAME = { 1: "Red", 2: "Blue" };
@@ -466,26 +530,46 @@ const CONFIG = {
     S.stamina = {};
   }
 
-  // Apertar X duas vezes rápido, longe da bola = pedir a bola (👋)
-  const kickHeld = {}, lastPress = {};
-  function trackKickTaps(ball) {
-    for (const p of room.getPlayerList()) {
-      if (p.team === 0) continue;
-      const d = room.getPlayerDiscProperties(p.id);
-      if (!d) continue;
-      const held = d.damping < KICK_DAMPING_MARK;
-      if (held && !kickHeld[p.id] && !(S.flagged && S.flagged.has(p.id))) {   // impedido não pede a bola
-        const far = Math.hypot(d.x - ball.x, d.y - ball.y) > 60;
-        if (far && S.tick - (lastPress[p.id] ?? -999) < 24) {
-          showTemp(p.id, "👋", 150);
-          lastPress[p.id] = -999;
-        } else {
-          lastPress[p.id] = S.tick;
-        }
-      }
-      kickHeld[p.id] = held;
-    }
+// ===================== CHAT DO TIME E AFK =====================
+// "t mensagem" no chat: só o próprio time vê (no spec, só quem está no spec).
+const TEAM_CHAT_COLOR = { 0: 0xD0D0D0, 1: 0xFF9C8F, 2: 0x9CC2FF };
+function teamChat(team, text, sound = 1) {
+  const label = team === 0 ? "[👀 SPEC]" : `[${TEAM_ICON[team]} TIME]`;
+  for (const x of room.getPlayerList()) {
+    if (x.team === team) room.sendAnnouncement(`${label} ${text}`, x.id, TEAM_CHAT_COLOR[team], "normal", sound);
   }
+}
+
+// !afk: vai para o spec e ninguém consegue colocar no time até digitar !afk de novo
+const afk = new Set();
+const afkToggleAt = {};          // última vez que usou !afk (evita spam)
+const AFK_COOLDOWN_MS = 5000;
+
+// Apertar X duas vezes rápido, longe da bola = pedir a bola (👋), avisando no chat do time
+// (o aviso no chat sai no máximo 1 vez a cada CONFIG.ballRequestCooldownSeconds)
+const kickHeld = {}, lastPress = {}, lastAsk = {};
+function trackKickTaps(ball) {
+  for (const p of room.getPlayerList()) {
+    if (p.team === 0) continue;
+    const d = room.getPlayerDiscProperties(p.id);
+    if (!d) continue;
+    const held = d.damping < KICK_DAMPING_MARK;
+    if (held && !kickHeld[p.id] && !(S.flagged && S.flagged.has(p.id))) {   // impedido não pede a bola
+      const far = Math.hypot(d.x - ball.x, d.y - ball.y) > 60;
+      if (far && S.tick - (lastPress[p.id] ?? -999) < 24) {
+        showTemp(p.id, "👋", 150);
+        lastPress[p.id] = -999;
+        if (S.tick - (lastAsk[p.id] ?? -999) > CONFIG.ballRequestCooldownSeconds * 60) {   // não repete o aviso logo em seguida
+          lastAsk[p.id] = S.tick;
+          teamChat(p.team, `👋 ${p.name} pediu a bola!`, 0);
+        }
+      } else {
+        lastPress[p.id] = S.tick;
+      }
+    }
+    kickHeld[p.id] = held;
+  }
+}
 
   function warnMissingGk() {
     for (const t of missingGk()) {
@@ -1658,19 +1742,19 @@ const CONFIG = {
     info("[👀] Em campo ficam só o cobrador e o goleiro. Quem não está batendo espera no spec e volta na sua vez.");
   }
 
-  // Quem ainda está na sala, na ordem da fila. Quem o admin colocar no time durante a disputa entra no fim.
-  function shootoutQueue(team) {
-    const so = S.shootout;
-    for (const p of teamPlayers(team)) {
-      if (!so.roster[team].includes(p.id)) {
-        so.roster[team].push(p.id);
-        so.roster[other(team)] = so.roster[other(team)].filter((id) => id !== p.id);
-        so.order[other(team)] = so.order[other(team)].filter((o) => o.id !== p.id);
-      }
-      if (!so.order[team].some((o) => o.id === p.id)) so.order[team].push({ id: p.id, name: p.name, isGk: false, nota: 0 });
+// Quem ainda está na sala, na ordem da fila. Quem o admin colocar no time durante a disputa entra no fim.
+function shootoutQueue(team) {
+  const so = S.shootout;
+  for (const p of teamPlayers(team)) {
+    if (!so.roster[team].includes(p.id)) {
+      so.roster[team].push(p.id);
+      so.roster[other(team)] = so.roster[other(team)].filter((id) => id !== p.id);
+      so.order[other(team)] = so.order[other(team)].filter((o) => o.id !== p.id);
     }
-    return so.order[team].filter((o) => so.roster[team].includes(o.id) && room.getPlayer(o.id));
+    if (!so.order[team].some((o) => o.id === p.id)) so.order[team].push({ id: p.id, name: p.name, isGk: false, nota: 0 });
   }
+  return so.order[team].filter((o) => so.roster[team].includes(o.id) && room.getPlayer(o.id) && !afk.has(o.id));
+}
 
   // Deixa em campo só quem participa da cobrança; o resto vai para o spec
   function shootoutLineup(taker, team, keeper) {
@@ -1685,16 +1769,16 @@ const CONFIG = {
     }
   }
 
-  // Fim da disputa: todo mundo volta para o seu time
-  function shootoutRestoreTeams() {
-    const so = S.shootout;
-    for (const t of [RED, BLUE]) {
-      for (const id of so.roster[t]) {
-        const p = room.getPlayer(id);
-        if (p && p.team !== t) room.setPlayerTeam(id, t);
-      }
+// Fim da disputa: todo mundo volta para o seu time
+function shootoutRestoreTeams() {
+  const so = S.shootout;
+  for (const t of [RED, BLUE]) {
+    for (const id of so.roster[t]) {
+      const p = room.getPlayer(id);
+      if (p && p.team !== t && !afk.has(id)) room.setPlayerTeam(id, t);
     }
   }
+}
 
   function nextShootoutKick() {
     const so = S.shootout;
@@ -1887,23 +1971,29 @@ const CONFIG = {
     }
   }
 
-  room.onPlayerLeave = (p) => {
-    admins.delete(p.id);
-    for (const t of [RED, BLUE]) if (gk[t] === p.id) gkLeft(t, p.name);
-  };
+room.onPlayerLeave = (p) => {
+  admins.delete(p.id);
+  afk.delete(p.id);
+  for (const t of [RED, BLUE]) if (gk[t] === p.id) gkLeft(t, p.name);
+};
 
-  room.onPlayerTeamChange = (p) => {
-    if (S.shootout) return;      // disputa de pênaltis: o script troca os times sozinho (ver shootoutLineup)
-    for (const t of [RED, BLUE]) if (gk[t] === p.id && p.team !== t) gkLeft(t, p.name);
-    if (p.team !== 0 && teamPlayers(p.team).length > CONFIG.playersPerTeam) {
-      room.setPlayerTeam(p.id, 0);
-      err(`O ${TEAM_NAME[p.team]} já tem ${CONFIG.playersPerTeam} jogadores.`, null);
-      return;
-    }
-    if (p.team !== 0 && S.restart && S.restart.kind !== "throw") {
-      room.setPlayerDiscProperties(p.id, { invMass: PLAYER_WEIGHTLESS });
-    }
-  };
+room.onPlayerTeamChange = (p) => {
+  if (afk.has(p.id) && p.team !== 0) {   // AFK não entra em time
+    room.setPlayerTeam(p.id, 0);
+    err(`${p.name} está AFK. Ele precisa digitar !afk para voltar.`, null);
+    return;
+  }
+  if (S.shootout) return;      // disputa de pênaltis: o script troca os times sozinho (ver shootoutLineup)
+  for (const t of [RED, BLUE]) if (gk[t] === p.id && p.team !== t) gkLeft(t, p.name);
+  if (p.team !== 0 && teamPlayers(p.team).length > CONFIG.playersPerTeam) {
+    room.setPlayerTeam(p.id, 0);
+    err(`O ${TEAM_NAME[p.team]} já tem ${CONFIG.playersPerTeam} jogadores.`, null);
+    return;
+  }
+  if (p.team !== 0 && S.restart && S.restart.kind !== "throw") {
+    room.setPlayerDiscProperties(p.id, { invMass: PLAYER_WEIGHTLESS });
+  }
+};
 
   room.onGameStart = () => {
     S = freshState();
@@ -2127,52 +2217,52 @@ const CONFIG = {
     if (S.lastPlay && (t >= S.lastPlayDeadline || S.restart)) endMatch();
   };
 
-  // Powershot: quem fica com a bola sem disputa carrega até 3 níveis (33/66/100%).
-  // A bola muda de cor (branca > verde > amarela > vermelha) e fica mais "leve",
-  // então o próximo chute sai mais forte.
-  const LEVEL_TICKS = 60;      // 1s por nível
-  const CHARGE_STEP = 1 / 75;  // velocidade de transição entre níveis
-  function trackTouches(ball) {
-    let closest = null, closestDist = Infinity, contested = false;
-    for (const p of room.getPlayerList()) {
-      if (p.team === 0 || !p.position) continue;
-      const d = room.getPlayerDiscProperties(p.id);
-      const dist = Math.hypot(d.x - ball.x, d.y - ball.y) - d.radius - ball.radius;
-      if (dist >= 4 && S.lastKick.id === p.id) S.lastKick.id = null;   // desgrudou da bola depois do chute
-      if (dist < 4) {
-        stopCurve(p.id);
-        if (checkOffside(p, false)) return;
-        registerTouch(p);
-        if (S.exemptPasser != null && S.exemptPasser !== p.id) S.exemptPasser = null;
-        // Toque com o corpo também é "jogar a bola": atualiza a foto do impedimento
-        // (menos logo depois do próprio chute, que já tirou a foto certa)
-        const justKicked = S.lastKick.id === p.id;
-        if (!justKicked && (!S.offsideSet || S.offsideSet.team === p.team)) recordOffside(p);
-      }
-      if (dist < 10) {
-        if (closest && closest.team !== p.team) contested = true;
-        if (dist < closestDist) { closest = p; closestDist = dist; }
-      }
+// Powershot: quem fica com a bola sem disputa carrega até 3 níveis (33/66/100%).
+// A bola muda de cor (branca > verde > amarela > vermelha) e fica mais "leve",
+// então o próximo chute sai mais forte.
+const LEVEL_TICKS = Math.round(CONFIG.powershotLevelSeconds * 60);   // frames por nível (original 60 = 1 s)
+const CHARGE_STEP = 1 / (75 * CONFIG.powershotLevelSeconds);          // velocidade de transição entre níveis (original 1/75)
+function trackTouches(ball) {
+  let closest = null, closestDist = Infinity, contested = false;
+  for (const p of room.getPlayerList()) {
+    if (p.team === 0 || !p.position) continue;
+    const d = room.getPlayerDiscProperties(p.id);
+    const dist = Math.hypot(d.x - ball.x, d.y - ball.y) - d.radius - ball.radius;
+    if (dist >= 4 && S.lastKick.id === p.id) S.lastKick.id = null;   // desgrudou da bola depois do chute
+    if (dist < 4) {
+      stopCurve(p.id);
+      if (checkOffside(p, false)) return;
+      registerTouch(p);
+      if (S.exemptPasser != null && S.exemptPasser !== p.id) S.exemptPasser = null;
+      // Toque com o corpo também é "jogar a bola": atualiza a foto do impedimento
+      // (menos logo depois do próprio chute, que já tirou a foto certa)
+      const justKicked = S.lastKick.id === p.id;
+      if (!justKicked && (!S.offsideSet || S.offsideSet.team === p.team)) recordOffside(p);
     }
-    if (!CONFIG.powershot) return;
-    if (closest && !contested) {
-      if (S.holder === closest.id) S.holdTicks++;
-      else { S.holder = closest.id; S.holdTicks = 0; S.charge = 0; }
-      const target = Math.min(3, Math.floor(S.holdTicks / LEVEL_TICKS)) / 3;
-      if (S.charge < target) S.charge = Math.min(target, S.charge + CHARGE_STEP);
-    } else {
-      S.holder = null; S.holdTicks = 0; S.charge = 0;
+    if (dist < 10) {
+      if (closest && closest.team !== p.team) contested = true;
+      if (dist < closestDist) { closest = p; closestDist = dist; }
     }
-    setBall(BALL_INVMASS + (BALL_MAX_INVMASS - BALL_INVMASS) * S.charge, powerColor(S.charge));
   }
+  if (!CONFIG.powershot) return;
+  if (closest && !contested) {
+    if (S.holder === closest.id) S.holdTicks++;
+    else { S.holder = closest.id; S.holdTicks = 0; S.charge = 0; }
+    const target = Math.min(3, Math.floor(S.holdTicks / LEVEL_TICKS)) / 3;
+    if (S.charge < target) S.charge = Math.min(target, S.charge + CHARGE_STEP);
+  } else {
+    S.holder = null; S.holdTicks = 0; S.charge = 0;
+  }
+  setBall(BALL_INVMASS + (BALL_MAX_INVMASS - BALL_INVMASS) * S.charge, powerColor(S.charge));
+}
 
-  // ===================== COMANDOS =====================
-  const COMMANDS = {
-    ajuda(p) {
-      info("Comandos: !gk  !p (pausar; pausado, os 2 goleiros dão !p para voltar)  !up  !lado  !centro  !placar  !xg", p.id);
-      if (isAdmin(p)) info("Admin: !penalti  !evento chuva/stamina/vento/perfeita/var/fim  !stamina on/off  !eventos on/off  !faltas on/off  !impedimento on/off  !powershot on/off  !duracao <min>  !reiniciar  (tecla P despausa)", p.id);
-    },
-    help(p) { COMMANDS.ajuda(p); },
+// ===================== COMANDOS =====================
+const COMMANDS = {
+  ajuda(p) {
+    info("Comandos: !gk  !p (pausar; pausado, os 2 goleiros dão !p para voltar)  !up  !lado  !centro  !placar  !xg  !afk  !afks  |  t <mensagem> = chat do time", p.id);
+    if (isAdmin(p)) info("Admin: !penalti  !evento chuva/stamina/vento/perfeita/var/fim  !stamina on/off  !eventos on/off  !faltas on/off  !impedimento on/off  !powershot on/off  !duracao <min>  !reiniciar  (tecla P despausa)", p.id);
+  },
+  help(p) { COMMANDS.ajuda(p); },
 
     gk(p) {
       if (S.shootout) return err("Na disputa de pênaltis não dá para trocar o goleiro.", p.id);
@@ -2216,6 +2306,23 @@ const CONFIG = {
       info(`Red ${sc.red} x ${sc.blue} Blue — ${fmtTime(sc.time)} de ${CONFIG.matchMinutes}:00`, p.id);
     },
     tempo(p) { COMMANDS.placar(p); },
+
+  afk(p) {
+    const now = Date.now();
+    if (now - (afkToggleAt[p.id] || 0) < AFK_COOLDOWN_MS) return err("Espere alguns segundos para usar !afk de novo.", p.id);
+    afkToggleAt[p.id] = now;
+    if (afk.has(p.id)) {
+      afk.delete(p.id);
+      return info(`[✅] ${p.name} voltou do AFK.`);
+    }
+    afk.add(p.id);
+    if (p.team !== 0) room.setPlayerTeam(p.id, 0);
+    info(`[💤] ${p.name} está AFK. Digite !afk de novo para voltar.`);
+  },
+  afks(p) {
+    const names = room.getPlayerList().filter((x) => afk.has(x.id)).map((x) => x.name);
+    info(names.length ? `[💤] AFK: ${names.join(", ")}` : "[💤] Ninguém AFK.", p.id);
+  },
 
 
     admin(p, args) {
@@ -2347,31 +2454,39 @@ const CONFIG = {
     if (r.bar) showPowerBar(r.x, y);
   }
 
-  room.onPlayerChat = (p, msg) => {
-    if (!msg.startsWith("!")) return true;
-    const [cmd, ...args] = msg.slice(1).trim().split(/\s+/);
-    const fn = COMMANDS[cmd.toLowerCase()];
-    if (fn) fn(p, args);
-    else err("Comando desconhecido. Use !ajuda", p.id);
-    return false; // comandos não aparecem no chat
-  };
+room.onPlayerChat = (p, msg) => {
+  const tm = msg.match(/^t\s+(.+)$/is);
+  if (tm) {                        // chat do time
+    const text = tm[1].trim();
+    if (text) teamChat(p.team, `${p.name}: ${text}`);
+    return false;
+  }
+  if (!msg.startsWith("!")) return true;
+  const [cmd, ...args] = msg.slice(1).trim().split(/\s+/);
+  const fn = COMMANDS[cmd.toLowerCase()];
+  if (fn) fn(p, args);
+  else err("Comando desconhecido. Use !ajuda", p.id);
+  return false; // comandos não aparecem no chat
+};
 
-  // ===================== MENSAGENS AUTOMÁTICAS =====================
-  const AUTO_MESSAGES = [
-    `[💗] Discord: ${CONFIG.discord}`,
-    "[🐐] Quanto mais tempo você conduz a bola, mais forte o chute: POWERSHOT de até 3 níveis.",
-    "[🐐] No x11 o impedimento vale a partir do meio-campo. Não há impedimento em lateral, escanteio e tiro de meta.",
-    "[🐐] Lateral: dá para mexer a bola dentro do círculo, mas tem que chutar para dentro. Se sair do círculo ou passar da linha sem chute, o lateral é revertido.",
-    "[🐐] Escanteio, tiro de meta e tiro livre: chute com o ponto no alto da barra para ter mais força. Ande de lado na hora do chute para a bola curvar (no tiro livre a curva é forte: dá para contornar a barreira).",
-    `[🐐] Falta: segurar quem está com a bola (sem tocar na bola) por ${CONFIG.foulSeconds} segundos. Dentro da área é pênalti.`,
-    `[🐐] Cobranças: ${CONFIG.restartSeconds}s para cobrar (pênalti: ${CONFIG.penaltySeconds}s, com o tempo no gramado), senão é revertida para o outro time.`,
-    `[🐐] Stamina: segure o X por ${CONFIG.staminaChargeSeconds}s (🔋) e solte para ganhar ${CONFIG.staminaSeconds}s de arrancada (⚡). Depois, ${CONFIG.staminaCooldownSeconds}s de descanso (⏳).`,
-    "[🐐] Cada time tem até 3 pausas com !p. Para voltar, os dois goleiros digitam !p.",
-  ];
-  let autoIdx = 0;
-  setInterval(() => {
-    info(AUTO_MESSAGES[autoIdx++ % AUTO_MESSAGES.length]);
-  }, CONFIG.autoMessageMinutes * 60 * 1000);
+// ===================== MENSAGENS AUTOMÁTICAS =====================
+const AUTO_MESSAGES = [
+  `[💗] Discord: ${CONFIG.discord}`,
+  "[🐐] Quanto mais tempo você conduz a bola, mais forte o chute: POWERSHOT de até 3 níveis.",
+  "[🐐] No x11 o impedimento vale a partir do meio-campo. Não há impedimento em lateral, escanteio e tiro de meta.",
+  "[🐐] Lateral: dá para mexer a bola dentro do círculo, mas tem que chutar para dentro. Se sair do círculo ou passar da linha sem chute, o lateral é revertido.",
+  "[🐐] Escanteio, tiro de meta e tiro livre: chute com o ponto no alto da barra para ter mais força. Ande de lado na hora do chute para a bola curvar (no tiro livre a curva é forte: dá para contornar a barreira).",
+  `[🐐] Falta: segurar quem está com a bola (sem tocar na bola) por ${CONFIG.foulSeconds} segundos. Dentro da área é pênalti.`,
+  `[🐐] Cobranças: ${CONFIG.restartSeconds}s para cobrar (pênalti: ${CONFIG.penaltySeconds}s, com o tempo no gramado), senão é revertida para o outro time.`,
+  `[🐐] Stamina: segure o X por ${CONFIG.staminaChargeSeconds}s (🔋) e solte para ganhar ${CONFIG.staminaSeconds}s de arrancada (⚡). Depois, ${CONFIG.staminaCooldownSeconds}s de descanso (⏳).`,
+  "[🐐] Cada time tem até 3 pausas com !p. Para voltar, os dois goleiros digitam !p.",
+  "[💬] Chat do time: escreva t antes da mensagem (ex.: t toca no meio). Só o seu time vê. Apertar X 2x rápido pede a bola e avisa o time.",
+  "[💤] Vai sair um pouco? Digite !afk (ninguém te coloca no time até você digitar !afk de novo).",
+];
+let autoIdx = 0;
+setInterval(() => {
+  info(AUTO_MESSAGES[autoIdx++ % AUTO_MESSAGES.length]);
+}, CONFIG.autoMessageMinutes * 60 * 1000);
 
   // ===================== MAPA (HaxEleven RSx11) =====================
   // Um item por linha. Os índices dos discos importam: 0 = bola, 1 = círculo da bola parada,
