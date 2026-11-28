@@ -85,7 +85,7 @@ const CONFIG = {
     freekickCurve: Number(process.env.FREEKICK_CURVE),
     cornerCurve: Number(process.env.CORNER_CURVE),
     powershot: process.env.POWERSHOT === "true",
-    powershotMax: process.env.POWERSHOR_MAX,               // força do powershot a 100% (peso da bola; a bola normal é 1.65). ORIGINAL: 4.0 (agora -15%)
+    powershotMax: process.env.POWERSHOT_MAX,               // força do powershot a 100% (peso da bola; a bola normal é 1.65). ORIGINAL: 4.0 (agora -15%)
     powershotLevelSeconds: process.env.POWERSHOT_LEVEL_SECONDS,      // tempo para carregar cada um dos 3 níveis do powershot. ORIGINAL: 1.0 (agora +10%)
     ballRequestCooldownSeconds: process.env.BALL_REQUEST_COOLDOWN_SECONDS,
     kmhFactor: Number(process.env.KMH_FACTOR),
