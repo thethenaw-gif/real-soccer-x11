@@ -92,67 +92,6 @@ const CONFIG = {
 
     discord: process.env.DISCORD_LINK,
     autoMessageMinutes: Number(process.env.AUTO_MESSAGE_MINUTES),
-  roomName: "Real Soccer x11 | Sala Fechada",
-  password: "trocar123",          // senha da sala (null = sem senha)
-  maxPlayers: 25,                  // 22 jogadores + reservas/espectadores
-  public: true,                    // aparece na lista de salas (com senha, só entra quem souber)
-  token: "COLE_SEU_TOKEN_AQUI",    // https://www.haxball.com/headlesstoken
-  geo: { code: "br", lat: -23.548194885253906, lon: -46.61796569824219 },   // bandeira e posição na lista de salas (centro de SP, igual às salas "TODOS JOGAM")
-  noPlayer: true,
-
-  adminPassword: "admin123",       // !admin admin123 vira admin
-  firstPlayerIsAdmin: true,        // primeiro a entrar vira admin se não houver nenhum
-
-  playersPerTeam: 11,
-  matchMinutes: 11,                // duração da partida (um tempo só, como na sala original)
-  maxAddedSeconds: 120,
-  pausesPerTeam: 3,                // pausas por time na partida
-  requireGk: true,                 // só começa com um goleiro (!gk) em cada time
-
-  offside: true,                   // impedimento a partir do meio-campo
-  offsidePauseSeconds: 3,          // pausa para mostrar as linhas do impedimento (0 = não pausa)
-  restartSeconds: 15,              // tempo para cobrar lateral/escanteio/tiro de meta/tiro livre (senão, reverte; 0 = sem limite)
-  restartWarnSeconds: 5,           // aviso no chat quando faltar esse tempo
-  penaltySeconds: 7,               // tempo para cobrar o pênalti (aparece desenhado no gramado, em cima da bola)
-  fouls: true,                     // faltas por segurar quem está com a bola
-  foulSeconds: 3,                  // segundos de contato para virar falta
-  stamina: true,                   // segurar o X e soltar dá uma arrancada (!stamina liga/desliga)
-  staminaChargeSeconds: 1,         // quanto tempo segurando o X para carregar
-  staminaSeconds: 4,               // duração da arrancada
-  staminaCooldownSeconds: 4,       // espera depois da arrancada antes de poder carregar de novo
-  staminaBoost: 0.04,              // força da arrancada (aceleração extra; o normal do boneco é ~0.12)
-  randomEvents: true,              // eventos aleatórios (ver EVENTOS ALEATÓRIOS); !eventos liga/desliga
-  superStaminaChance: 0.05,        // ⚡ super stamina: chance POR PARTIDA (0.05 = ~1 a cada 20 jogos)
-  superStaminaDuration: 25,        //    quanto tempo o evento dura (s)
-  superStaminaSeconds: 10,         //    duração da arrancada durante o evento (s)
-  rainChance: 0.02,                // 🌧️ chuva: chance POR PARTIDA (0.02 = ~1 a cada 50 jogos)
-  rainDuration: 30,                //    quanto tempo a chuva dura (s)
-  rainBallDamping: 0.983,          //    bola freia mais (normal 0.99)
-  rainPlayerDrag: 0.025,           //    força contra o movimento dos jogadores (~-20% de velocidade)
-  strongCurveChance: 0.2,          // chance de um escanteio ou tiro livre vir com "vento forte"
-  strongCurveMultiplier: 2.5,      // quanto a curva fica mais forte nesse evento
-  perfectFreekickChance: 0.15,     // chance de um tiro livre vir com a barra travada em 100%
-  penaltyPower: 0.6,               // força fixa do pênalti (medido no motor: 0.5 → goleiro defende ~50%, 0.6 → ~20%)
-  xg: true,                        // expectativa de gol (xG) em cada chute; !xg mostra o placar de xG
-  shootout: true,                  // empate no fim = disputa de pênaltis (melhores notas batem primeiro)
-  shootoutKicks: 5,                //   cobranças de cada time antes da morte súbita
-  penaltyXg: 0.75,                 // xG do pênalti (com força 0.6 o goleiro defende ~1 em 4)
-  var: true,                       // evento: o bot erra uma decisão de propósito e o VAR corrige
-  varChancePerMatch: 0.018,        //   chance POR PARTIDA de ter um VAR (0.018 ≈ 1 a cada 55 jogos)
-  varDelaySeconds: 3,              //   a decisão errada vale por esse tempo antes do VAR chamar o lance
-  varPauseSeconds: 3,              //   pausa da revisão
-  goalReplay: true,                // recria golaços (de fora da área com power no vermelho) e gols de pênalti
-  replayPauseSeconds: 3,           // pausa depois do golaço para todo mundo ver a recriação               // força fixa do pênalti (0.5 ≈ goleiro defende ~50%, medido no motor)
-  freekickCurve: 0.02,             // comba do tiro livre: andar de lado na hora do chute faz a bola curvar (0 = sem curva)
-  cornerCurve: 0.018,              // curva do escanteio na direção do gol (~17% de desvio num chute médio; 0 = sem curva)
-  powershot: true,
-  powershotMax: 3.4,               // força do powershot a 100% (peso da bola; a bola normal é 1.65). ORIGINAL: 4.0 (agora -15%)
-  powershotLevelSeconds: 1.1,      // tempo para carregar cada um dos 3 níveis do powershot. ORIGINAL: 1.0 (agora +10%)
-  ballRequestCooldownSeconds: 6,   // pedir a bola (X 2x): tempo mínimo entre um aviso e outro no chat do time. ORIGINAL: 3
-  kmhFactor: 5,                    // conversão da velocidade da bola para km/h (estética)
-
-  discord: "https://discord.gg/SEU-LINK",
-  autoMessageMinutes: 4,
 };
 
 
