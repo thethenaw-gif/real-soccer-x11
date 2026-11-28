@@ -11,10 +11,11 @@
  * arquivo. É opcional; o gerador (gerador/index.html) já junta os dois.
  */
 const HaxballJS = require("haxball.js").default;
+const nodeDatachannel = require("node-datachannel/polyfill");
 require('dotenv').config()
 
 // ===================== CONFIGURAÇÃO =====================
-HaxballJS().then((HBInit) => {
+HaxballJS({webrtc: nodeDatachannel}).then((HBInit) => {
 
 
 const CONFIG = {
