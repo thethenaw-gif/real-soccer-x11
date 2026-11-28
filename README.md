@@ -29,6 +29,8 @@ Sala de Haxball **real soccer 11 contra 11** para o Headless Host, no mapa HaxEl
   - super stamina;
   - chuva;
   - VAR: o bot erra uma decisão de propósito e o VAR corrige.
+- **Chat do time:** `t mensagem` só o seu time vê. Pedir a bola (X duas vezes rápido) avisa o time.
+- **`!afk`:** vai para o spec e ninguém te coloca no time até você digitar `!afk` de novo.
 - **Goleiros:** a partida começa sozinha quando os dois times têm goleiro (`!gk`) e pausa se um goleiro sair.
 - **Estatísticas** (extensão opcional):
   - passes, desarmes, defesas, km corridos e o craque da partida;
@@ -73,6 +75,8 @@ Sala de Haxball **real soccer 11 contra 11** para o Headless Host, no mapa HaxEl
 | `!p` | pausa (3 por time). Com o jogo pausado, os dois goleiros digitam `!p` para voltar |
 | `!lado` / `!centro` | posição do tiro de meta (goleiro) |
 | `!placar`, `!xg` | placar e xG da partida |
+| `t <mensagem>` | chat do time (só o seu time vê; no spec, só o spec) |
+| `!afk` / `!afks` | entra/sai do AFK / lista quem está AFK |
 | `!stats` | seus números na partida (com a extensão de estatísticas) |
 | `!admin <senha>` | vira admin |
 | `!ajuda` | lista tudo, inclusive os comandos de admin |
