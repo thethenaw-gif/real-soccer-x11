@@ -1,0 +1,9 @@
+{
+  "token": "TOKEN_DO_BOT",
+  "servidor": "ID_DO_SERVIDOR",
+  "canalSumulas": "ID_DO_CANAL_ONDE_A_SALA_MANDA_AS_SUMULAS",
+  "webhookId": "",
+  "canalPremiacao": "",
+  "cargoCraqueDaSemana": "",
+  "minJogos": 3
+}

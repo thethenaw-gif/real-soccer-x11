@@ -1,0 +1,7 @@
+{
+  "name": "bots-teste-x11",
+  "version": "1.0.0",
+  "description": "Bots de teste para a sala x11",
+  "main": "bots.js",
+  "dependencies": { "node-haxball": "^2.3.1" }
+}

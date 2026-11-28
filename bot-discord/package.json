@@ -1,0 +1,9 @@
+{
+  "name": "bot-x11",
+  "version": "1.0.0",
+  "description": "Estatísticas e premiação da sala Real Soccer x11",
+  "main": "bot.js",
+  "scripts": { "start": "node bot.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "discord.js": "^14.16.3" }
+}
