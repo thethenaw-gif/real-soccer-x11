@@ -1,9 +1,37 @@
 {
   "token": "TOKEN_DO_BOT",
-  "servidor": "ID_DO_SERVIDOR",
+  "servidor": "ID_DO_SERVIDOR_CENTRAL",
+  "servidorPublico": "",
   "canalSumulas": "ID_DO_CANAL_ONDE_A_SALA_MANDA_AS_SUMULAS",
   "webhookId": "",
   "canalPremiacao": "",
   "cargoCraqueDaSemana": "",
-  "minJogos": 3
+  "minJogos": 3,
+
+  "canalPedacos": "",
+  "webhookPedacos": "",
+  "canalReplays": "ID_DO_CANAL_DE_REPLAYS",
+  "webhookReplays": "",
+  "canalGols": "ID_DO_CANAL_OU_URL_DO_WEBHOOK_DOS_GOLS",
+  "canalGifs": "ID_DO_CANAL_OU_URL_DO_WEBHOOK_DOS_GIFS",
+  "repassarReplays": "",
+  "repassarSumulas": "",
+  "gifs": {
+    "golsAutomaticos": true,
+    "formatoGol": "mp4",
+    "formatoGif": "gif",
+    "segundosAntesDoGol": 6,
+    "segundosDepoisDoGol": 3,
+    "videoSegundosAntesDoGol": 8,
+    "videoSegundosDepoisDoGol": 7,
+    "marcaDagua": "",
+    "estiloPlacar": "novo",
+    "tamanhoPlacar": 0.2,
+    "tamanhoFaixa": 1,
+    "corFaixa": "claro",
+    "animacaoGol": true,
+    "alturaVideo": 1080,
+    "fpsVideo": 60,
+    "limiteMB": 9.5
+  }
 }

@@ -1,0 +1,15 @@
+node_modules/
+package-lock.json
+
+# Bot do Discord: token e banco de dados (nunca suba esses arquivos)
+bot-discord/config.json
+bot-discord/dados.json
+bot-discord/dados.json.tmp
+
+# Replays
+*.hbr2
+
+# GIFs: texturas baixadas do site do HaxBall e GIFs de teste (não suba)
+bot-discord/clipes/cache/
+bot-discord/gifs-teste/
+bot-discord/pedacos/

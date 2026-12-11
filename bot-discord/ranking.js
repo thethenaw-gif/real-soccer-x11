@@ -54,7 +54,7 @@ const chaveDaSemana = (ms) => new Date(inicioDaSemana(ms) + 12 * 3600 * 1000).to
 // ---------- Somar ----------
 const CAMPOS = ["goals", "assists", "ownGoals", "shots", "onTarget", "xg", "passes", "passesOk", "keyPasses",
   "tackles", "interceptions", "blocks", "saves", "conceded", "fouls", "fouled", "penaltiesWon", "offsides",
-  "sprints", "touches", "km", "seconds"];
+  "sprints", "touches", "km", "seconds", "yellow", "red"];
 
 // db: { partidas: { id: súmula }, vinculos: { auth: discordId } }
 function somar(db, faixa) {
@@ -158,7 +158,7 @@ function ficha(t) {
     `🎯 ${t.passesOk}/${t.passes} passes (${num(t.precisao * 100)}%) · 🔑 ${t.keyPasses} decisivos`,
     `🛡️ ${t.tackles} desarmes · ${t.interceptions} interceptações · ${t.blocks} bloqueios`,
     `🏃 ${num(t.km, 1)} km (${num(t.jogos ? t.km / t.jogos : 0, 2)} por jogo) · ⚡ ${t.sprints} arrancadas`,
-    `🚨 ${t.fouls} faltas cometidas · ${t.fouled} sofridas · 🚩 ${t.offsides} impedimentos`,
+    `🚨 ${t.fouls} faltas cometidas · ${t.fouled} sofridas · 🚩 ${t.offsides} impedimentos · 🟨 ${t.yellow} · 🟥 ${t.red}`,
   ];
   if (t.jogosGoleiro) {
     linhas.push(`🧤 Goleiro em ${t.jogosGoleiro} jogos · ${t.saves} defesas · ${t.conceded} gols sofridos · 🧱 ${t.semSofrer} sem sofrer`);

@@ -1,9 +1,14 @@
 {
   "name": "bot-x11",
-  "version": "1.0.0",
-  "description": "Estatísticas e premiação da sala Real Soccer x11",
+  "version": "1.1.0",
+  "description": "Estatísticas, premiação e GIFs dos lances da sala Real Soccer x11",
   "main": "bot.js",
-  "scripts": { "start": "node bot.js" },
+  "scripts": { "start": "node bot.js", "testar-gif": "node clipes/testar.js" },
   "engines": { "node": ">=18" },
-  "dependencies": { "discord.js": "^14.16.3" }
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "discord.js": "^14.16.3",
+    "node-haxball": "^2.3.1"
+  },
+  "optionalDependencies": { "ffmpeg-static": "^5.2.0", "gifsicle": "^7.0.1" }
 }
