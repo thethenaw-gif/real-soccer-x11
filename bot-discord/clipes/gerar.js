@@ -136,9 +136,13 @@ async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualid
         r.moverCamera();
         if ((f - de) % passo) continue;
         const inicioDesenho = perfil && performance.now();
-        const quadro = r.desenhar(1 / fps, gol ? { info: gol.info, t: (f - gol.frame) / 60 } : null).data();
+        const canvas = r.desenhar(1 / fps, gol ? { info: gol.info, t: (f - gol.frame) / 60 } : null, perfil);
+        const inicioPixels = perfil && performance.now();
+        const quadro = canvas.data();
         if (perfil) {
-          perfil.desenhoMs += performance.now() - inicioDesenho;
+          const fim = performance.now();
+          perfil.pixelsMs += fim - inicioPixels;
+          perfil.desenhoMs += fim - inicioDesenho;
           perfil.framesEnviados++;
         }
         if (!stdin.write(quadro)) await once(stdin, "drain");
@@ -273,7 +277,7 @@ async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null) {
     const video = path.join(pasta, `lance-${i + 1}.mp4`), gif = path.join(pasta, `lance-${i + 1}.gif`);
     const bruto = path.join(pasta, `bruto-${i + 1}.mp4`);
     const perfil = medir ? { formato, indice: p.indice ?? i, framesEnviados: 0, tentativas: 0, fallbackMp4: false,
-      desenhoMs: 0, renderComEncoderMs: 0, conversaoMs: 0, bytesGif: 0, bytesMp4: 0, sucesso: false } : null;
+      campoMs: 0, placarMs: 0, faixaMs: 0, pixelsMs: 0, desenhoMs: 0, renderComEncoderMs: 0, conversaoMs: 0, bytesGif: 0, bytesMp4: 0, sucesso: false } : null;
     try {
       const fps = formato === "gif" ? 30 : (config.fpsVideo === 30 ? 30 : 60);
       const gol = p.tipo === "gol" && config.animacaoGol !== false ? { info: p, frame: p.frame } : null;

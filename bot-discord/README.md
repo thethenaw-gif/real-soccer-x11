@@ -32,6 +32,9 @@ Para medir uma partida na VPS, adicione `"perfil": true` dentro de `gifs` no
 O perfil vem desligado. A linha `[perfil-replay]` registra o tempo para mapear a
 gravação. Cada `[perfil-clipe]` registra quadros enviados, tentativas de qualidade,
 bytes finais e se o MP4 direto exigiu nova renderização. Os tempos são de relógio.
+`campoMs`, `placarMs` (inclui marca d’água), `faixaMs` e `pixelsMs` detalham o tempo
+acumulado de cada parte nos quadros enviados. Canvas pode executar desenho pendente
+durante a extração de pixels. Esses tempos já estão incluídos em `desenhoMs`.
 `desenhoMs` mede desenho e extração dos pixels dos quadros de saída e está incluído
 em `renderComEncoderMs`, que também abrange a simulação, a câmera e a espera pelo
 FFmpeg. `conversaoMs` mede as conversões posteriores. Em caso de erro, as etapas

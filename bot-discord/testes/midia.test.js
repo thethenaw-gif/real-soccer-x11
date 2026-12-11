@@ -256,6 +256,8 @@ test("perfil mede uma renderização direta", async (t) => {
   assert.equal(m.tentativas, 1);
   assert.equal(m.fallbackMp4, false);
   assert.ok(m.desenhoMs > 0 && m.desenhoMs <= m.renderComEncoderMs);
+  for (const etapa of ["campoMs", "placarMs", "faixaMs", "pixelsMs"]) assert.ok(m[etapa] > 0, etapa);
+  assert.ok(m.campoMs + m.placarMs + m.faixaMs + m.pixelsMs <= m.desenhoMs);
   assert.equal(m.conversaoMs, 0);
 });
 
