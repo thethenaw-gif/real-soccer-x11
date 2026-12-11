@@ -20,7 +20,7 @@ até 24. Para tirar todos os bots, aperte **Ctrl+C**.
 
 ## Como eles se comportam
 
-- Entram um a cada 2,5 s, como espectadores. Arraste os bots para os times.
+- Entram um a cada 4 s, como espectadores. Quem não conseguir entrar tenta de novo até 4 vezes. Arraste os bots para os times.
 - O primeiro bot de cada time digita `!gk` e vira goleiro.
 - Em cada time, os 2 mais perto da bola vão nela e chutam para o gol. Os outros mantêm uma formação 4-4-2.
 - Na disputa de pênaltis, o bot sozinho no campo adversário é o cobrador.

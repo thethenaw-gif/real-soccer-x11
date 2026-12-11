@@ -14,7 +14,8 @@ const arg = process.argv[2] || "";
 const ROOM_ID = (arg.match(/[?&]c=([\w-]+)/) || [null, arg])[1];
 const PASSWORD = process.argv[3] && process.argv[3] !== "-" ? process.argv[3] : undefined;
 const COUNT = Math.min(parseInt(process.argv[4], 10) || 20, 24);
-const JOIN_EVERY_MS = 2500;      // um bot a cada 2,5 s (entrar todos de uma vez derruba a conexão)
+const JOIN_EVERY_MS = 4000;      // um bot a cada 4 s (entrar todos de uma vez derruba a conexão)
+const MAX_TRIES = 4;             // se não conseguir entrar, tenta de novo até 4 vezes
 
 if (MAIN && !ROOM_ID) {
   console.log("Uso: node bots.js <link da sala> <senha ou -> <quantidade>");
@@ -88,25 +89,55 @@ const BOT_PREFIX = "🤖 Bot";
 const dist = (d, ball) => Math.hypot(d.pos.x - ball.pos.x, d.pos.y - ball.pos.y);
 
 // ---------- Conexão ----------
+const STATE_NAMES = { "-1": "tentando conexão reversa", 0: "falando com o servidor do Haxball",
+  1: "conectando na sala", 2: "esperando o estado do jogo", 3: "dentro", 4: "falhou" };
+const lastState = {};
+// Explica um erro da conexão em texto (nome do erro do Haxball, ex.: WrongPassword, RoomFull)
+const ERROR_NAMES = MAIN ? Object.fromEntries(Object.entries(require("node-haxball")().Errors.ErrorCodes).map(([k, v]) => [v, k])) : {};
+function describeError(e) {
+  if (e == null) return "";
+  if (typeof e === "string") return e.split("\n")[0].slice(0, 120);
+  let text = "";
+  try { text = e.toString ? String(e.toString() ?? "") : ""; } catch (err) { text = ""; }
+  if (text && text !== "[object Object]") return text.split("\n")[0].slice(0, 120);
+  if (e.code != null) return `(${ERROR_NAMES[e.code] || "erro " + e.code})`;
+  return "";
+}
 const bots = [];
+const retrying = {};
 const FIELD = { w: 1800, h: 1200, goal: 160 };   // campo do mapa RSx11
 
-function startBot(n) {
+function startBot(n, tryNo = 1) {
   const name = `${BOT_PREFIX} ${String(n).padStart(2, "0")}`;
+  let opened = false;
   Utils.generateAuth().then(([, authObj]) => {
     Room.join({ id: ROOM_ID, password: PASSWORD, authObj }, {
-      storage: { player_name: name, avatar: "🤖", geo: { flag: "br", lat: -23.55, lon: -46.63 } },
-      onConnInfo: (state, extra) => { if (extra && extra.toString) console.log(name, "conexão:", extra.toString()); },
+      // crappy_router: espera 10 s (em vez de 4) pela conexão direta com a sala, bom para sala em VPS longe
+      storage: { player_name: name, avatar: "🤖", crappy_router: true, geo: { flag: "br", lat: -23.55, lon: -46.63 } },
+      onConnInfo: (state, extra) => {
+        lastState[name] = STATE_NAMES[state] || state;
+        // Só mostra erros (o "extra" das outras etapas é texto técnico da conexão)
+        if (state === 4 && !opened) lastState[name] = "falhou";
+      },
       onOpen: (room) => {
+        opened = true;
+        lastState[name] = "dentro";
         console.log(`${name} entrou.`);
         const bot = { room, name, lastTeam: 0, gkSent: false };
         bots.push(bot);
         room.onPlayerTeamChange = () => { bot.gkSent = false; };
       },
       onClose: (reason) => {
-        console.log(`${name} saiu:`, reason && reason.toString ? reason.toString() : reason);
+        lastState[name] = "saiu";
+        console.log(`${name} saiu: ${describeError(reason) || "sem motivo informado"}`);
         const i = bots.findIndex((b) => b.name === name);
         if (i >= 0) bots.splice(i, 1);
+        // Não conseguiu entrar: tenta de novo daqui a pouco (com mais calma)
+        if (!opened && tryNo < MAX_TRIES && !retrying[name]) {
+          retrying[name] = true;
+          console.log(`${name}: tentando de novo (${tryNo + 1}/${MAX_TRIES})...`);
+          setTimeout(() => { retrying[name] = false; startBot(n, tryNo + 1); }, 6000 + Math.random() * 6000);
+        }
       },
     });
   }).catch((e) => console.log(name, "erro:", e.message));
@@ -129,6 +160,12 @@ if (MAIN) setInterval(() => {
     if (keys !== bot.keys) { room.setKeyState(keys); bot.keys = keys; }
   }
 }, 50);
+
+// A cada 15 s: quem ainda não entrou e em que etapa parou
+if (MAIN) setInterval(() => {
+  const stuck = Object.entries(lastState).filter(([, st]) => !["dentro", "saiu", "falhou"].includes(st));
+  if (stuck.length) console.log("Ainda tentando:", stuck.map(([n, st]) => `${n} (${st})`).join(", "));
+}, 15000);
 
 if (MAIN) {
   console.log(`Colocando ${COUNT} bots na sala ${ROOM_ID}, um a cada ${JOIN_EVERY_MS / 1000}s...`);

@@ -12,7 +12,6 @@
 // ===================== CONFIGURAÇÃO DAS ESTATÍSTICAS =====================
 const STATS = {
   discordWebhook: "",              // webhook do canal de súmulas (Discord: Editar canal > Integrações > Webhooks). "" = não envia
-  discordReplay: true,             // manda o replay (.hbr2) junto com a súmula
   minPlayers: 5,                   // mínimo de jogadores em cada time para a partida contar no ranking do Discord
 };
 
@@ -39,12 +38,12 @@ function freshStats() {
     pass: null,              // passe no ar: { id, name, team, tick }
     lastPass: null,          // último passe certo (para o passe decisivo)
     noTackle: false,         // o próximo toque é a cobrança de uma bola parada
-    poss: { 1: 0, 2: 0 },    // frames de posse de cada time
+    poss: { A: 0, B: 0 },    // frames de posse de cada time (A = começou de Red, B = começou de Blue)
+    totalTicks: 0,           // frames jogados na partida (somando os 2 tempos)
     goalLog: [],             // gols da partida (para a súmula)
     lastPos: {},             // última posição medida de cada jogador (distância percorrida)
     report: null,            // súmula pronta no fim da partida
     reportSend: false,       // a súmula vai para o Discord
-    recording: false,        // gravando o replay para mandar junto
   };
 }
 let ST = freshStats();
@@ -55,7 +54,7 @@ const authOf = {};                    // id do jogador -> auth (o Haxball só in
 
 function blankStats(auth, name) {
   return {
-    auth, name, ticks: { 1: 0, 2: 0 }, gkTicks: 0, dist: 0, touches: 0, possTicks: 0,
+    auth, name, ticks: { A: 0, B: 0 }, yellow: 0, red: 0, gkTicks: 0, dist: 0, touches: 0, possTicks: 0,
     goals: 0, assists: 0, ownGoals: 0, shots: 0, onTarget: 0, xg: 0,
     passes: 0, passesOk: 0, keyPasses: 0, tackles: 0, interceptions: 0, blocks: 0,
     saves: 0, conceded: 0, fouls: 0, fouled: 0, offsides: 0, sprints: 0, penaltiesWon: 0,
@@ -143,7 +142,7 @@ function statGoal(team, scorer, assist, deflectedBy) {
   const keeper = gk[other(team)];
   if (keeper != null && teamPlayers(other(team)).some((p) => p.id === keeper)) pstat(keeper).conceded++;
   const shot = S.lastShot;
-  const ev = { time: Math.round(sc.time), team: team === RED ? "red" : "blue", scorer: null, assist: null, ownGoal: false,
+  const ev = { time: Math.round(sc.time), half: M.half, team: groupOf(team), scorer: null, assist: null, ownGoal: false,
     penalty: !!(shot && scorer && shot.kicker === scorer.id && shot.kind === "penalty"), deflectedBy: deflectedBy || null };
   if (scorer) {
     const s = pstat(scorer.id, scorer.name);
@@ -160,17 +159,18 @@ function statGoal(team, scorer, assist, deflectedBy) {
 // Medidas a cada STATS_EVERY frames: tempo em campo, distância, posse
 function statsTick() {
   if (S.restart == null && !S.afterGoal && S.touches[0]) {
-    ST.poss[S.touches[0].team] += 1;
+    ST.poss[groupOf(S.touches[0].team)] += 1;
     const owner = S.touches[0];
     if (owner.id != null) pstat(owner.id, owner.name).possTicks++;
   }
   if (S.tick % STATS_EVERY) return;
+  ST.totalTicks += STATS_EVERY;
   for (const p of room.getPlayerList()) {
     if (p.team === 0) continue;
     const d = room.getPlayerDiscProperties(p.id);
     if (!d) continue;
     const s = pstat(p.id, p.name);
-    s.ticks[p.team] += STATS_EVERY;
+    s.ticks[groupOf(p.team)] += STATS_EVERY;
     if (gk[p.team] === p.id) s.gkTicks += STATS_EVERY;
     const last = ST.lastPos[p.id];
     if (last) {
@@ -188,7 +188,7 @@ function rating(s, won, lost, isGk, fullTicks) {
     + 0.4 * s.xg + 0.1 * s.onTarget + 0.3 * s.keyPasses
     + 0.04 * s.passesOk - 0.06 * (s.passes - s.passesOk)
     + 0.15 * s.tackles + 0.12 * s.interceptions + 0.12 * s.blocks
-    - 0.15 * s.fouls - 0.05 * s.offsides
+    - 0.15 * s.fouls - 0.05 * s.offsides - 0.5 * s.yellow - 1.5 * s.red
     + (won ? 0.4 : lost ? -0.3 : 0);
   if (isGk) {
     r += 0.45 * s.saves - 0.35 * s.conceded;
@@ -201,12 +201,16 @@ const KM = (units) => units * UNITS_TO_M / 1000;
 const fmtKm = (units) => KM(units).toFixed(2).replace(".", ",") + " km";
 
 // Monta a súmula da partida (o que vai para o Discord)
+// sc: placar somando os tempos, pela cor do fim da partida ({ red, blue }).
+// "red"/"blue" na súmula = a cor com que o time TERMINOU a partida.
 function buildMatchReport(sc) {
-  const total = Math.max(1, S.tick);
-  const possTotal = Math.max(1, ST.poss[RED] + ST.poss[BLUE]);
+  const total = Math.max(1, ST.totalTicks);
+  const colorName = (g) => (colorOfGroup(g) === RED ? "red" : "blue");
+  const possRed = ST.poss[groupOf(RED)], possBlue = ST.poss[groupOf(BLUE)];
+  const possTotal = Math.max(1, possRed + possBlue);
   const players = Object.values(ST.ps).map((s) => {
-    const team = s.ticks[RED] >= s.ticks[BLUE] ? RED : BLUE;
-    const played = s.ticks[RED] + s.ticks[BLUE];
+    const team = colorOfGroup(s.ticks.A >= s.ticks.B ? "A" : "B");
+    const played = s.ticks.A + s.ticks.B;
     const isGk = s.gkTicks > played * 0.5;
     const my = team === RED ? sc.red : sc.blue, their = team === RED ? sc.blue : sc.red;
     const result = my > their ? "V" : my < their ? "D" : "E";
@@ -218,7 +222,7 @@ function buildMatchReport(sc) {
       passes: s.passes, passesOk: s.passesOk, keyPasses: s.keyPasses,
       tackles: s.tackles, interceptions: s.interceptions, blocks: s.blocks,
       saves: s.saves, conceded: isGk ? s.conceded : 0, cleanSheet: isGk && s.conceded === 0 && s.gkTicks >= total * 0.5,
-      fouls: s.fouls, fouled: s.fouled, penaltiesWon: s.penaltiesWon, offsides: s.offsides, sprints: s.sprints,
+      fouls: s.fouls, fouled: s.fouled, yellow: s.yellow, red: s.red, penaltiesWon: s.penaltiesWon, offsides: s.offsides, sprints: s.sprints,
       touches: s.touches, possession: Math.round(s.possTicks / Math.max(1, played) * 1000) / 10,
       rating: rating(s, result === "V", result === "D", isGk, total),
     };
@@ -231,11 +235,12 @@ function buildMatchReport(sc) {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
     room: CONFIG.roomName,
     date: new Date().toISOString(),
-    seconds: Math.round(sc.time),
+    seconds: Math.round(total / 60),
     score: { red: sc.red, blue: sc.blue },
-    xg: { red: Math.round(S.xg[RED] * 100) / 100, blue: Math.round(S.xg[BLUE] * 100) / 100 },
-    possession: { red: Math.round(ST.poss[RED] / possTotal * 100), blue: 100 - Math.round(ST.poss[RED] / possTotal * 100) },
-    goals: ST.goalLog,
+    xg: { red: Math.round(totalXg().red * 100) / 100, blue: Math.round(totalXg().blue * 100) / 100 },
+    possession: { red: Math.round(possRed / possTotal * 100), blue: 100 - Math.round(possRed / possTotal * 100) },
+    halves: CONFIG.halves,
+    goals: ST.goalLog.map((g) => Object.assign({}, g, { team: colorName(g.team) })),
     shootout: S.shootout && S.shootout.winner ? {
       red: S.shootout.goals[RED], blue: S.shootout.goals[BLUE], winner: S.shootout.winner === RED ? "red" : "blue",
     } : null,
@@ -273,8 +278,9 @@ function discordEmbed(r) {
   const nameOf = (auth) => (r.players.find((p) => p.auth === auth) || { name: "?" }).name;
   const goals = r.goals.map((g) => {
     const icon = g.team === "red" ? "🔴" : "🔵";
-    if (!g.scorer) return `${icon} \`${fmtTime(g.time)}\` gol`;
-    let line = `${icon} \`${fmtTime(g.time)}\` ${nameOf(g.scorer)}${g.ownGoal ? " (contra)" : g.penalty ? " (pênalti)" : ""}`;
+    const when = (r.halves > 1 ? `${g.half}ºT ` : "") + fmtTime(g.time);
+    if (!g.scorer) return `${icon} \`${when}\` gol`;
+    let line = `${icon} \`${when}\` ${nameOf(g.scorer)}${g.ownGoal ? " (contra)" : g.penalty ? " (pênalti)" : ""}`;
     if (g.assist) line += ` · assist. ${nameOf(g.assist)}`;
     return line;
   });
@@ -355,10 +361,12 @@ function sendReport(report, replay) {
 
 // ===================== LIGAÇÃO COM A SALA =====================
 onX11("join", (p) => { if (p.auth) authOf[p.id] = p.auth; });
-onX11("gameStart", () => {
-  if (ST.recording) room.stopRecording();
+onX11("gameStart", (info) => {
+  if (info && info.half > 1) {         // 2º tempo: continua somando (só esquece o lance que estava no ar)
+    ST.pass = null; ST.lastPass = null; ST.lastPos = {}; ST.noTackle = false;
+    return;
+  }
   ST = freshStats();
-  if (STATS.discordWebhook && STATS.discordReplay) { room.startRecording(); ST.recording = true; }
 });
 onX11("touch", statTouch);
 onX11("kick", statKick);
@@ -367,6 +375,7 @@ onX11("goal", statGoal);
 onX11("tick", statsTick);
 onX11("sprint", (p) => { pstat(p.id, p.name).sprints++; });
 onX11("offside", (p) => { pstat(p.id, p.name).offsides++; });
+onX11("card", (p, color) => { pstat(p.id, p.name)[color]++; });   // color: "yellow" | "red"
 onX11("foul", (fouler, carrier, isPenalty) => {
   pstat(fouler.id, fouler.name).fouls++;
   pstat(carrier.id, carrier.name).fouled++;
@@ -381,15 +390,14 @@ onX11("matchEnd", (sc) => {
     info(`[📊] Menos de ${STATS.minPlayers} jogadores em um dos times: esta partida não conta no ranking.`);
   }
 });
-onX11("gameStop", () => {
-  const replay = ST.recording ? room.stopRecording() : null;
-  ST.recording = false;
-  if (ST.report && ST.reportSend) sendReport(ST.report, replay);
+onX11("gameStop", (info) => {
+  if (info && info.halftime) return;   // intervalo: a partida continua
+  if (ST.report && ST.reportSend) sendReport(ST.report, null);   // o replay vai pelo webhook de replays da sala
   ST.report = null; ST.reportSend = false;
 });
 
 // Nota de cada jogador para a fila da disputa de pênaltis
-X11.rating = (p, isGk) => rating(pstat(p.id, p.name), false, false, isGk, Math.max(1, S.tick));
+X11.rating = (p, isGk) => rating(pstat(p.id, p.name), false, false, isGk, Math.max(1, ST.totalTicks));
 
 // Comando !stats: os números do próprio jogador nesta partida
 COMMANDS.stats = (p) => {

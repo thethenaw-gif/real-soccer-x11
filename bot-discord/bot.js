@@ -1,5 +1,7 @@
 // Bot de estatísticas da sala Real Soccer x11.
-// Lê as súmulas que a sala manda para o canal (webhook), soma tudo e responde os comandos:
+// Lê as súmulas que a sala manda para o canal (webhook), soma tudo e responde os comandos.
+// Também faz os GIFs dos gols e dos !gif a partir das recs que a sala manda (clipes.js).
+// Comandos:
 //   /stats  /ranking  /premiacao            (todo mundo)
 //   /vincular  /desvincular  /semvinculo  /importar   (só admin: permissão "Gerenciar servidor")
 // Como rodar: veja o LEIA-ME.md.
@@ -11,6 +13,8 @@ const {
   EmbedBuilder, MessageFlags,
 } = require("discord.js");
 const E = require("./ranking");
+const clipes = require("./clipes");
+const { enviar, preenchido } = require("./destinos");
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"));
 const MIN_JOGOS = config.minJogos || 3;
@@ -44,7 +48,18 @@ async function lerMensagem(msg, reagir) {
   salvar();
   if (reagir) msg.react("✅").catch(() => {});
   console.log(`Partida ${m.id} contada (${m.score.red} x ${m.score.blue}, ${m.players.length} jogadores)`);
+  repassarSumula(msg);
   return true;
+}
+
+// Servidor central: a súmula chega num canal que só o bot vê e a mensagem dela (sem o partida.json) é
+// repassada para o repassarSumulas (normalmente o webhook do canal de resultados do servidor principal).
+// Só as das últimas 24 h: o /importar relê o canal inteiro e não pode repostar tudo de novo.
+function repassarSumula(msg) {
+  if (!preenchido(config.repassarSumulas) || Date.now() - msg.createdTimestamp > DIA) return;
+  enviar(client, config.repassarSumulas, {
+    content: msg.content || undefined, embeds: msg.embeds.map((e) => e.toJSON()), allowedMentions: { parse: [] },
+  }).catch((e) => console.warn("Não consegui repassar a súmula:", e.message));
 }
 
 // Lê as mensagens antigas do canal (as que chegaram com o bot desligado).
@@ -99,18 +114,17 @@ function embedPremiacao(nomePeriodo) {
 
 // ---------- Premiação automática toda segunda-feira ----------
 async function premiacaoDaSemana() {
-  if (!config.canalPremiacao) return;
+  if (!preenchido(config.canalPremiacao)) return;
   const chave = E.chaveDaSemana(Date.now() - 7 * DIA);
   if (db.ultimaPremiacao === chave) return;
   const { emb, premios } = embedPremiacao("semana-passada");
   db.ultimaPremiacao = chave;
   salvar();
   if (!E.somar(db, E.periodo("semana-passada")).partidas.length) return;
-  const canal = await client.channels.fetch(config.canalPremiacao);
-  await canal.send({ content: "🏆 **Premiação da semana!**", embeds: [emb], allowedMentions: { parse: [] } });
+  await enviar(client, config.canalPremiacao, { content: "🏆 **Premiação da semana!**", embeds: [emb], allowedMentions: { parse: [] } });
   // Cargo de craque da semana: sai de quem tinha, vai para os vencedores (vinculados)
   if (config.cargoCraqueDaSemana) {
-    const guild = await client.guilds.fetch(config.servidor);
+    const guild = await client.guilds.fetch(preenchido(config.servidorPublico) ? config.servidorPublico : config.servidor);
     const novos = premios[0].vencedores.filter((t) => t.discord).map((t) => t.discord);
     for (const id of db.cargoCom) {
       if (!novos.includes(id)) await guild.members.fetch(id).then((m) => m.roles.remove(config.cargoCraqueDaSemana)).catch(() => {});
@@ -251,15 +265,33 @@ const client = new Client({
 
 client.once(Events.ClientReady, async () => {
   console.log(`Bot ligado como ${client.user.tag}`);
-  const guild = await client.guilds.fetch(config.servidor);
-  await guild.commands.set(comandos);
-  const novas = await importarHistorico(false);
-  console.log(`${novas} partida(s) que chegaram com o bot desligado foram contadas. Total: ${Object.keys(db.partidas).length}.`);
+  // GIFs primeiro: funcionam mesmo sem as estatísticas
+  if (clipes.iniciar(client, config, db, salvar)) console.log("GIFs dos lances: ligados.");
+  else console.log("GIFs dos lances: desligados (preencha canalGols ou canalGifs, e canalReplays, no config.json).");
+  // Comandos no servidor central e, se tiver, no principal (lá o bot pode ficar sem permissão nenhuma:
+  // os comandos funcionam assim mesmo)
+  for (const id of [config.servidor, config.servidorPublico].filter(preenchido)) {
+    try {
+      const guild = await client.guilds.fetch(id);
+      await guild.commands.set(comandos);
+    } catch (e) { console.warn(`Não consegui registrar os comandos no servidor ${id} (o bot está nele?):`, e.message); }
+  }
+  if (!config.canalSumulas || /^ID_/.test(config.canalSumulas)) {
+    console.log("Estatísticas: desligadas (sem canalSumulas no config.json).");
+    return;
+  }
+  try {
+    const novas = await importarHistorico(false);
+    console.log(`${novas} partida(s) que chegaram com o bot desligado foram contadas. Total: ${Object.keys(db.partidas).length}.`);
+  } catch (e) { console.warn("Não consegui ler o canal das súmulas:", e.message); }
   await premiacaoDaSemana().catch((e) => console.warn("Premiação:", e.message));
   setInterval(() => premiacaoDaSemana().catch((e) => console.warn("Premiação:", e.message)), 3600 * 1000);
 });
 
-client.on(Events.MessageCreate, (msg) => { lerMensagem(msg, true).catch((e) => console.warn(e)); });
+client.on(Events.MessageCreate, (msg) => {
+  lerMensagem(msg, true).catch((e) => console.warn(e));
+  clipes.mensagem(msg);
+});
 
 // Apagou a súmula no canal = a partida deixa de contar
 client.on(Events.MessageDelete, (msg) => {
