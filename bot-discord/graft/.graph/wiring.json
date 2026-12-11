@@ -1,0 +1,4189 @@
+{
+  "meta": {
+    "version": 1,
+    "nodeCount": 154,
+    "edgeCount": 333,
+    "languages": [
+      "javascript"
+    ],
+    "scopes": [
+      {
+        "prefix": "",
+        "label": "",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "bot.js",
+      "name": "bot.js",
+      "kind": "file",
+      "path": "bot.js",
+      "span": "L1-L318",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "17c262a0d703724360e3de6024c12f00cfc3223da47f3df60568d621a1632e3e",
+      "chars": 16492,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#autocompletar",
+      "name": "autocompletar",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L175-L182",
+      "signature": "async function autocompletar(i)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "683fc447d9fcf45a155531f4f62246b1e78fcecd4b5ccf927b3e993b1929a46c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#descreverAuth",
+      "name": "descreverAuth",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L168-L173",
+      "signature": "function descreverAuth(v)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "25f0e2b85cef2e25cd7614738e0542e3d3823a6e833d2c5c22ea27fe3479826e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#ehAdmin",
+      "name": "ehAdmin",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L166-L166",
+      "signature": "ehAdmin = (i)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "50cf4437f20c75181b8b8c8585e143e5c0a6a84837d7e8c67eb2e5fc3d249fc1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#embedPremiacao",
+      "name": "embedPremiacao",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L101-L113",
+      "signature": "function embedPremiacao(nomePeriodo)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "c93e9b379099fec1ca8ba2e6389a66c3cd34bbacb99493101ebe3235d91d62ed",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#embedRanking",
+      "name": "embedRanking",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L88-L99",
+      "signature": "function embedRanking(categoria, nomePeriodo)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "41f6ed873923c91b6bafbcc47aa06e02f58b83f5cbb34a009a9a0e6894a326a5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#importarHistorico",
+      "name": "importarHistorico",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L67-L82",
+      "signature": "async function importarHistorico(completo)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ccc14b7736232a838d41527293e614ff4c1d71fcbaaac224413bbf8ee88eb272",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#lerMensagem",
+      "name": "lerMensagem",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L36-L53",
+      "signature": "async function lerMensagem(msg, reagir)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "68d62b865d78deb5b50ce0145317934c4f100b93135c8b1247c8279866a80458",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#opcaoPeriodo",
+      "name": "opcaoPeriodo",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L139-L140",
+      "signature": "opcaoPeriodo = (o, padrao)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "4ce9371002ad81b80a39916a19ea843396d34ab9b8b24695e01025a942aeba66",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#premiacaoDaSemana",
+      "name": "premiacaoDaSemana",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L116-L136",
+      "signature": "async function premiacaoDaSemana()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a1dab8f40fc432b8b9eec8e7d999b262531f362c830531b603902b84db04b8e1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#quem",
+      "name": "quem",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L85-L85",
+      "signature": "quem = (t)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7b57b5db1fdb93260d9fdfcc90fb72ddd9dddc52b2e34af1de963f2f621fa932",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#repassarSumula",
+      "name": "repassarSumula",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L58-L63",
+      "signature": "function repassarSumula(msg)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a8f0fee702e3fe916501c32fbdc7ec6026f7b7a0c145b5a1addffdd295b9e82d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#responder",
+      "name": "responder",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L184-L258",
+      "signature": "async function responder(i)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "9fbf573b6492e5d2a48c7440337251a1be144c8be40a6bf38fd832fa5f4b65b5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "bot.js#salvar",
+      "name": "salvar",
+      "kind": "function",
+      "path": "bot.js",
+      "span": "L29-L33",
+      "signature": "function salvar()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "03a93d747f77976496a51f8984b09bd44766dfb7b0522f90cc3fb751b741901a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js",
+      "name": "clipes.js",
+      "kind": "file",
+      "path": "clipes.js",
+      "span": "L1-L362",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cccb0c392bf770d8c6701ebebdc6eed6dbeac5a8856fa26ba8e2b4a5485d1614",
+      "chars": 19272,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#apagarPastas",
+      "name": "apagarPastas",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L132-L132",
+      "signature": "apagarPastas = (r)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "454930b5842a343f49f7a343ef7e66afbbf8b99007e217ee73b6f9748e085920",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#baixar",
+      "name": "baixar",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L87-L98",
+      "signature": "async function baixar(url, destino)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1c3b75f6bb82084d3ce3720285a384b6719842f71602c38bb63e7aa57a50e2c2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#buscarPedacos",
+      "name": "buscarPedacos",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L212-L231",
+      "signature": "async function buscarPedacos(partida, faltando)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b864a39163e76ce3956000d6f0e5e1c32a62dece417c73dbb1c7ad97fd902732",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#cfgGifs",
+      "name": "cfgGifs",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L27-L27",
+      "signature": "cfgGifs = ()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "260304a9831769dbecb05a1c3753e95978778cc1ce9c35f9689c56ab65327fd4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#espera",
+      "name": "espera",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L30-L30",
+      "signature": "espera = (ms)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "320040422aa8fac8c9faccf4121ca135874bafc0ad3ded8655c13eff9d520ce0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#gerar",
+      "name": "gerar",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L115-L130",
+      "signature": "function gerar(dados, aoFicarPronto)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b1db05acf1b3fed0607a00d3dbe71cb95d5ec26c62b06d9a4469e23c662db002",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#guardarPedaco",
+      "name": "guardarPedaco",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L203-L209",
+      "signature": "async function guardarPedaco(msg, info)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "37e8eab2a85d86e4224fc980f3736a9b38c7c21981daa59ef1db5ac4c22627da",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#iniciar",
+      "name": "iniciar",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L32-L50",
+      "signature": "function iniciar(c, cfg, banco, salvarBanco)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b474f0ba16832f392f51a162636c20ff8ab59a4fea56d845baf7b90072c8f289",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#lerJson",
+      "name": "lerJson",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L191-L191",
+      "signature": "lerJson = (arq, padrao)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2d469c608a6607f284af060b587cf395eb71de8719eb75284cf4bef0abf4e534",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#lerLances",
+      "name": "lerLances",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L100-L111",
+      "signature": "async function lerLances(msg, pasta)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1b211615144f075ef282cdb59849bc4d32b8e7b90f2fcb5b7f98bc38ed0a1ad1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#limpar",
+      "name": "limpar",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L28-L28",
+      "signature": "limpar = (s)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1295938fc0103749e470d5ec8c6db8ccfbc5c5599433b6fb77dd0c8057a99b56",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#limparPedacosVelhos",
+      "name": "limparPedacosVelhos",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L193-L200",
+      "signature": "function limparPedacosVelhos()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "96669957983e4458a0ffc91ac7f295da7154622e44bd9cae3abc4dc3bd40ded4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#mensagem",
+      "name": "mensagem",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L53-L66",
+      "signature": "function mensagem(msg)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "88d2533352ed215478a0108eb66f6cda10e690f898f2ac97630d7faf2c71c2ce",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#mesmoServidor",
+      "name": "mesmoServidor",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L187-L187",
+      "signature": "mesmoServidor = (destino)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "91d36b5b6b3a66b7614396099f30572fe87c4fd68e468d283d484d27a617a90c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#pastaDa",
+      "name": "pastaDa",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L190-L190",
+      "signature": "pastaDa = (partida)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e40c969bb48afa9e18b85c9c47382d3fa3eb3deabcef93299bcf2f0dd3fc54f8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#pedacosAte",
+      "name": "pedacosAte",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L234-L250",
+      "signature": "async function pedacosAte(partida, ate, procurar)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e4ee6da4a8bde1bdd0a5c7bed4c522f774845d5d7be57d2825c334420cec0e1f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#pedacosAte.faltando",
+      "name": "faltando",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L236-L236",
+      "signature": "faltando = ()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "8f35e06bfc0e07d01e322affb13f71de1681123b798aeffbc49aad738aca6dd7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#postar",
+      "name": "postar",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L336-L359",
+      "signature": "async function postar(c, partida)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "47a3efcd593bf9fdbbde923b249c14ca6440947f8107be43ce54b1925a9bb703",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#postarLances",
+      "name": "postarLances",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L145-L149",
+      "signature": "async function postarLances(clipes, partida)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "c2232c3ecfbd204a10730b89005dd442003f237c6d4d458143d7ebb4d2f656b1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#postarReplay",
+      "name": "postarReplay",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L310-L333",
+      "signature": "async function postarReplay(info, junto, pecas, falta)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "0e8131759441e4a4ade13ca80b690413d0401b6e24e46b2a1feebc22a72dd428",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#postarUm",
+      "name": "postarUm",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L136-L142",
+      "signature": "async function postarUm(c, partida)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d648de10f0ff27a813ad94dc45a0df98926598ff819c9a76c35e425ea8f69c30",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#processarPedaco",
+      "name": "processarPedaco",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L252-L307",
+      "signature": "async function processarPedaco(msg)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d17bac6c14c21f6ad7bca786423ee817761f48fbc806a44a6b8ba0b458732a92",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#processarRec",
+      "name": "processarRec",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L152-L171",
+      "signature": "async function processarRec(msg)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6bf532e5a433d62d7c082575fde38275816eae6da4cea53789410580cbd587ca",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#proximo",
+      "name": "proximo",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L68-L85",
+      "signature": "async function proximo()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "75913fad47990411a54793e3ba5926314a9dcfae8b84c972a00e95617dc779fc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#repassarReplay",
+      "name": "repassarReplay",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L176-L185",
+      "signature": "async function repassarReplay(msg, rec, nome)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e8f358060b36255e5b432f08c9bb3f72991d26ebb6b3349e5086e14692fb55f2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes.js#vazio",
+      "name": "vazio",
+      "kind": "function",
+      "path": "clipes.js",
+      "span": "L29-L29",
+      "signature": "vazio = (v)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "189bdca79aa4c68d7e7b9ed6024747c7e99cec401c71185c81a2c7e34671d597",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js",
+      "name": "faixa.js",
+      "kind": "file",
+      "path": "clipes/faixa.js",
+      "span": "L1-L257",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9632c27c6c87b25f5edb7d88363eaa8dba546267a24bbeb7388ea8c9ccc73bba",
+      "chars": 13323,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#corHax",
+      "name": "corHax",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L12-L12",
+      "signature": "corHax = (n)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5cb0ba43ae4e0f3356153f1c5a0de90d8b2f200ba37a4e0e92b7149347190ea3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#desenharFaixa",
+      "name": "desenharFaixa",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L78-L202",
+      "signature": "function desenharFaixa(ctx, info, t, jogador, tamanho = 1, tema = \"claro\")",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "20e735c45806ea07d0bf3def876247b8e819a63540bd92479d3e6d255e4ea526",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#desenharFaixa.forma",
+      "name": "forma",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L118-L118",
+      "signature": "forma = ()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a6c70107cc07b0f1113c199fabb3a9c27e8719532393202b535e2144da15f798",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#desenharFaixa.rgba",
+      "name": "rgba",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L110-L110",
+      "signature": "rgba = (a)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "22f2344ea4c34cd374829cdf2d1d8b970c37badc57c68cb388cab3e0ddbda270",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#discoDoJogador",
+      "name": "discoDoJogador",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L51-L74",
+      "signature": "function discoDoJogador(ctx, r, j)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f4d93e7fe21e0f4660c2e852b7f3ef20488891bfc810225c434e388c8d89db9c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#discoDoJogador.fam",
+      "name": "fam",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L62-L62",
+      "signature": "fam = (tam)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e0cc468f0ee56714269171bb3941551b78a101ae781712b867bc5e62dd84a47d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#escrever",
+      "name": "escrever",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L44-L48",
+      "signature": "function escrever(ctx, p, x, y, cor, alinhar = \"left\")",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f15991037721a9e30fc1f3e7c132ccfc1244dff0bd6d134bd4f1bb6728acc10d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#fotoDoJogador",
+      "name": "fotoDoJogador",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L26-L34",
+      "signature": "function fotoDoJogador(estado, nome, time)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6e3d758503d94dbe9e2acba0afedfca622d79f56286dc53346e694ae3b21da18",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#letrasAnim",
+      "name": "letrasAnim",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L210-L227",
+      "signature": "function letrasAnim(ctx, p, x, y, cor, anim)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "04c1edc12e919e9687507456839cff22c1a9ac3f8cce70126fe2e2ba0de624ef",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#limitar",
+      "name": "limitar",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L9-L9",
+      "signature": "limitar = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "10434115a07b208508f010781353c2caa687be9d2238e33d64fa0a837b676452",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#misturar",
+      "name": "misturar",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L205-L205",
+      "signature": "misturar = (a, b, m)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b68e493ce7f0da726dc4df06634fd8dfee792048916df80ecd38c09042cd7a54",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#mola",
+      "name": "mola",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L11-L11",
+      "signature": "mola = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1a9c078ec17fd5902f4e32d08eda8fc51962793a6ea7960546edc07a0af102c8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#onda",
+      "name": "onda",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L207-L207",
+      "signature": "onda = (t, i, passo, dura = 0.36)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "de2dfc7bdbccb3f16e6c291e1bc9a8235e777161a555c8006f1322b8b33eee16",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#placarVirando",
+      "name": "placarVirando",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L230-L254",
+      "signature": "function placarVirando(ctx, p, r, b, time, corPlacar, xd, y, t)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "30a6d10f43c12af88dbe19fc723fa620373dd0da5723bf5a5b2e479601a26e8c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#preparoTexto",
+      "name": "preparoTexto",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L37-L43",
+      "signature": "function preparoTexto(ctx, txt, tam, max, minimo)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "4743782611eff303d387c9efeceb9ea0c607d3fddd5fbf785185c415cc436d8a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#preparoTexto.ajustar",
+      "name": "ajustar",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L38-L38",
+      "signature": "ajustar = ()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "70eabf28b9fce17499cfdb65b619c4507e765b22d0aeabfe6fc32d940418bdd6",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#suave",
+      "name": "suave",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L10-L10",
+      "signature": "suave = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "8267704a02bc3a4c28ec8f08672e06fa06283cca1e4b56b859a33111e2be40f8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js",
+      "name": "gerar.js",
+      "kind": "file",
+      "path": "clipes/gerar.js",
+      "span": "L1-L336",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9944bcc402ba2fa1c55ef528775fe68f710ca05d4c432a221ec782a4375d2156",
+      "chars": 17585,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#acharFfmpeg",
+      "name": "acharFfmpeg",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L48-L51",
+      "signature": "function acharFfmpeg(config)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "27893f9a185cbe6eb87f0ab26a929c38431c04de041c8b677794e7b2257ef2df",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#acharGifsicle",
+      "name": "acharGifsicle",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L141-L146",
+      "signature": "async function acharGifsicle()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "95c9aeb2ae774ed182f3d3fb39d3d1197b1963d74a8481387c05795a28fd8e23",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#executar",
+      "name": "executar",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L54-L67",
+      "signature": "function executar(programa, args, entrada)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b9a88bcaca9927180e917aab9f636e8a88ea3ad3793f39e04d9628efcc402e8b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#filtroGif",
+      "name": "filtroGif",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L148-L149",
+      "signature": "filtroGif = (largura, fps, cores)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2ce632aa1b22a58c968f8e29370cfae6d49a4249beea73fbfaf3606c32afe362",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#frameDoTempo",
+      "name": "frameDoTempo",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L103-L106",
+      "signature": "function frameDoTempo(mapa, jogo, tempo)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "91891509a9cc4eea73febd77892232296234851691bf5e34ac2a30ad61c02077",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gerarClipes",
+      "name": "gerarClipes",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L196-L284",
+      "signature": "async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a5b746e433a0064eb9d5e2002207a1c5edae923bd5e17a25f140646f2e59cc7e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gerarClipes.corte",
+      "name": "corte",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L247-L247",
+      "signature": "corte = (j)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b03acb998dae75c5e74e34046201b9a24daf83341d12c9826e3f7f1f545d8d02",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gerarClipes.entregar",
+      "name": "entregar",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L236-L236",
+      "signature": "entregar = (c)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "acfae1cf8dc1eb87e25b5976a3e943030b34b175ffe1a170dc05f8956aa0c8fb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gerarClipes.janela",
+      "name": "janela",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L240-L240",
+      "signature": "janela = (antes, depois)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "98277cee2b21622efb0d9431f08fa350d9ec01691f5244e2099d685013b8a748",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gerarDePedacos",
+      "name": "gerarDePedacos",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L292-L318",
+      "signature": "async function gerarDePedacos(m)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "07abaa001aa54500fce1b65e8f1b818f282eb66aa25fad33dad01a03d2a3cbc7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gerarDePedacos.ajustar",
+      "name": "ajustar",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L297-L298",
+      "signature": "ajustar = (lances, ji)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "03b7b5424177969fd6811500ee8121667425a9c7225ec3f803839b27a00684c4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#gravarVideo",
+      "name": "gravarVideo",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L112-L138",
+      "signature": "async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualidadeFinal = null)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7772bf2792c3a60df217fa9b118c0daaa77f36a978107fd3ea9e17156466dff8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#mapear",
+      "name": "mapear",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L72-L99",
+      "signature": "function mapear(bytes, opcoes)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "45cfc39755931eeb54641131a0ea009d78bcde80bcaf4ef586fea99c78c12e18",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#rodar",
+      "name": "rodar",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L69-L69",
+      "signature": "rodar = (ffmpeg, args, entrada)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e4a8d567643b1b513f4244fb81014c1fab19409813645ed043c26b21c94c9477",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#virarGif",
+      "name": "virarGif",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L152-L177",
+      "signature": "async function virarGif(video, saida, limite, ffmpegBin, corte = [])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "86639849b8ce857aed8f0b96fd5afb68caab17e888bdc50b7a57560e19073195",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/gerar.js#virarMp4",
+      "name": "virarMp4",
+      "kind": "function",
+      "path": "clipes/gerar.js",
+      "span": "L180-L192",
+      "signature": "async function virarMp4(video, saida, limite, ffmpegBin, corte, alturaBase)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "80969bbf4b7eebe55ab7a3817317ca7a85fb074bd7948e3be425c9cdef5e3fd2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js",
+      "name": "juntar.js",
+      "kind": "file",
+      "path": "clipes/juntar.js",
+      "span": "L1-L121",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "410759f059c5c5fd70e52dcde3154720d1ded2e9c41a29935e51a4a81479a6bf",
+      "chars": 5272,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#campos",
+      "name": "campos",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L14-L27",
+      "signature": "function campos(d)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "51763502a016ae88cee489ad31b0462bc7772933bf23513ff6ac49eabf5094f9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#confere",
+      "name": "confere",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L97-L102",
+      "signature": "function confere(a, b, extra)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1879ee1a1ed7f5b944fdefe33c1c29c78ab0b4467949b04f1368e99e69ce0298",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#estados",
+      "name": "estados",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L30-L51",
+      "signature": "function estados(bytes, frames)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "177af2dc50820a977394fb6e9f79cfc073b3c24b1a7d1f93639a229d4aedce9a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#foto",
+      "name": "foto",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L53-L62",
+      "signature": "function foto(st)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "0ddca7d501514f2c9067c965cdd7451dd410acb6f50852bf286a50d48fc2118a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#iguais",
+      "name": "iguais",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L64-L74",
+      "signature": "function iguais(a, b)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b248f219206381ae4e4a1b1b6194fccdd42be486a02039be37f80c99ab205294",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#juntar",
+      "name": "juntar",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L105-L118",
+      "signature": "function juntar(pedacos)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b1be724d94aab2aef174e09538ffaf2b896c989ccffab668c8047b09fc5d7e50",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/juntar.js#montar",
+      "name": "montar",
+      "kind": "function",
+      "path": "clipes/juntar.js",
+      "span": "L77-L92",
+      "signature": "function montar(pedacos, extras)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "15473e9dfda01253da2a64fcef3887d9e034d24c3df3f96d07cb16ac3ecf27e1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js",
+      "name": "placar.js",
+      "kind": "file",
+      "path": "clipes/placar.js",
+      "span": "L1-L306",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "195cad78aaa671f54aaf7539099eb77eca23d34693ef33b333b99a393ccccb41",
+      "chars": 14468,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#bolinha",
+      "name": "bolinha",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L106-L129",
+      "signature": "function bolinha(ctx, x, y, [claro, meio, escuro])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6fcc00834f8dd3d927618ce1576a02969f0bcab85a2bd1f050562cf24ee659a1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#brilhoBolinha",
+      "name": "brilhoBolinha",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L170-L183",
+      "signature": "function brilhoBolinha(ctx, time, t)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d17dc6743ba25dc82c87a5d51f5eb56385d295454067e117e4c03d2385c6dbf2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#brilhoFaixa",
+      "name": "brilhoFaixa",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L186-L199",
+      "signature": "function brilhoFaixa(ctx, time, t)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "bd2ca15fab7a6389e4df703e06e58fa2449d6891732d47e3456c1c16683c4461",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#desenharEt",
+      "name": "desenharEt",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L87-L103",
+      "signature": "function desenharEt(ctx, x, y)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "4d803158d19b7287909ddd34e3605ea76fa6abb776ceaafa95f70467608fbfff",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#desenharFundo",
+      "name": "desenharFundo",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L26-L85",
+      "signature": "function desenharFundo(ctx)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "48c2a27b359a9c5cedc103adf81a2cd1c8144bb94f08eb88ebbc392fde0fb19d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#desenharPlacar",
+      "name": "desenharPlacar",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L275-L303",
+      "signature": "function desenharPlacar(ctx, gs, relogio, tamanho = 0.2, gol = null)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6c413f13584f1d9d35e4cca429771324abfdabea56731ce1d59080b09ea9e77a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#fonte",
+      "name": "fonte",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L13-L13",
+      "signature": "fonte = (tam)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "267b64c51041747af9e4acb9c9ce529c2a3c5e9e911e6f57133b6f80e153ac72",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#limitar",
+      "name": "limitar",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L164-L164",
+      "signature": "limitar = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "10434115a07b208508f010781353c2caa687be9d2238e33d64fa0a837b676452",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#mola",
+      "name": "mola",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L166-L166",
+      "signature": "mola = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6f38dbd6646f792fcc6c96589794f2a2da7b59f9548ad5719f8c6903d21e492a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#nomeDoTime",
+      "name": "nomeDoTime",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L237-L271",
+      "signature": "function nomeDoTime(ctx, nome, x, t, time)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2c47aeac755503e2206d01805838fe7a458215349afa5cae6bfc0abe5f046289",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#numerosDoPlacar",
+      "name": "numerosDoPlacar",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L202-L232",
+      "signature": "function numerosDoPlacar(ctx, gs, gol)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1dd1a198e8081dc0b48f37d6e78c7299ceedb341826369663abfc48500108bc5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#numerosDoPlacar.medir",
+      "name": "medir",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L205-L208",
+      "signature": "medir = ()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2c3e42182e5a9e6d30fc2d98f6bfc21fd3c2617ca3c8f57855b2f660e2f1cede",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#preparar",
+      "name": "preparar",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L147-L160",
+      "signature": "function preparar(W, H, tamanho)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6e4b320d190aca8cfb1435ad132ba62a3379c09240026cf6e9ceaf42d300ef6d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#suave",
+      "name": "suave",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L165-L165",
+      "signature": "suave = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "8267704a02bc3a4c28ec8f08672e06fa06283cca1e4b56b859a33111e2be40f8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/placar.js#texto",
+      "name": "texto",
+      "kind": "function",
+      "path": "clipes/placar.js",
+      "span": "L132-L144",
+      "signature": "function texto(ctx, t, x, y, tam, cor, max)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "14ed5f6730189eb119baf91c7355ef6a06bd124f790f0b3875b5810f2e268b44",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/recursos.js",
+      "name": "recursos.js",
+      "kind": "file",
+      "path": "clipes/recursos.js",
+      "span": "L1-L97",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "2ef6f7b9cd928d9359d16cc325c96017bbd87873756f438525fc725105da59b1",
+      "chars": 4275,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/recursos.js#baixarTexto",
+      "name": "baixarTexto",
+      "kind": "function",
+      "path": "clipes/recursos.js",
+      "span": "L36-L49",
+      "signature": "async function baixarTexto(url)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "10882cecb9a21a0e7f4b5381773766c71f3c34c1616d71101e7ecfccc7cbd291",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/recursos.js#garantirTexturas",
+      "name": "garantirTexturas",
+      "kind": "function",
+      "path": "clipes/recursos.js",
+      "span": "L61-L94",
+      "signature": "async function garantirTexturas()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7a10b23ba216eb2a746c0ef94776951781b68f5f357c1f78c8f0b35a474023da",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/recursos.js#lerZip",
+      "name": "lerZip",
+      "kind": "function",
+      "path": "clipes/recursos.js",
+      "span": "L16-L34",
+      "signature": "function lerZip(buf)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2da16509bfed9f8def62a5f30ae3bc0a97e93e91c38403ea1ffd0e8fe74685f9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/recursos.js#resDatManual",
+      "name": "resDatManual",
+      "kind": "function",
+      "path": "clipes/recursos.js",
+      "span": "L52-L58",
+      "signature": "function resDatManual()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "4305ada67c00a10b3242e550444a03db335c9e2358ecb7caed708462e0f9da26",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js",
+      "name": "renderizador.js",
+      "kind": "file",
+      "path": "clipes/renderizador.js",
+      "span": "L1-L301",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "05ddff8eb205fbd22a253285d17279b4903cea8ce05c2ef0966ecc6b871109a9",
+      "chars": 14588,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir",
+      "name": "abrir",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L38-L147",
+      "signature": "function abrir(bytes, opcoes)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "062495c83ad4094fbb376984529c3dfc96e65744ad4f8c61f79557b9d24cdef2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.acompanhar",
+      "name": "acompanhar",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L65-L82",
+      "signature": "function acompanhar()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a5af177994aeeb804b1363e0a462bf654e7eda25a443ad649afd22a240379e74",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.centralizar",
+      "name": "centralizar",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L113-L113",
+      "signature": "function centralizar()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a4cb526ead5c154d72fea86dbec1fdf73a30463669a06611b450a3c0ff7078ec",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.comPlacarTotal",
+      "name": "comPlacarTotal",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L84-L84",
+      "signature": "comPlacarTotal = (gs)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "af5514dab177d78c85aff8e73ac9162db5037288d54bb8ed1a67ede5452cc48b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.desenhar",
+      "name": "desenhar",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L118-L139",
+      "signature": "function desenhar(dt, gol)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "625cdd7c1c51ef073670ff1dbfb59f156020f41934f0f1ce5ac061a94b6caf3e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.irPara",
+      "name": "irPara",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L86-L92",
+      "signature": "function irPara(frame)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f7b17b75ea417788772285212e4d47a00603ba1063e7db3cc277e501b5bfa1fb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.jogo",
+      "name": "jogo",
+      "kind": "method",
+      "path": "clipes/renderizador.js",
+      "span": "L143-L143",
+      "signature": "get jogo()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6c98facadcaa5cf0234a67b2f788dc6bd5fedd7de46372963780c7fe5d395d61",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.moverCamera",
+      "name": "moverCamera",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L98-L111",
+      "signature": "function moverCamera()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "934cd4e96ceea899b19babe6835e0988975f11b1a95258a0ee3a7bdebefac7b7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#abrir.totalFrames",
+      "name": "totalFrames",
+      "kind": "method",
+      "path": "clipes/renderizador.js",
+      "span": "L144-L144",
+      "signature": "get totalFrames()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f405859779a75c5b691dfdaf73d0dad09552f5d0ca652958beb02377a703dbc1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#barraDePlacar",
+      "name": "barraDePlacar",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L150-L174",
+      "signature": "function barraDePlacar(ctx, gs, marca)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b17483818d1a90825f3b33c05c47a74c401630316b4ad3beada878a816d59932",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#carregarTexturas",
+      "name": "carregarTexturas",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L30-L34",
+      "signature": "async function carregarTexturas(caminhos)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "cd441c9a550c2d19806727b987b40086f031dc4456ea9f1808918898434a9eab",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#cortar",
+      "name": "cortar",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L294-L298",
+      "signature": "function cortar(ctx, texto, max)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "3d5583cb7bd3d991a6abfff9e0d7f03275b446846b617ce30b05652b6d58f323",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#doisDigitos",
+      "name": "doisDigitos",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L27-L27",
+      "signature": "doisDigitos = (n)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a580ae743332456d50bfce2b83072f7187182c0825c2f8bf6cf2a9831b87632b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#faixaDeGol",
+      "name": "faixaDeGol",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L203-L292",
+      "signature": "function faixaDeGol(ctx, info, t)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ffb4abcf1725154d022adb190583ea6d98433fa9fe672ee1abe9d4a468816ba9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#FONTE",
+      "name": "FONTE",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L198-L198",
+      "signature": "FONTE = (peso, tam)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "27430207c66212e936bb973c35a02b08bbba701edf7c5210644f864b881a450b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#marcaDagua",
+      "name": "marcaDagua",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L177-L194",
+      "signature": "function marcaDagua(ctx, marca)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f2346f14f50265bea490bda0cd74a14d8f11d9e741f27631629a4cd93b555a28",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#mola",
+      "name": "mola",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L200-L200",
+      "signature": "mola = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "662f85e079d3b90b9c1495b1d129c4a6a1e8d14b185440d354aedb9b3846e377",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#novoCanvas",
+      "name": "novoCanvas",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L8-L13",
+      "signature": "novoCanvas = (w = 1, h = 1)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e389740d05c171e981f22a8bdeadc0113b3129f400602bb82272fb63d8b2fd0f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#relogioDoJogo",
+      "name": "relogioDoJogo",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L28-L28",
+      "signature": "relogioDoJogo = (s)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "459f52a3030a8d7d51307521c3cd519c42b6013bc7fb69c33572bad08e6d7f56",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/renderizador.js#suave",
+      "name": "suave",
+      "kind": "function",
+      "path": "clipes/renderizador.js",
+      "span": "L199-L199",
+      "signature": "suave = (x)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "117135d1326278088f01a73ec4b45e8100cdeeb4ed864b60150279c41b950e2b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/testar.js",
+      "name": "testar.js",
+      "kind": "file",
+      "path": "clipes/testar.js",
+      "span": "L1-L30",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bb234176a4248c45b871658fd4b1130791fc6abd77f3a1c62777cbdb8ef5b53b",
+      "chars": 1776,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/testar.js#mb",
+      "name": "mb",
+      "kind": "function",
+      "path": "clipes/testar.js",
+      "span": "L22-L22",
+      "signature": "mb = (arq)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "18cfd9be6fa6eae49dcf101217a206e4203856ba3dcb989e894adcc1262f2a8e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "destinos.js",
+      "name": "destinos.js",
+      "kind": "file",
+      "path": "destinos.js",
+      "span": "L1-L34",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "26487bc65ea47049e59509d3327c3f79623fba6a223288047c0cf42ab5e286c0",
+      "chars": 1849,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "destinos.js#ehWebhook",
+      "name": "ehWebhook",
+      "kind": "function",
+      "path": "destinos.js",
+      "span": "L7-L7",
+      "signature": "ehWebhook = (v)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "37851c070887b387541d9b30f81d08d4ba3bd56107bd0d6261ba5624145eb784",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "destinos.js#enviar",
+      "name": "enviar",
+      "kind": "function",
+      "path": "destinos.js",
+      "span": "L14-L31",
+      "signature": "async function enviar(client, destino, payload)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "34dde40e37273b615adb45acf37a933b74e2aecb86b856ccf1c409876943571e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "destinos.js#preenchido",
+      "name": "preenchido",
+      "kind": "function",
+      "path": "destinos.js",
+      "span": "L8-L8",
+      "signature": "preenchido = (v)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "47114f185394a1f8e58a04fb70e8d05a7cc91cdb989f388639bfab1f837c841c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js",
+      "name": "ranking.js",
+      "kind": "file",
+      "path": "ranking.js",
+      "span": "L1-L197",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ff75e0ce605b31023f71344527bde3f6d6e3c4cd55dfa4018e25ed337d1def69",
+      "chars": 10520,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#brt",
+      "name": "brt",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L9-L9",
+      "signature": "brt = (ms)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "812718f9e3fdf907fd5e3f3f7f2bcff965cb4ca88cd1231ba2a2be665a32fe4d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#chaveDaSemana",
+      "name": "chaveDaSemana",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L52-L52",
+      "signature": "chaveDaSemana = (ms)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "bb98f2bb9b8c976a192b6874e00ac3077ce7be8afc30351411e2da38bd42af21",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#dataCurta",
+      "name": "dataCurta",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L24-L24",
+      "signature": "dataCurta = (ms)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7c47921bbb8400a94eb4ac84cf68dea82cdac80cd696f97c1cbaa12b22f1a0c5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#deBrt",
+      "name": "deBrt",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L10-L10",
+      "signature": "deBrt = (d)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ac1dcb551226937d0893fbde650ad9cd4048b8b55c766e30aeda264e15eb70df",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#ficha",
+      "name": "ficha",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L154-L168",
+      "signature": "function ficha(t)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d9394f6994f8908671d406472a3ca1192221a2672fe3ff93eeca363ebaf6b6b4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#inicioDaSemana",
+      "name": "inicioDaSemana",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L12-L17",
+      "signature": "function inicioDaSemana(ms)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "3cb1e3b6e9f11f907ff23713bcac6581b82005dcc1a75118551ac1e01a15f0b2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#inicioDoMes",
+      "name": "inicioDoMes",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L18-L21",
+      "signature": "function inicioDoMes(ms, deslocamento = 0)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2005332a1e5127566cb906f386576ef2cd4ead739058a655775210d9c524645b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#jogadoresVistos",
+      "name": "jogadoresVistos",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L172-L185",
+      "signature": "function jogadoresVistos(db)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "64f8418ed63d364ef6099a1f91853945435428944e2ae66dad4615cd09a59d20",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#num",
+      "name": "num",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L97-L97",
+      "signature": "num = (x, casas = 0)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "93c3eff3bb6b53cdf41bb94ca78ccfc7f087abb74007a2c38c14238aa8f3331b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#periodo",
+      "name": "periodo",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L35-L49",
+      "signature": "function periodo(nome, agora = Date.now())",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "37c201101ba454f4b5aa2c87d4ecc0b1b678d80aa7dbe01b9cffdb5c83a42649",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#pl",
+      "name": "pl",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L98-L98",
+      "signature": "pl = (n, um, varios)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2abf11933f020fd12bcd9b4cb7d1f41579c868eadc39a7058cfcab82b05a8412",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#premiacao",
+      "name": "premiacao",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L141-L151",
+      "signature": "function premiacao(soma, minJogos)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a608fe067fb9d39afd193cbc109ab794855d18faca9e814fb1f28d394b3843a6",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#ranking",
+      "name": "ranking",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L122-L127",
+      "signature": "function ranking(soma, categoria, minJogos = 3)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5346252f09478eb398e3a20fc0ca89527e9f171b9f596a0511a185041b562739",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#somar",
+      "name": "somar",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L60-L94",
+      "signature": "function somar(db, faixa)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "bacc9f924cf863ea52a7ad459a9fb25a75103b7c655d89a3144e4576d4bef272",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "ranking.js#sumulaValida",
+      "name": "sumulaValida",
+      "kind": "function",
+      "path": "ranking.js",
+      "span": "L188-L191",
+      "signature": "function sumulaValida(m)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "006fda4af61c5f0b7cabf50f76af56e2518381b7e98c1aa878462d90078e1ec1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "testes/midia.test.js",
+      "name": "midia.test.js",
+      "kind": "file",
+      "path": "testes/midia.test.js",
+      "span": "L1-L244",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b6371dabef223cb11879f3058c2fd7eb3d2b7ddcb10d36bcc3698a4e57b16f69",
+      "chars": 10442,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "testes/midia.test.js#ambiente",
+      "name": "ambiente",
+      "kind": "function",
+      "path": "testes/midia.test.js",
+      "span": "L47-L122",
+      "signature": "function ambiente(t, opcoes = {})",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "fef56d205b98e100a5358fdd4e7a121e0a6efd237549f0ad0831c5dc43f2680c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "testes/midia.test.js#ambiente.gerar",
+      "name": "gerar",
+      "kind": "function",
+      "path": "testes/midia.test.js",
+      "span": "L113-L120",
+      "signature": "async function gerar(cfg = {}, pedidos = lances(), aoFicarPronto)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1676ad80f31678b15c77fbca3c137f17ec1bd272dc10abd2287b0eee33d4754c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "testes/midia.test.js#decodificar",
+      "name": "decodificar",
+      "kind": "function",
+      "path": "testes/midia.test.js",
+      "span": "L124-L131",
+      "signature": "function decodificar(arquivo)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "c7c6adac7ca5d45ecd4e8adff1cf1e236f271bcdaea3e0cc7d1c93aaa41dc9c4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "testes/midia.test.js#lances",
+      "name": "lances",
+      "kind": "function",
+      "path": "testes/midia.test.js",
+      "span": "L37-L40",
+      "signature": "lances = (tipo = \"gol\")",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2717d157e8a69db72e231aa9d458885ed1615451e6518f9d2686e582d409d6ec",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "testes/midia.test.js#replay",
+      "name": "replay",
+      "kind": "function",
+      "path": "testes/midia.test.js",
+      "span": "L16-L34",
+      "signature": "function replay()",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a193347a985fddb1462e7993faa50b48a7c18babc190f0094a7306f978bf1240",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "bot.js",
+      "target": "bot.js#autocompletar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#importarHistorico",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#lerMensagem",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#opcaoPeriodo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#premiacaoDaSemana",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#responder",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#salvar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#autocompletar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#descreverAuth",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#ehAdmin",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#embedPremiacao",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#embedRanking",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#importarHistorico",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#lerMensagem",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#opcaoPeriodo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#premiacaoDaSemana",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#quem",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#repassarSumula",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#responder",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js",
+      "target": "bot.js#salvar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#autocompletar",
+      "target": "bot.js#descreverAuth",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#embedPremiacao",
+      "target": "bot.js#quem",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#embedRanking",
+      "target": "bot.js#quem",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#importarHistorico",
+      "target": "bot.js#lerMensagem",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#lerMensagem",
+      "target": "bot.js#repassarSumula",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#lerMensagem",
+      "target": "bot.js#salvar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#premiacaoDaSemana",
+      "target": "bot.js#embedPremiacao",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#premiacaoDaSemana",
+      "target": "bot.js#salvar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#premiacaoDaSemana",
+      "target": "destinos.js#enviar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "bot.js#premiacaoDaSemana",
+      "target": "destinos.js#preenchido",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "bot.js#repassarSumula",
+      "target": "destinos.js#enviar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "bot.js#repassarSumula",
+      "target": "destinos.js#preenchido",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "bot.js#responder",
+      "target": "bot.js#descreverAuth",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#responder",
+      "target": "bot.js#ehAdmin",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#responder",
+      "target": "bot.js#embedPremiacao",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#responder",
+      "target": "bot.js#embedRanking",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#responder",
+      "target": "bot.js#importarHistorico",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "bot.js#responder",
+      "target": "bot.js#salvar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#apagarPastas",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#baixar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#buscarPedacos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#cfgGifs",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#espera",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#gerar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#guardarPedaco",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#iniciar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#lerJson",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#lerLances",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#limpar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#limparPedacosVelhos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#mensagem",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#mesmoServidor",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#pastaDa",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#pedacosAte",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#postar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#postarLances",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#postarReplay",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#postarUm",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#processarPedaco",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#processarRec",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#proximo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#repassarReplay",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js",
+      "target": "clipes.js#vazio",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#baixar",
+      "target": "clipes.js#espera",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#buscarPedacos",
+      "target": "clipes.js#guardarPedaco",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#buscarPedacos",
+      "target": "clipes.js#lerLances",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#gerar",
+      "target": "clipes.js#cfgGifs",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#guardarPedaco",
+      "target": "clipes.js#baixar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#guardarPedaco",
+      "target": "clipes.js#pastaDa",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#iniciar",
+      "target": "clipes.js#limparPedacosVelhos",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#iniciar",
+      "target": "clipes.js#mensagem",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#iniciar",
+      "target": "clipes.js#vazio",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#lerLances",
+      "target": "clipes.js#baixar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#mensagem",
+      "target": "clipes.js#proximo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#pedacosAte",
+      "target": "clipes.js#buscarPedacos",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#pedacosAte",
+      "target": "clipes.js#espera",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#pedacosAte",
+      "target": "clipes.js#lerJson",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#pedacosAte",
+      "target": "clipes.js#pastaDa",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#pedacosAte",
+      "target": "clipes.js#pedacosAte.faltando",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#pedacosAte",
+      "target": "clipes.js#pedacosAte.faltando",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#postar",
+      "target": "clipes.js#limpar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#postar",
+      "target": "destinos.js#enviar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes.js#postarLances",
+      "target": "clipes.js#postarUm",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#postarReplay",
+      "target": "destinos.js#enviar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes.js#postarReplay",
+      "target": "destinos.js#preenchido",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes.js#postarUm",
+      "target": "clipes.js#postar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#cfgGifs",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#gerar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#guardarPedaco",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#lerJson",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#lerLances",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#pastaDa",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#pedacosAte",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#postarLances",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarPedaco",
+      "target": "clipes.js#postarReplay",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarRec",
+      "target": "clipes.js#apagarPastas",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarRec",
+      "target": "clipes.js#baixar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarRec",
+      "target": "clipes.js#gerar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarRec",
+      "target": "clipes.js#lerLances",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarRec",
+      "target": "clipes.js#postarUm",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#processarRec",
+      "target": "clipes.js#repassarReplay",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#proximo",
+      "target": "bot.js#salvar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes.js#proximo",
+      "target": "clipes.js#processarPedaco",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#proximo",
+      "target": "clipes.js#processarRec",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#proximo",
+      "target": "clipes.js#proximo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#repassarReplay",
+      "target": "clipes.js#mesmoServidor",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes.js#repassarReplay",
+      "target": "destinos.js#enviar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes.js#repassarReplay",
+      "target": "destinos.js#preenchido",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#corHax",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#desenharFaixa",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#discoDoJogador",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#escrever",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#fotoDoJogador",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#letrasAnim",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#limitar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#misturar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#mola",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#onda",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#placarVirando",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#preparoTexto",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#suave",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#desenharFaixa.forma",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#desenharFaixa.rgba",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#discoDoJogador",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#escrever",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#fotoDoJogador",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#letrasAnim",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#misturar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#mola",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#onda",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#placarVirando",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#preparoTexto",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#suave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#desenharFaixa.forma",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#desenharFaixa",
+      "target": "clipes/faixa.js#desenharFaixa.rgba",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#discoDoJogador",
+      "target": "clipes/faixa.js#corHax",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#discoDoJogador",
+      "target": "clipes/faixa.js#discoDoJogador.fam",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#discoDoJogador",
+      "target": "clipes/faixa.js#discoDoJogador.fam",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#escrever",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/faixa.js#letrasAnim",
+      "target": "clipes/faixa.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#letrasAnim",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/faixa.js#mola",
+      "target": "clipes/faixa.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#placarVirando",
+      "target": "clipes/faixa.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#placarVirando",
+      "target": "clipes/faixa.js#mola",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#placarVirando",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/faixa.js#preparoTexto",
+      "target": "clipes/faixa.js#preparoTexto.ajustar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#preparoTexto",
+      "target": "clipes/faixa.js#preparoTexto.ajustar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js#preparoTexto.ajustar",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/faixa.js#suave",
+      "target": "clipes/faixa.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#gerarClipes",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#gerarDePedacos",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#acharFfmpeg",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#acharGifsicle",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#executar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#filtroGif",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#frameDoTempo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#gerarClipes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#gerarDePedacos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#gravarVideo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#mapear",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#rodar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#virarGif",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js",
+      "target": "clipes/gerar.js#virarMp4",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#acharFfmpeg",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#frameDoTempo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gerarClipes.corte",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gerarClipes.entregar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gerarClipes.janela",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gravarVideo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#mapear",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#virarGif",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#virarMp4",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/recursos.js#garantirTexturas",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gerarClipes.corte",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gerarClipes.entregar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarClipes",
+      "target": "clipes/gerar.js#gerarClipes.janela",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarDePedacos",
+      "target": "clipes/gerar.js#gerarClipes",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarDePedacos",
+      "target": "clipes/gerar.js#gerarDePedacos.ajustar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gerarDePedacos",
+      "target": "clipes/juntar.js#juntar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/gerar.js#gerarDePedacos",
+      "target": "clipes/gerar.js#gerarDePedacos.ajustar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#gravarVideo",
+      "target": "clipes/gerar.js#rodar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#rodar",
+      "target": "clipes/gerar.js#executar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#virarGif",
+      "target": "clipes/gerar.js#acharGifsicle",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#virarGif",
+      "target": "clipes/gerar.js#executar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#virarGif",
+      "target": "clipes/gerar.js#filtroGif",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#virarGif",
+      "target": "clipes/gerar.js#rodar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/gerar.js#virarMp4",
+      "target": "clipes/gerar.js#rodar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#campos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#confere",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#estados",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#foto",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#iguais",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#juntar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js",
+      "target": "clipes/juntar.js#montar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#confere",
+      "target": "clipes/juntar.js#estados",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#confere",
+      "target": "clipes/juntar.js#iguais",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#confere",
+      "target": "clipes/juntar.js#montar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#estados",
+      "target": "clipes/juntar.js#foto",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#juntar",
+      "target": "clipes/juntar.js#confere",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#juntar",
+      "target": "clipes/juntar.js#montar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/juntar.js#montar",
+      "target": "clipes/juntar.js#campos",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#bolinha",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#brilhoBolinha",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#brilhoFaixa",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#desenharEt",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#desenharFundo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#desenharPlacar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#fonte",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#limitar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#mola",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#nomeDoTime",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#numerosDoPlacar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#preparar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#suave",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js",
+      "target": "clipes/placar.js#texto",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#brilhoBolinha",
+      "target": "clipes/placar.js#suave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#brilhoFaixa",
+      "target": "clipes/placar.js#suave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharFundo",
+      "target": "clipes/placar.js#bolinha",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharFundo",
+      "target": "clipes/placar.js#desenharEt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#brilhoBolinha",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#brilhoFaixa",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#nomeDoTime",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#numerosDoPlacar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#preparar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#suave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#desenharPlacar",
+      "target": "clipes/placar.js#texto",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#mola",
+      "target": "clipes/placar.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#nomeDoTime",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#nomeDoTime",
+      "target": "clipes/placar.js#suave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#numerosDoPlacar",
+      "target": "clipes/placar.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#numerosDoPlacar",
+      "target": "clipes/placar.js#mola",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#numerosDoPlacar",
+      "target": "clipes/placar.js#numerosDoPlacar.medir",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#numerosDoPlacar",
+      "target": "clipes/placar.js#numerosDoPlacar.medir",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#numerosDoPlacar.medir",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#preparar",
+      "target": "clipes/placar.js#desenharFundo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#suave",
+      "target": "clipes/placar.js#limitar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/placar.js#texto",
+      "target": "clipes/placar.js#fonte",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js",
+      "target": "clipes/recursos.js#baixarTexto",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js",
+      "target": "clipes/recursos.js#garantirTexturas",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js",
+      "target": "clipes/recursos.js#lerZip",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js",
+      "target": "clipes/recursos.js#resDatManual",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js#garantirTexturas",
+      "target": "clipes/recursos.js#baixarTexto",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js#garantirTexturas",
+      "target": "clipes/recursos.js#lerZip",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/recursos.js#garantirTexturas",
+      "target": "clipes/recursos.js#resDatManual",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#novoCanvas",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#abrir",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#barraDePlacar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#carregarTexturas",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#cortar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#doisDigitos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#faixaDeGol",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#FONTE",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#marcaDagua",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#mola",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#novoCanvas",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#relogioDoJogo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js",
+      "target": "clipes/renderizador.js#suave",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#novoCanvas",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.acompanhar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.centralizar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.comPlacarTotal",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.desenhar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.irPara",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.jogo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.moverCamera",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir",
+      "target": "clipes/renderizador.js#abrir.totalFrames",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.centralizar",
+      "target": "clipes/renderizador.js#abrir.moverCamera",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/faixa.js#desenharFaixa",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/faixa.js#fotoDoJogador",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/placar.js#desenharPlacar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/renderizador.js#abrir.comPlacarTotal",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/renderizador.js#barraDePlacar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/renderizador.js#faixaDeGol",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/renderizador.js#marcaDagua",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.desenhar",
+      "target": "clipes/renderizador.js#relogioDoJogo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#abrir.irPara",
+      "target": "clipes/renderizador.js#abrir.acompanhar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#barraDePlacar",
+      "target": "clipes/renderizador.js#marcaDagua",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#barraDePlacar",
+      "target": "clipes/renderizador.js#relogioDoJogo",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#faixaDeGol",
+      "target": "clipes/renderizador.js#cortar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#faixaDeGol",
+      "target": "clipes/renderizador.js#FONTE",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#faixaDeGol",
+      "target": "clipes/renderizador.js#mola",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#faixaDeGol",
+      "target": "clipes/renderizador.js#suave",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/renderizador.js#relogioDoJogo",
+      "target": "clipes/renderizador.js#doisDigitos",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/testar.js",
+      "target": "clipes/gerar.js#gerarClipes",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "clipes/testar.js",
+      "target": "clipes/testar.js#mb",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/testar.js",
+      "target": "clipes/testar.js#mb",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "destinos.js",
+      "target": "destinos.js#ehWebhook",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "destinos.js",
+      "target": "destinos.js#enviar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "destinos.js",
+      "target": "destinos.js#preenchido",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "destinos.js#enviar",
+      "target": "destinos.js#ehWebhook",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#num",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#pl",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#brt",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#chaveDaSemana",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#dataCurta",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#deBrt",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#ficha",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#inicioDaSemana",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#inicioDoMes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#jogadoresVistos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#num",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#periodo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#pl",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#premiacao",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#ranking",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#somar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js",
+      "target": "ranking.js#sumulaValida",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#chaveDaSemana",
+      "target": "ranking.js#inicioDaSemana",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#dataCurta",
+      "target": "ranking.js#brt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#ficha",
+      "target": "ranking.js#num",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#ficha",
+      "target": "ranking.js#pl",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#inicioDaSemana",
+      "target": "ranking.js#brt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#inicioDaSemana",
+      "target": "ranking.js#deBrt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#inicioDoMes",
+      "target": "ranking.js#brt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#inicioDoMes",
+      "target": "ranking.js#deBrt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#periodo",
+      "target": "ranking.js#brt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#periodo",
+      "target": "ranking.js#dataCurta",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#periodo",
+      "target": "ranking.js#inicioDaSemana",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#periodo",
+      "target": "ranking.js#inicioDoMes",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "ranking.js#premiacao",
+      "target": "ranking.js#ranking",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#ambiente",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#decodificar",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#lances",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#replay",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#ambiente",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#decodificar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#lances",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js",
+      "target": "testes/midia.test.js#replay",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js#ambiente",
+      "target": "clipes/renderizador.js#abrir.desenhar",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "testes/midia.test.js#ambiente",
+      "target": "clipes/renderizador.js#abrir.irPara",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "testes/midia.test.js#ambiente",
+      "target": "testes/midia.test.js#ambiente.gerar",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "testes/midia.test.js#ambiente.gerar",
+      "target": "testes/midia.test.js#lances",
+      "relation": "calls",
+      "confidence": "extracted"
+    }
+  ]
+}

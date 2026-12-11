@@ -3,7 +3,11 @@
   "version": "1.1.0",
   "description": "Estatísticas, premiação e GIFs dos lances da sala Real Soccer x11",
   "main": "bot.js",
-  "scripts": { "start": "node bot.js", "testar-gif": "node clipes/testar.js" },
+  "scripts": {
+    "start": "node bot.js",
+    "test": "node testes/midia.test.js",
+    "testar-gif": "node clipes/testar.js"
+  },
   "engines": { "node": ">=18" },
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",

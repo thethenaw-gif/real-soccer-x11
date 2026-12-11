@@ -1,0 +1,18 @@
+{
+  "lastQuery": "Pode realizar a proxima etapa",
+  "perAgentQuery": {},
+  "graftReads": 0,
+  "sourceReads": 0,
+  "savedTokens": 0,
+  "injectedPointers": [
+    "destinos.js",
+    "clipes/gerar.js:L184-L261",
+    "clipes/renderizador.js",
+    "clipes.js:L68-L85",
+    "clipes/gerar.js:L152-L177"
+  ],
+  "nudges": 2,
+  "injectedNotes": [
+    "/home/maldak/real-soccer-x11/.trail/learnings/2026-12-11-mp4-direto-conserva-uma-base-de-maldak123.md"
+  ]
+}

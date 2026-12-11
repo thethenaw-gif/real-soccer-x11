@@ -1,0 +1,17 @@
+# ranking.js
+
+- brt · function · L9-L9 — brt = (ms)
+- deBrt · function · L10-L10 — deBrt = (d)
+- inicioDaSemana · function · L12-L17 — function inicioDaSemana(ms)
+- inicioDoMes · function · L18-L21 — function inicioDoMes(ms, deslocamento = 0)
+- dataCurta · function · L24-L24 — dataCurta = (ms)
+- periodo · function · L35-L49 — function periodo(nome, agora = Date.now())
+- chaveDaSemana · function · L52-L52 — chaveDaSemana = (ms)
+- somar · function · L60-L94 — function somar(db, faixa)
+- num · function · L97-L97 — num = (x, casas = 0)
+- pl · function · L98-L98 — pl = (n, um, varios)
+- ranking · function · L122-L127 — function ranking(soma, categoria, minJogos = 3)
+- premiacao · function · L141-L151 — function premiacao(soma, minJogos)
+- ficha · function · L154-L168 — function ficha(t)
+- jogadoresVistos · function · L172-L185 — function jogadoresVistos(db)
+- sumulaValida · function · L188-L191 — function sumulaValida(m)

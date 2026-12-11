@@ -1,0 +1,18 @@
+# clipes/gerar.js
+
+- acharFfmpeg · function · L48-L51 — function acharFfmpeg(config)
+- executar · function · L54-L67 — function executar(programa, args, entrada)
+- rodar · function · L69-L69 — rodar = (ffmpeg, args, entrada)
+- mapear · function · L72-L99 — function mapear(bytes, opcoes)
+- frameDoTempo · function · L103-L106 — function frameDoTempo(mapa, jogo, tempo)
+- gravarVideo · function · L112-L138 — async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualidadeFinal = null)
+- acharGifsicle · function · L141-L146 — async function acharGifsicle()
+- filtroGif · function · L148-L149 — filtroGif = (largura, fps, cores)
+- virarGif · function · L152-L177 — async function virarGif(video, saida, limite, ffmpegBin, corte = [])
+- virarMp4 · function · L180-L192 — async function virarMp4(video, saida, limite, ffmpegBin, corte, alturaBase)
+- gerarClipes · function · L196-L284 — async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null)
+- entregar · function · L236-L236 — entregar = (c)
+- janela · function · L240-L240 — janela = (antes, depois)
+- corte · function · L247-L247 — corte = (j)
+- gerarDePedacos · function · L292-L318 — async function gerarDePedacos(m)
+- ajustar · function · L297-L298 — ajustar = (lances, ji)

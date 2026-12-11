@@ -1,0 +1,15 @@
+# bot.js
+
+- salvar · function · L29-L33 — function salvar()
+- lerMensagem · function · L36-L53 — async function lerMensagem(msg, reagir)
+- repassarSumula · function · L58-L63 — function repassarSumula(msg)
+- importarHistorico · function · L67-L82 — async function importarHistorico(completo)
+- quem · function · L85-L85 — quem = (t)
+- embedRanking · function · L88-L99 — function embedRanking(categoria, nomePeriodo)
+- embedPremiacao · function · L101-L113 — function embedPremiacao(nomePeriodo)
+- premiacaoDaSemana · function · L116-L136 — async function premiacaoDaSemana()
+- opcaoPeriodo · function · L139-L140 — opcaoPeriodo = (o, padrao)
+- ehAdmin · function · L166-L166 — ehAdmin = (i)
+- descreverAuth · function · L168-L173 — function descreverAuth(v)
+- autocompletar · function · L175-L182 — async function autocompletar(i)
+- responder · function · L184-L258 — async function responder(i)
