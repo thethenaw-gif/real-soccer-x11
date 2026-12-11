@@ -1,5 +1,5 @@
 {
-  "lastQuery": "Pode realizar a proxima etapa",
+  "lastQuery": "at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/node_modules/node-datachannel/dist/cjs/lib/node-datachannel.cjs:5:25)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/node_modules/node-datachannel/dist/cjs/lib/node-datachannel.cjs',\n    '/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/node_modules/node-datachannel/dist/cjs/lib/index.cjs',\n    '/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/node_modules/node-datachannel/dist/cjs/polyfill/RTCPeerConnection.cjs',\n    '/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/node_modules/node-datachannel/dist/cjs/polyfill/index.cjs',\n    '/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/src/indexCommon.js',\n    '/home/opc/real-soccer-x11/bot-discord/node_modules/node-haxball/src/index.js',\n    '/home/opc/real-soccer-x11/bot-discord/clipes/renderizador.js',\n    '/home/opc/real-soccer-x11/bot-discord/clipes/gerar.js'\n  ]\n}\n\nNode.js v26.13.1\n[clipes] Erro na mensagem 1580820125152710827 o gerador parou (código 1)o node-datachannel está dando erro na VPS, quando o bot do discord tenta fazer o replay",
   "perAgentQuery": {},
   "graftReads": 0,
   "sourceReads": 0,
@@ -13,6 +13,7 @@
   ],
   "nudges": 2,
   "injectedNotes": [
-    "/home/maldak/real-soccer-x11/.trail/learnings/2026-12-11-mp4-direto-conserva-uma-base-de-maldak123.md"
+    "/home/maldak/real-soccer-x11/.trail/learnings/2026-12-11-mp4-direto-conserva-uma-base-de-maldak123.md",
+    "/home/maldak/real-soccer-x11/.trail/learnings/2026-12-11-as-capturas-da-vps-mostram-picos-maldak123.md"
   ]
 }

@@ -258,3 +258,18 @@ test("perfil mede uma renderização direta", async (t) => {
   assert.ok(m.desenhoMs > 0 && m.desenhoMs <= m.renderComEncoderMs);
   assert.equal(m.conversaoMs, 0);
 });
+
+test("o worker de replay inicia sem carregar WebRTC", () => {
+  const worker = require.resolve("../clipes/gerar");
+  const script = `
+    const Module = require("node:module");
+    const carregar = Module._load;
+    Module._load = function (nome, ...args) {
+      if (nome.includes("node-datachannel")) throw new Error("WebRTC indisponível");
+      return carregar.call(this, nome, ...args);
+    };
+    require(process.argv[1]);
+  `;
+  const r = spawnSync(process.execPath, ["-e", script, worker], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+});
