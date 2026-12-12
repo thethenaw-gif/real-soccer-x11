@@ -1,0 +1,24 @@
+{
+  "lastQuery": "[perfil-replay] {\"framesReplay\":4653,\"mapaMs\":951.1735749999999}\n[perfil-clipe] {\"formato\":\"mp4\",\"presetMp4Direto\":\"veryfast\",\"escritaPipeMs\":725.7857520000216,\"bytesPipe\":7100006400,\"indice\":0,\"framesEnviados\":856,\"tentativas\":1,\"fallbackMp4\":false,\"avancoCameraMs\":912.6125030000712,\"esperaDrainMs\":23940.891508000055,\"fimEncoderMs\":1064.8787689999954,\"tentativasGif\":[],\"campoMs\":9372.963080999943,\"placarMs\":1052.3544040000588,\"faixaMs\":752.7230129999771,\"pixelsMs\":19607.32543900014,\"desenhoMs\":30790.249035000077,\"renderComEncoderMs\":58448.413274,\"conversaoMs\":0,\"bytesGif\":0,\"bytesMp4\":4388774,\"sucesso\":true}\n[perfil-clipe] {\"formato\":\"gif\",\"presetMp4Direto\":null,\"escritaPipeMs\":524.183288999986,\"bytesPipe\":561945600,\"indice\":1,\"framesEnviados\":271,\"tentativas\":1,\"fallbackMp4\":false,\"avancoCameraMs\":607.1275780000869,\"esperaDrainMs\":2148.592620000112,\"fimEncoderMs\":497.56108400000085,\"tentativasGif\":[{\"motor\":\"gifsicle\",\"largura\":960,\"fps\":25,\"perda\":90,\"bytes\":9502548,\"limiteBytes\":9961472,\"baseMs\":4087.8254009999946,\"duracaoMs\":16101.710217999993,\"coube\":true}],\"campoMs\":2521.7797790000404,\"placarMs\":272.5483739999836,\"faixaMs\":0,\"pixelsMs\":1388.5923249999541,\"desenhoMs\":4183.931245999949,\"renderComEncoderMs\":8894.023930000003,\"conversaoMs\":16116.936192000008,\"bytesGif\":9502548,\"bytesMp4\":0,\"sucesso\":true}\n[clipes] Rec 1581112546348236812: 2/2 lance(s) em 85 s",
+  "perAgentQuery": {},
+  "graftReads": 0,
+  "sourceReads": 0,
+  "savedTokens": 0,
+  "injectedPointers": [
+    "destinos.js",
+    "clipes/gerar.js:L184-L261",
+    "clipes/renderizador.js",
+    "clipes.js:L68-L85",
+    "clipes/gerar.js:L152-L177",
+    "clipes/gerar.js:L113-L151",
+    "bot.js:L85-L85",
+    "clipes/testar.js",
+    "clipes.js:L152-L171"
+  ],
+  "nudges": 2,
+  "injectedNotes": [
+    "/home/maldak/real-soccer-x11/.trail/learnings/2026-12-11-mp4-direto-conserva-uma-base-de-maldak123.md",
+    "/home/maldak/real-soccer-x11/.trail/learnings/2026-12-11-as-capturas-da-vps-mostram-picos-maldak123.md"
+  ],
+  "summarized": true
+}

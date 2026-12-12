@@ -1,0 +1,17 @@
+# clipes/placar.js
+
+- fonte · function · L13-L13 — fonte = (tam)
+- desenharFundo · function · L26-L85 — function desenharFundo(ctx)
+- desenharEt · function · L87-L103 — function desenharEt(ctx, x, y)
+- bolinha · function · L106-L129 — function bolinha(ctx, x, y, [claro, meio, escuro])
+- texto · function · L132-L144 — function texto(ctx, t, x, y, tam, cor, max)
+- preparar · function · L147-L160 — function preparar(W, H, tamanho)
+- limitar · function · L164-L164 — limitar = (x)
+- suave · function · L165-L165 — suave = (x)
+- mola · function · L166-L166 — mola = (x)
+- brilhoBolinha · function · L170-L183 — function brilhoBolinha(ctx, time, t)
+- brilhoFaixa · function · L186-L199 — function brilhoFaixa(ctx, time, t)
+- numerosDoPlacar · function · L202-L232 — function numerosDoPlacar(ctx, gs, gol)
+- medir · function · L205-L208 — medir = ()
+- nomeDoTime · function · L237-L271 — function nomeDoTime(ctx, nome, x, t, time)
+- desenharPlacar · function · L275-L303 — function desenharPlacar(ctx, gs, relogio, tamanho = 0.2, gol = null)

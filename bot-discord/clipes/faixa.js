@@ -73,6 +73,26 @@ function discoDoJogador(ctx, r, j) {
   ctx.beginPath(); ctx.arc(0, 0, r - ctx.lineWidth / 2, 0, Math.PI * 2); ctx.stroke();
 }
 
+// Cada contexto guarda apenas o layout do lance atual. A escala muda com a resolução.
+const layoutDaFaixa = new WeakMap();
+function prepararTextos(ctx, info, time, escala) {
+  const anterior = layoutDaFaixa.get(ctx);
+  if (anterior && anterior.info === info && anterior.escala === escala) return anterior;
+
+  const nome = (info.autor || `gol do ${NOME_TIME[time]}`).toUpperCase();
+  const sub = (info.contra ? "gol contra" : info.assist ? `assist. ${info.assist}` : "").toUpperCase();
+  const [r, b] = String(info.placar || "").split(/\s*x\s*/);
+  const quando = String(info.quando || "").toUpperCase();
+  const gol = preparoTexto(ctx, "GOL", 46, 200, 46);
+  const pNome = preparoTexto(ctx, nome, 46, 560, 30);
+  const pSub = sub ? preparoTexto(ctx, sub, 27, 640, 20) : null;
+  const pPlacar = info.placar ? preparoTexto(ctx, `${r} - ${b}`, 46, 200, 30) : null;
+  const pQuando = quando ? preparoTexto(ctx, quando, 27, 260, 20) : null;
+  const layout = { info, escala, r, b, gol, pNome, pSub, pPlacar, pQuando };
+  layoutDaFaixa.set(ctx, layout);
+  return layout;
+}
+
 // info: { time, autor, assist, contra, placar ("2 x 1"), quando ("1º tempo 12:34") }; t = segundos desde o gol;
 // jogador: fotoDoJogador(...); tamanho: 1 = padrão (o cartão tem 8,5% da altura do vídeo); tema: "claro" (padrão) ou "escuro"
 function desenharFaixa(ctx, info, t, jogador, tamanho = 1, tema = "claro") {
@@ -87,16 +107,7 @@ function desenharFaixa(ctx, info, t, jogador, tamanho = 1, tema = "claro") {
   ctx.resetTransform();
   ctx.scale(k, k);
 
-  // Textos (medidos antes, para o cartão ter o tamanho do conteúdo)
-  const nome = (info.autor || `gol do ${NOME_TIME[time]}`).toUpperCase();
-  const sub = (info.contra ? "gol contra" : info.assist ? `assist. ${info.assist}` : "").toUpperCase();
-  const [r, b] = String(info.placar || "").split(/\s*x\s*/);
-  const quando = String(info.quando || "").toUpperCase();
-  const gol = preparoTexto(ctx, "GOL", 46, 200, 46);
-  const pNome = preparoTexto(ctx, nome, 46, 560, 30);
-  const pSub = sub ? preparoTexto(ctx, sub, 27, 640, 20) : null;
-  const pPlacar = info.placar ? preparoTexto(ctx, `${r} - ${b}`, 46, 200, 30) : null;
-  const pQuando = quando ? preparoTexto(ctx, quando, 27, 260, 20) : null;
+  const { r, b, gol, pNome, pSub, pPlacar, pQuando } = prepararTextos(ctx, info, time, k);
 
   const ESQ = 132;                                   // onde começa o texto (depois da bolinha)
   const largEsq = Math.max(gol.w + 16 + pNome.w, pSub ? pSub.w : 0);
@@ -212,8 +223,9 @@ function letrasAnim(ctx, p, x, y, cor, anim) {
   ctx.fillStyle = cor; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const esp = Math.round(p.tam * 0.04);
   let cx = x;
-  for (const [i, c] of [...p.txt].entries()) {
-    const w = ctx.measureText(c).width;
+  if (!p.letras) p.letras = Array.from(p.txt, (c) => ({ c, w: ctx.measureText(c).width }));
+  for (let i = 0; i < p.letras.length; i++) {
+    const { c, w } = p.letras[i];
     const a = anim(i);
     if (a.alfa > 0) {
       ctx.save();

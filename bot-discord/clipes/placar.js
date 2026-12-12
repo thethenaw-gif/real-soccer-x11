@@ -234,16 +234,27 @@ function numerosDoPlacar(ctx, gs, gol) {
 // Nome do time. No gol (t = segundos desde o gol), o do time que marcou ganha vida: as letras pulam uma
 // depois da outra (duas ondas), ficam na cor do time com um brilho em volta e voltam ao normal.
 const VINHO = [102, 12, 61];
+const medidasDosTimes = new WeakMap();
 function nomeDoTime(ctx, nome, x, t, time) {
   const tam = 124, espaco = Math.round(tam * 0.04);
   ctx.save();
   ctx.font = fonte(tam);
   ctx.letterSpacing = "0px";
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  const larg = [...nome].map((c) => ctx.measureText(c).width);
-  const total = larg.reduce((a, b) => a + b, 0) + espaco * (nome.length - 1);
-  const m = ctx.measureText("R");
-  const base = 325 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  let medidas = medidasDosTimes.get(ctx);
+  if (!medidas) {
+    medidas = new Map();
+    medidasDosTimes.set(ctx, medidas);
+  }
+  let layout = medidas.get(nome);
+  if (!layout) {
+    const larg = [...nome].map((c) => ctx.measureText(c).width);
+    const total = larg.reduce((a, b) => a + b, 0) + espaco * (nome.length - 1);
+    const m = ctx.measureText("R");
+    layout = { larg, total, base: 325 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 };
+    medidas.set(nome, layout);
+  }
+  const { larg, total, base } = layout;
   // Cor e brilho: vinho -> cor do time -> vinho
   let mistura = 0;
   if (t != null) mistura = t < 0.2 ? suave(t / 0.2) : t < 1.6 ? 1 : 1 - suave((t - 1.6) / 0.6);

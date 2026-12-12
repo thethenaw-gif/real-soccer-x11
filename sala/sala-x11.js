@@ -10,172 +10,181 @@
  * Estatísticas (craque da partida, !stats, súmula no Discord): cole o estatisticas.js DEPOIS deste
  * arquivo. É opcional; o gerador (gerador/index.html) já junta os dois.
  */
+const HaxballJS = require("haxball.js").default;
+const nodeDatachannel = require("node-datachannel/polyfill");
+require('dotenv').config()
 
 // ===================== CONFIGURAÇÃO =====================
 const SCRIPT_VERSION = "2026-12-10a";   // aparece no !versao (para saber qual script a sala está rodando)
+HaxballJS({webrtc: nodeDatachannel}).then((HBInit) => {
+
+
 const CONFIG = {
-  roomName: "Real Soccer x11 | Sala Fechada",
-  password: "trocar123",          // senha da sala (null = sem senha)
-  maxPlayers: 25,                  // 22 jogadores + reservas/espectadores
-  public: true,                    // aparece na lista de salas (com senha, só entra quem souber)
-  token: "COLE_SEU_TOKEN_AQUI",    // https://www.haxball.com/headlesstoken
-  geo: { code: "br", lat: -23.548194885253906, lon: -46.61796569824219 },   // bandeira e posição na lista de salas (centro de SP, igual às salas "TODOS JOGAM")
-  noPlayer: true,
+    roomName: process.env.ROOM_NAME || "",
+    password: process.env.ROOM_PASSWORD || null,
+    maxPlayers: Number(process.env.MAX_PLAYERS),
+    public: process.env.PUBLIC === "true",
+    token: process.env.ROOM_TOKEN || "",
+    geo: {
+        code: process.env.GEO_CODE,
+        lat: Number(process.env.GEO_LAT),
+        lon: Number(process.env.GEO_LON)
+    },
+    noPlayer: process.env.NO_PLAYER === "true",
 
-  adminPassword: "admin123",       // !admin admin123 vira admin
-  firstPlayerIsAdmin: true,        // primeiro a entrar vira admin se não houver nenhum
+    adminPassword: process.env.ADMIN_PASSWORD || "",
+    firstPlayerIsAdmin: process.env.FIRST_PLAYER_IS_ADMIN === "true",
 
-  playersPerTeam: 11,
-  halves: 2,                       // tempos da partida (2 = dois tempos; os times trocam de lado no intervalo). ORIGINAL: 1
-  matchMinutes: 11,                // duração de CADA tempo, em minutos (+ acréscimos)
-  maxAddedSeconds: 120,
-  pausesPerTeam: 3,                // pausas por time na partida
-  requireGk: true,                 // só começa com um goleiro (!gk) em cada time
+    playersPerTeam: Number(process.env.PLAYERS_PER_TEAM),
+    halves: Number(process.env.HALVES),   // novo
+    matchMinutes: Number(process.env.MATCH_MINUTES),
+    maxAddedSeconds: Number(process.env.MAX_ADDED_SECONDS),
+    pausesPerTeam: Number(process.env.PAUSES_PER_TEAM),
+    requireGk: process.env.REQUIRE_GK === "true",
 
-  offside: true,                   // impedimento a partir do meio-campo
-  offsidePauseSeconds: 3,          // pausa para mostrar as linhas do impedimento (0 = não pausa)
-  restartSeconds: 15,              // tempo para cobrar lateral/escanteio/tiro de meta/tiro livre (senão, reverte; 0 = sem limite)
-  restartWarnSeconds: 7,           // aviso no chat quando faltar esse tempo
-  penaltySeconds: 10,              // tempo para cobrar o pênalti (os últimos 9 s aparecem no gramado). ORIGINAL: 7
-  tackles: false,                  // carrinho: X correndo perto de um adversário com a bola (!carrinho on/off). Desligado por padrão
-  tackleRange: 100,                //   distância máxima até a bola para dar o carrinho (~3 m)
-  tackleSpeed: 4.5,                //   velocidade do carrinho (correndo normal ≈ 2,9)
-  tackleSeconds: 0.5,              //   duração do carrinho
-  tackleRecoverySeconds: 0.75,     //   tempo para levantar depois (fica lento)
-  tackleRecoveryDrag: 0.07,        //   quanto fica lento levantando (força contra o movimento)
-  tackleCooldownSeconds: 3,        //   espera entre um carrinho e outro
-  tackleWarnings: 2,               //   carrinhos faltosos em disputa que só levam aviso antes do amarelo
-  fouls: true,                     // faltas por segurar quem está com a bola
-  foulSeconds: 3,                  // segundos de contato para virar falta
-  stamina: true,                   // segurar o X e soltar dá uma arrancada (!stamina liga/desliga)
-  staminaChargeSeconds: 1.5,       // quanto tempo segurando o X para carregar. ORIGINAL: 1 (agora +50%)
-  staminaSeconds: 3,               // duração da arrancada. ORIGINAL: 4 (agora -25%)
-  staminaCooldownSeconds: 4,       // espera depois da arrancada antes de poder carregar de novo
-  staminaBoost: 0.028,             // força da arrancada (aceleração extra; o normal do boneco é ~0.12). ORIGINAL: 0.04 (agora -30%)
-  randomEvents: true,              // eventos aleatórios (ver EVENTOS ALEATÓRIOS); !eventos liga/desliga
-  superStaminaChance: 0.05,        // ⚡ super stamina: chance POR PARTIDA (0.05 = ~1 a cada 20 jogos)
-  superStaminaDuration: 25,        //    quanto tempo o evento dura (s)
-  superStaminaSeconds: 10,         //    duração da arrancada durante o evento (s)
-  rainChance: 0.02,                // 🌧️ chuva: chance POR PARTIDA (0.02 = ~1 a cada 50 jogos)
-  rainDuration: 45,                //    quanto tempo a chuva dura (s). ORIGINAL: 30
-  rainBallDamping: 0.9857,         //    bola freia mais (normal 0.99): anda 30% menos. ORIGINAL: 0.983 (41% menos)
-  rainPlayerDrag: 0.0107,          //    força contra o movimento dos jogadores: ~9% mais lentos. ORIGINAL: 0.025 (21%); antes desta versão 0.0357 (30%)
-  snowChance: 0.02,                // ❄️ neve: chance POR PARTIDA; flocos + gramado escorregadio
-  snowDuration: 45,                //    quanto tempo a neve dura (s)
-  snowBallDamping: 0.993,          //    gramado congelado: a bola desliza MAIS (normal 0.99; na chuva ela anda menos)
-  snowSlide: 0.035,                //    "escorregar": força a favor do movimento (rápido, difícil frear e virar)
-  dogChance: 0.03,                 // 🐕 cachorro Kakalvo invade o campo (chance por partida)
-  ufoChance: 0.02,                 // 🛸 abdução: OVNI cruza o campo e abduz a bola que passar embaixo
-  ufoDuration: 40,                 //    quanto tempo o OVNI leva para atravessar (s)
-  ufoAbductChance: 0.5,            //    chance de levar um jogador de linha (senão, leva a bola)
-  ufoAbductSeconds: 10,            //    quanto tempo o sequestrado fica no spec antes de voltar
-  starChance: 0.03,                // ⭐ estrela: quem pegar ganha um poder (velocidade, chute ou ímã)
-  starSeconds: 20,                 //    tempo para alguém pegar a estrela (s)
-  starPowerSeconds: 30,            //    duração do poder (s). ANTES: 15
-  starSpeedBoost: 0.035,           //    força extra do poder de velocidade
-  hotPotatoChance: 0.02,           // 💣 batata quente
-  bombSeconds: 20,                 //    tempo até a bomba explodir (s)
-  bombFreezeSeconds: 10,           //    quem estiver com ela no fim fica congelado (s). ANTES: 5
-  rewindChance: 0.015,             // ⏪ volta no tempo (todo mundo volta 5 s)
-  strictRefChance: 0.03,           // 🟨 juiz rigoroso: falta por segurar com strictRefFoulSeconds
-  strictRefDuration: 120,          //    duração (s)
-  strictRefFoulSeconds: 1.5,       //    segundos de contato para a falta durante o evento
-  letPlayChance: 0.03,             // 🙈 juiz deixa o jogo correr: falta por segurar não é marcada
-  letPlayDuration: 60,             //    duração (s)
-  noPowerChance: 0.03,             // 🚫 sem power: powershot desligado
-  noPowerDuration: 60,             //    duração (s)
-  crowdPushChance: 0.5,            // 📣 empurrão da torcida: só se um time estiver perdendo por 2 ou mais
-  crowdPushDuration: 60,           //    duração (s)
-  crowdPushBoost: 0.012,           //    força extra (~10% mais rápido)
-  crowdPressureChance: 0.15,       // 📢 pressão da torcida no pênalti: menos tempo para bater
-  crowdPressureSeconds: 5,         //    tempo para bater com a pressão (s)
-  virusChance: 0.02,               // 🦠 vírus: um jogador infectado deixa lento quem chegar perto dele (e passa adiante)
-  virusSeconds: 40,                //    duração (s); no fim todo mundo se cura
-  virusDrag: 0.042,                //    lentidão dos infectados (~35% mais lentos)
-  virusRange: 60,                  //    pega a distância: quem chegar a essa distância de um infectado (borda a borda) é infectado
-  quakeChance: 0.02,               // 🌋 terremoto: trancos aleatórios na bola e nos jogadores
-  quakeSeconds: 6,                 //    duração (s)
-  quakeBallShake: 1.2,             //    força dos trancos na bola (um chute normal ≈ 6)
-  quakePlayerShake: 1.5,           //    força dos trancos nos jogadores (correndo ≈ 2,9)
-  chaosChance: 0.005,              // 🌀 caos absoluto: 3 eventos ao mesmo tempo (raríssimo: ~1 a cada 200 partidas)
-  legendaryChance: 0.001,          // 💀 cada evento lendário (~1 a cada 1000 partidas): fim do mundo, universo paralelo, mutação, boss
-  worldShrinkSeconds: 25,          //    fim do mundo: tempo para o campo encolher
-  worldHoldSeconds: 10,            //    tempo minúsculo
-  worldReturnSeconds: 8,           //    tempo para voltar ao normal
-  mutationSeconds: 30,             //    mutação genética: duração
-  bossHp: 60,                      //    boss fight: vida do chefão (cada bolada tira 1; com power, até 4). ORIGINAL: 12; depois 30
-  bossSeconds: 90,                 //    tempo para derrubar. ORIGINAL: 60
-  bossSpeed: 0.88,                 //    velocidade do chefão; ele persegue o jogador mais perto (correndo ≈ 2,9). ORIGINAL: 0.8
-  bossBalls: 5,                    //    bolas extras (máximo 5) no campo durante a luta (não fazem gol; servem para acertar o chefão)
-  bossPowerDamage: 3,              //    dano extra de uma bolada com power cheio (100% = 1 + 3)
-  bossRageSpeed: 1.5,              //    no vermelho (25% de vida ou menos) o chefão entra em fúria: velocidade x isso
-  bossSwordSpinDegrees: 60,        //    a espada gira sem parar: graus por segundo (60 = uma volta a cada 6 s)
-  bossSwordGraceSeconds: 3,        //    a espada só mata depois desse tempo (para quem estava perto do meio fugir)
-  bossGoldSeconds: 30,             //    prêmio: bola de ouro (todo chute do time vencedor sai com power cheio) por esse tempo
-  bossKillsGk: false,              //    a espada mata goleiro? (false: o goleiro escapa, senão a partida pausaria sem goleiro)
-  halftimeVote: true,              // 🗳️ votação da torcida no intervalo: o evento mais votado acontece no 2º tempo
-  halftimeVoteChance: 0.1,         //    chance de ter votação num intervalo (0.1 = ~1 a cada 10 partidas). ORIGINAL: toda partida
-  voteSeconds: 30,                 //    tempo para votar (s)
-  strongCurveChance: 0.2,          // chance de um escanteio ou tiro livre vir com "vento forte"
-  strongCurveMultiplier: 1.5,      // quanto a curva fica mais forte nesse evento. ORIGINAL: 2.5
-  perfectFreekickChance: 0.15,     // chance de um tiro livre vir com a barra travada em 100%
-  penaltyPower: 0.6,               // força fixa do pênalti (medido no motor: 0.5 → goleiro defende ~50%, 0.6 → ~20%)
-  xg: true,                        // expectativa de gol (xG) em cada chute; !xg mostra o placar de xG
-  shootout: true,                  // empate no fim = disputa de pênaltis (melhores notas batem primeiro)
-  shootoutKicks: 5,                //   cobranças de cada time antes da morte súbita
-  penaltyXg: 0.75,                 // xG do pênalti (com força 0.6 o goleiro defende ~1 em 4)
-  var: true,                       // evento: o bot erra uma decisão de propósito e o VAR corrige
-  varChancePerMatch: 0.018,        //   chance POR PARTIDA de ter um VAR (0.018 ≈ 1 a cada 55 jogos)
-  varDelaySeconds: 3,              //   a decisão errada vale por esse tempo antes do VAR chamar o lance
-  varPauseSeconds: 3,              //   pausa da revisão
-  goalReplay: true,                // recria golaços (de fora da área com power no vermelho) e gols de pênalti
-  replayPauseSeconds: 3,           // pausa depois do golaço para todo mundo ver a recriação               // força fixa do pênalti (0.5 ≈ goleiro defende ~50%, medido no motor)
-  throwChargeSeconds: 4,           // lateral: encostado na bola, a força sobe até o máximo nesse tempo, depois desce, e repete (a cor da bola mostra). ANTES: 2.5
-  throwDecaySeconds: 3,            //    sem ninguém encostando, a força volta devagar para zero (branca) nesse tempo (do máximo até zero)
-  throwLineDistance: 200,          //    lateral: distância da linha reta até a lateral (o adversário não passa dela)
-  freekickCurve: 0.02,             // comba do tiro livre: andar de lado na hora do chute faz a bola curvar (0 = sem curva)
-  powerCurve: 0.04,                // curva do chute com power no vermelho (andando de lado na hora do chute; 0 = sem curva)
-  cornerCurve: 0.045,              // curva do escanteio na direção do gol (0 = sem curva). ORIGINAL: 0.018 (0.045 era a curva com ventania)
-  powershot: true,
-  autoSwap: true,                  // no fim da partida troca os times sozinho (Red <-> Blue) para a próxima
-  normalKickStrength: 0.72,        // força do chute normal (sem power). ORIGINAL: 1.0; depois 0.8 (-20%); agora -28%. O power e as cobranças não mudam
-  powershotMax: 3.4,               // força do powershot a 100% (peso da bola; a bola normal é 1.65). ORIGINAL: 4.0 (agora -15%)
-  powershotLevelSeconds: 1.1,      // tempo para carregar cada um dos 3 níveis do powershot. ORIGINAL: 1.0 (agora +10%)
-  kmhFactor: 5,                    // conversão da velocidade da bola para km/h (estética)
+    offside: process.env.OFFSIDE === "true",
+    offsidePauseSeconds: Number(process.env.OFFSIDE_PAUSE_SECONDS),
+    restartSeconds: Number(process.env.RESTART_SECONDS),
+    restartWarnSeconds: Number(process.env.RESTART_WARN_SECONDS),
+    penaltySeconds: Number(process.env.PENALTY_SECONDS),
+    tackles: process.env.TACKLES === "true",   // novo
+    tackleRange: Number(process.env.TACKLE_RANGE),   // novo
+    tackleSpeed: Number(process.env.TACKLE_SPEED),   // novo
+    tackleSeconds: Number(process.env.TACKLE_SECONDS),   // novo
+    tackleRecoverySeconds: Number(process.env.TACKLE_RECOVERY_SECONDS),   // novo
+    tackleRecoveryDrag: Number(process.env.TACKLE_RECOVERY_DRAG),   // novo
+    tackleCooldownSeconds: Number(process.env.TACKLE_COOLDOWN_SECONDS),   // novo
+    tackleWarnings: Number(process.env.TACKLE_WARNINGS),   // novo
+    fouls: process.env.FOULS === "true",
+    foulSeconds: Number(process.env.FOUL_SECONDS),
+    stamina: process.env.STAMINA === "true",
+    staminaChargeSeconds: Number(process.env.STAMINA_CHARGE_SECONDS),
+    staminaSeconds: Number(process.env.STAMINA_SECONDS),
+    staminaCooldownSeconds: Number(process.env.STAMINA_COOLDOWN_SECONDS),
+    staminaBoost: Number(process.env.STAMINA_BOOST),
+    randomEvents: process.env.RANDOM_EVENTS === "true",
+    superStaminaChance: Number(process.env.SUPER_STAMINA_CHANCE),
+    superStaminaDuration: Number(process.env.SUPER_STAMINA_DURATION),
+    superStaminaSeconds: Number(process.env.SUPER_STAMINA_SECONDS),
+    rainChance: Number(process.env.RAIN_CHANCE),
+    rainDuration: Number(process.env.RAIN_DURATION),
+    rainBallDamping: Number(process.env.RAIN_BALL_DAMPING),
+    rainPlayerDrag: Number(process.env.RAIN_PLAYER_DRAG),
+    snowChance: Number(process.env.SNOW_CHANCE),   // novo
+    snowDuration: Number(process.env.SNOW_DURATION),   // novo
+    snowBallDamping: Number(process.env.SNOW_BALL_DAMPING),   // novo
+    snowSlide: Number(process.env.SNOW_SLIDE),   // novo
+    dogChance: Number(process.env.DOG_CHANCE),   // novo
+    ufoChance: Number(process.env.UFO_CHANCE),   // novo
+    ufoDuration: Number(process.env.UFO_DURATION),   // novo
+    ufoAbductChance: Number(process.env.UFO_ABDUCT_CHANCE),   // novo
+    ufoAbductSeconds: Number(process.env.UFO_ABDUCT_SECONDS),   // novo
+    starChance: Number(process.env.STAR_CHANCE),   // novo
+    starSeconds: Number(process.env.STAR_SECONDS),   // novo
+    starPowerSeconds: Number(process.env.STAR_POWER_SECONDS),   // novo
+    starSpeedBoost: Number(process.env.STAR_SPEED_BOOST),   // novo
+    hotPotatoChance: Number(process.env.HOT_POTATO_CHANCE),   // novo
+    bombSeconds: Number(process.env.BOMB_SECONDS),   // novo
+    bombFreezeSeconds: Number(process.env.BOMB_FREEZE_SECONDS),   // novo
+    rewindChance: Number(process.env.REWIND_CHANCE),   // novo
+    strictRefChance: Number(process.env.STRICT_REF_CHANCE),   // novo
+    strictRefDuration: Number(process.env.STRICT_REF_DURATION),   // novo
+    strictRefFoulSeconds: Number(process.env.STRICT_REF_FOUL_SECONDS),   // novo
+    letPlayChance: Number(process.env.LET_PLAY_CHANCE),   // novo
+    letPlayDuration: Number(process.env.LET_PLAY_DURATION),   // novo
+    noPowerChance: Number(process.env.NO_POWER_CHANCE),   // novo
+    noPowerDuration: Number(process.env.NO_POWER_DURATION),   // novo
+    crowdPushChance: Number(process.env.CROWD_PUSH_CHANCE),   // novo
+    crowdPushDuration: Number(process.env.CROWD_PUSH_DURATION),   // novo
+    crowdPushBoost: Number(process.env.CROWD_PUSH_BOOST),   // novo
+    crowdPressureChance: Number(process.env.CROWD_PRESSURE_CHANCE),   // novo
+    crowdPressureSeconds: Number(process.env.CROWD_PRESSURE_SECONDS),   // novo
+    virusChance: Number(process.env.VIRUS_CHANCE),   // novo
+    virusSeconds: Number(process.env.VIRUS_SECONDS),   // novo
+    virusDrag: Number(process.env.VIRUS_DRAG),   // novo
+    virusRange: Number(process.env.VIRUS_RANGE),   // novo
+    quakeChance: Number(process.env.QUAKE_CHANCE),   // novo
+    quakeSeconds: Number(process.env.QUAKE_SECONDS),   // novo
+    quakeBallShake: Number(process.env.QUAKE_BALL_SHAKE),   // novo
+    quakePlayerShake: Number(process.env.QUAKE_PLAYER_SHAKE),   // novo
+    chaosChance: Number(process.env.CHAOS_CHANCE),   // novo
+    legendaryChance: Number(process.env.LEGENDARY_CHANCE),   // novo
+    worldShrinkSeconds: Number(process.env.WORLD_SHRINK_SECONDS),   // novo
+    worldHoldSeconds: Number(process.env.WORLD_HOLD_SECONDS),   // novo
+    worldReturnSeconds: Number(process.env.WORLD_RETURN_SECONDS),   // novo
+    mutationSeconds: Number(process.env.MUTATION_SECONDS),   // novo
+    bossHp: Number(process.env.BOSS_HP),   // novo
+    bossSeconds: Number(process.env.BOSS_SECONDS),   // novo
+    bossSpeed: Number(process.env.BOSS_SPEED),   // novo
+    bossBalls: Number(process.env.BOSS_BALLS),   // novo
+    bossPowerDamage: Number(process.env.BOSS_POWER_DAMAGE),   // novo
+    bossRageSpeed: Number(process.env.BOSS_RAGE_SPEED),   // novo
+    bossSwordSpinDegrees: Number(process.env.BOSS_SWORD_SPIN_DEGREES),   // novo
+    bossSwordGraceSeconds: Number(process.env.BOSS_SWORD_GRACE_SECONDS),   // novo
+    bossGoldSeconds: Number(process.env.BOSS_GOLD_SECONDS),   // novo
+    bossKillsGk: process.env.BOSS_KILLS_GK === "true",   // novo
+    halftimeVote: process.env.HALFTIME_VOTE === "true",   // novo
+    halftimeVoteChance: Number(process.env.HALFTIME_VOTE_CHANCE),   // novo
+    voteSeconds: Number(process.env.VOTE_SECONDS),   // novo
+    strongCurveChance: Number(process.env.STRONG_CURVE_CHANCE),
+    strongCurveMultiplier: Number(process.env.STRONG_CURVE_MULTIPLIER),
+    perfectFreekickChance: Number(process.env.PERFECT_FREEKICK_CHANCE),
+    penaltyPower: Number(process.env.PENALTY_POWER),
+    xg: process.env.XG === "true",
+    shootout: process.env.SHOOTOUT === "true",
+    shootoutKicks: Number(process.env.SHOOTOUT_KICKS),
+    penaltyXg: Number(process.env.PENALTY_XG),
+    var: process.env.VAR === "true",
+    varChancePerMatch: Number(process.env.VAR_CHANCE_PER_MATCH),
+    varDelaySeconds: Number(process.env.VAR_DELAY_SECONDS),
+    varPauseSeconds: Number(process.env.VAR_PAUSE_SECONDS),
+    goalReplay: process.env.GOAL_REPLAY === "true",
+    replayPauseSeconds: Number(process.env.REPLAY_PAUSE_SECONDS),
+    throwChargeSeconds: Number(process.env.THROW_CHARGE_SECONDS),   // novo
+    throwDecaySeconds: Number(process.env.THROW_DECAY_SECONDS),   // novo
+    throwLineDistance: Number(process.env.THROW_LINE_DISTANCE),   // novo
+    freekickCurve: Number(process.env.FREEKICK_CURVE),
+    powerCurve: Number(process.env.POWER_CURVE),   // novo
+    cornerCurve: Number(process.env.CORNER_CURVE),
+    powershot: process.env.POWERSHOT === "true",
+    autoSwap: process.env.AUTO_SWAP === "true",   // novo
+    normalKickStrength: Number(process.env.NORMAL_KICK_STRENGTH),   // novo
+    powershotMax: Number(process.env.POWERSHOT_MAX),
+    powershotLevelSeconds: Number(process.env.POWERSHOT_LEVEL_SECONDS),
+    kmhFactor: Number(process.env.KMH_FACTOR),
 
-  discord: "https://discord.gg/SEU-LINK",
-  replayWebhook: "",               // webhook do canal de replays: no fim de cada partida a sala manda o .hbr2 (e o lances.json, que o bot usa
-                                   //   para fazer os GIFs dos gols e dos !gif com o visual do HaxBall). "" = não manda (e o !gif fica desligado)
-  replayPiecesWebhook: "",         // webhook de um canal PRIVADO, só para o bot (opcional). Com ele o vídeo do gol sai logo depois do gol:
-                                   //   uns segundos depois de cada gol a sala manda o pedaço da gravação até ali, e no fim da partida o último.
-                                   //   O bot junta os pedaços e posta o replay completo no canal de replays (o replayWebhook não é usado)
-  replayCutSeconds: 8,             //   segundos depois do gol para mandar o pedaço (o vídeo do gol mostra até 7 s depois do gol)
-  joinWebhook: "",                 // webhook do canal de entradas: quem entrou/saiu, com auth e IP. Deixe esse canal SÓ para a staff. "" = desligado
-  chatWebhook: "",                 // webhook do canal de chat: o log do chat (mensagens, chat do time e comandos). "" = desligado
-  chatLogSeconds: 15,              //    o chat vai em blocos, um a cada tantos segundos (o Discord limita quantas mensagens a sala pode mandar)
-  timeZone: "America/Sao_Paulo",   // fuso dos horários do log do chat (a VPS costuma estar em outro fuso)
-  gifSeconds: 8,                   // !gif: quantos segundos antes do pedido o GIF mostra (o bot do Discord faz o GIF no fim da partida)
-  gifCooldownSeconds: 20,          //   espera entre um !gif e outro
-  gifMaxPerMatch: 10,              //   no máximo tantos !gif por partida
-  autoMessageMinutes: 4,
+    discord: process.env.DISCORD_LINK || "",
+    replayWebhook: process.env.REPLAY_WEBHOOK || "",   // novo
+    replayPiecesWebhook: process.env.REPLAY_PIECES_WEBHOOK || "",   // novo
+    replayCutSeconds: Number(process.env.REPLAY_CUT_SECONDS),   // novo
+    joinWebhook: process.env.JOIN_WEBHOOK || "",   // novo
+    chatWebhook: process.env.CHAT_WEBHOOK || "",   // novo
+    chatLogSeconds: Number(process.env.CHAT_LOG_SECONDS),   // novo
+    timeZone: process.env.TIME_ZONE || "",   // novo
+    gifSeconds: Number(process.env.GIF_SECONDS),   // novo
+    gifCooldownSeconds: Number(process.env.GIF_COOLDOWN_SECONDS),   // novo
+    gifMaxPerMatch: Number(process.env.GIF_MAX_PER_MATCH),   // novo
+    autoMessageMinutes: Number(process.env.AUTO_MESSAGE_MINUTES),
 };
 
-// Mapa extraído do replay "HaxEleven RSx11 [1800, 1200]".
-// O conteúdo do mapa fica no FIM do arquivo (função mapaDoEstadio), para não atrapalhar a leitura do código.
-const STADIUM = mapaDoEstadio();
 
-// Discos extras no fim do mapa para desenhar o impedimento (não colidem com nada)
-const OFF = (function addOffsideDrawing() {
-  const first = STADIUM.discs.length;
-  const hidden = () => ({ pos: [9999, 9999], radius: 0, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
-  // "Fantasma": só o contorno do jogador, sem preenchimento
-  const ghost = () => ({ pos: [9999, 9999], radius: 15, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
-  for (let i = 0; i < 4; i++) STADIUM.discs.push(hidden());
-  STADIUM.discs.push(ghost(), ghost());
-  STADIUM.joints.push({ d0: first, d1: first + 1, color: "F2D479", length: 0, strength: 0 });      // amarelo suave
-  STADIUM.joints.push({ d0: first + 2, d1: first + 3, color: "E8837A", length: 0, strength: 0 });  // vermelho suave
-  return { first, yellow: first, red: first + 2, ghostYellow: first + 4, ghostRed: first + 5, last: first + 5 };
-})();
+
+  // Mapa extraído do replay "HaxEleven RSx11 [1800, 1200]".
+  // O conteúdo do mapa fica no FIM do arquivo (função mapaDoEstadio), para não atrapalhar a leitura do código.
+  const STADIUM = mapaDoEstadio();
+
+  // Discos extras no fim do mapa para desenhar o impedimento (não colidem com nada)
+  const OFF = (function addOffsideDrawing() {
+    const first = STADIUM.discs.length;
+    const hidden = () => ({ pos: [9999, 9999], radius: 0, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
+    // "Fantasma": só o contorno do jogador, sem preenchimento
+    const ghost = () => ({ pos: [9999, 9999], radius: 15, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
+    for (let i = 0; i < 4; i++) STADIUM.discs.push(hidden());
+    STADIUM.discs.push(ghost(), ghost());
+    STADIUM.joints.push({ d0: first, d1: first + 1, color: "F2D479", length: 0, strength: 0 });      // amarelo suave
+    STADIUM.joints.push({ d0: first + 2, d1: first + 3, color: "E8837A", length: 0, strength: 0 });  // vermelho suave
+    return { first, yellow: first, red: first + 2, ghostYellow: first + 4, ghostRed: first + 5, last: first + 5 };
+  })();
 
 // Detectar o X apertado: o Haxball troca o "damping" do jogador enquanto ele segura o chute.
 // Neste mapa os dois valores eram iguais (0.96); a diferença de 0.0001 não muda o jogo.
@@ -208,17 +217,19 @@ const CLOCK = (function addClockDigit() {
   return { first };
 })();
 
-// Fantasmas da recriação de golaço: bola, chutador, até 11 adversários, e a linha do chute
-const XG = (function addShotScene() {
-  const first = STADIUM.discs.length;
-  const ghost = () => ({ pos: [9999, 9999], radius: 15, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
-  for (let i = 0; i < 13; i++) STADIUM.discs.push(ghost());
-  STADIUM.discs.push({ pos: [9999, 9999], radius: 0, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
-  STADIUM.discs.push({ pos: [9999, 9999], radius: 0, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
-  STADIUM.joints.push({ d0: first + 13, d1: first + 14, color: "FFFFFF", length: 0, strength: 0 });
-  return { first, ball: first, shooter: first + 1, others: first + 2, othersCount: 11,
-    lineA: first + 13, lineB: first + 14, last: first + 14 };
-})();
+  // Fantasmas da recriação de golaço: bola, chutador, até 11 adversários, e a linha do chute
+  const XG = (function addShotScene() {
+    const first = STADIUM.discs.length;
+    const ghost = () => ({ pos: [9999, 9999], radius: 15, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
+    for (let i = 0; i < 13; i++) STADIUM.discs.push(ghost());
+    STADIUM.discs.push({ pos: [9999, 9999], radius: 0, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
+    STADIUM.discs.push({ pos: [9999, 9999], radius: 0, invMass: 0, color: "transparent", cMask: [], cGroup: [] });
+    STADIUM.joints.push({ d0: first + 13, d1: first + 14, color: "FFFFFF", length: 0, strength: 0 });
+    return {
+      first, ball: first, shooter: first + 1, others: first + 2, othersCount: 11,
+      lineA: first + 13, lineB: first + 14, last: first + 14
+    };
+  })();
 
 // Chefão do boss fight: raio (era 90; agora 3x maior)
 const BOSS_R = 270;
@@ -433,10 +444,10 @@ const RESTART_RADIUS = 373;              // círculo que afasta os adversários
 // dele fica reta no campo (curva de menos de 10 px nas pontas).
 const THROW_LINE_R = 200000;
 
-const BALL = 0;                          // disco da bola
-const BARRIER = 1;                       // círculo da bola parada
-const BLOCKER = 2;                       // disco sólido em cima da bola nos primeiros 2s
-const BALL_SKIN = 26;                    // disco preso à bola (mesma cor da bola)
+  const BALL = 0;                          // disco da bola
+  const BARRIER = 1;                       // círculo da bola parada
+  const BLOCKER = 2;                       // disco sólido em cima da bola nos primeiros 2s
+  const BALL_SKIN = 26;                    // disco preso à bola (mesma cor da bola)
 
 const BALL_INVMASS = 1.65;               // bola normal
 // Lê um número do CONFIG. Aceita "3,4" (vírgula) e, se estiver faltando ou inválido, usa o padrão
@@ -456,36 +467,37 @@ const COLOR_WHITE = 0xFFFFFF;
 const COLOR_GOLD = 0xFFC300;                 // bola de ouro (prêmio do boss fight)
 const COLOR_WAITING = 0x4A0121;          // bola escura = aguardando cobrança
 
-const RED = 1, BLUE = 2;
-const TEAM_NAME = { 1: "Red", 2: "Blue" };
-const TEAM_ICON = { 1: "🔴", 2: "🔵" };
-const ATTACK_DIR = { 1: 1, 2: -1 };      // Red ataca para +x, Blue para -x
+  const RED = 1, BLUE = 2;
+  const TEAM_NAME = { 1: "Red", 2: "Blue" };
+  const TEAM_ICON = { 1: "🔴", 2: "🔵" };
+  const ATTACK_DIR = { 1: 1, 2: -1 };      // Red ataca para +x, Blue para -x
 
-// ===================== LIMITE DE DISCOS =====================
-// O Haxball guarda a quantidade de discos (mapa + jogadores em campo) em 1 byte: máximo 255.
-// Passar disso quebra o estado do jogo para quem entra no meio da partida.
-// Os discos extras (impedimento, cronômetro, golaço, chuva) entram nessa conta.
-const MAX_DISCS = 255;
-if (STADIUM.discs.length + 2 * CONFIG.playersPerTeam > MAX_DISCS) {
-  throw new Error(`Discos demais: ${STADIUM.discs.length} no mapa + ${2 * CONFIG.playersPerTeam} jogadores ` +
-    `passa de ${MAX_DISCS}. Diminua RAIN_DROPS.`);
-}
+  // ===================== LIMITE DE DISCOS =====================
+  // O Haxball guarda a quantidade de discos (mapa + jogadores em campo) em 1 byte: máximo 255.
+  // Passar disso quebra o estado do jogo para quem entra no meio da partida.
+  // Os discos extras (impedimento, cronômetro, golaço, chuva) entram nessa conta.
+  const MAX_DISCS = 255;
+  if (STADIUM.discs.length + 2 * CONFIG.playersPerTeam > MAX_DISCS) {
+    throw new Error(`Discos demais: ${STADIUM.discs.length} no mapa + ${2 * CONFIG.playersPerTeam} jogadores ` +
+      `passa de ${MAX_DISCS}. Diminua RAIN_DROPS.`);
+  }
 
-// ===================== SALA =====================
-const room = HBInit({
-  roomName: CONFIG.roomName,
-  password: CONFIG.password,
-  maxPlayers: CONFIG.maxPlayers,
-  public: CONFIG.public,
-  token: CONFIG.token,
-  geo: CONFIG.geo || undefined,
-  noPlayer: CONFIG.noPlayer,
-});
+  // ===================== SALA =====================
+  const room = HBInit({
+    roomName: CONFIG.roomName,
+    password: CONFIG.password,
+    maxPlayers: CONFIG.maxPlayers,
+    public: CONFIG.public,
+    token: CONFIG.token,
+    geo: CONFIG.geo || undefined,
+    noPlayer: CONFIG.noPlayer,
+  });
 
-room.setCustomStadium(JSON.stringify(STADIUM));
-room.setScoreLimit(0);
-room.setTimeLimit(0);
-room.setTeamsLock(false);   // true = só admins mudam os times
+
+  room.setCustomStadium(JSON.stringify(STADIUM));
+  room.setScoreLimit(0);
+  room.setTimeLimit(0);
+  room.setTeamsLock(false);   // true = só admins mudam os times
 
 // ===================== ESTADO =====================
 // S: estado do tempo atual (zerado a cada tempo). M: a partida inteira (os 2 tempos).
@@ -510,34 +522,34 @@ let S = freshState();
 let gk = { 1: null, 2: null };   // goleiros (continuam entre partidas)
 let admins = new Set();
 
-function freshState() {
-  return {
-    regEndSent: false,
-    addedTime: 0,
-    deadTime: 0,             // segundos de bola parada (vira acréscimo)
-    lastPlay: false,
-    lastPlayDeadline: 0,
-    ended: false,
+  function freshState() {
+    return {
+      regEndSent: false,
+      addedTime: 0,
+      deadTime: 0,             // segundos de bola parada (vira acréscimo)
+      lastPlay: false,
+      lastPlayDeadline: 0,
+      ended: false,
 
-    touches: [],             // últimos toques: { id, name, team }
-    restart: null,           // bola parada em andamento
-    throwCheck: null,        // lateral já cobrado, esperando a bola entrar no campo
-    lastKickRestartKind: null,
-    afterGoal: false,
-    outGrace: false,
+      touches: [],             // últimos toques: { id, name, team }
+      restart: null,           // bola parada em andamento
+      throwCheck: null,        // lateral já cobrado, esperando a bola entrar no campo
+      lastKickRestartKind: null,
+      afterGoal: false,
+      outGrace: false,
 
-    offsideSet: null,
-    offsideAnim: null,
-    tick: 0,
-    lastKick: { id: null },  // quem acabou de chutar e ainda está encostado na bola
-    exemptPasser: null,      // quem cobrou lateral/escanteio/tiro de meta (passe sem impedimento)
-    holder: null, holdTicks: 0, charge: 0,
-    curve: null,
-    prevBallSpeed: 0,
+      offsideSet: null,
+      offsideAnim: null,
+      tick: 0,
+      lastKick: { id: null },  // quem acabou de chutar e ainda está encostado na bola
+      exemptPasser: null,      // quem cobrou lateral/escanteio/tiro de meta (passe sem impedimento)
+      holder: null, holdTicks: 0, charge: 0,
+      curve: null,
+      prevBallSpeed: 0,
 
-    pauses: { 1: 0, 2: 0 },
-    ready: { 1: false, 2: false },   // goleiros que deram !p durante a pausa
-    pausedBy: null,          // time (1/2), "start", "gk" ou "admin"
+      pauses: { 1: 0, 2: 0 },
+      ready: { 1: false, 2: false },   // goleiros que deram !p durante a pausa
+      pausedBy: null,          // time (1/2), "start", "gk" ou "admin"
 
     stats: {},               // nome -> { g, a, gc }
     flagged: null,           // quem está com a bandeirinha agora
@@ -569,37 +581,37 @@ function freshState() {
   };
 }
 
-// ===================== EXTENSÕES =====================
-// Scripts extras (ex.: estatisticas.js, colado DEPOIS deste) ouvem os eventos da partida por aqui:
-//   onX11("goal", (team, scorer, assist) => { ... })
-// Eventos: join, gameStart, gameStop, tick, touch, kick, restart, goal, foul, offside, sprint, matchEnd.
-// Um erro numa extensão nunca derruba a sala (só aparece no console).
-const HOOKS = {};
-function onX11(name, fn) { (HOOKS[name] = HOOKS[name] || []).push(fn); }
-function emit(name, ...args) {
-  const list = HOOKS[name];
-  if (!list) return;
-  for (const fn of list) {
-    try { fn(...args); } catch (e) { console.warn(`[x11] Erro na extensão (${name}):`, e); }
+  // ===================== EXTENSÕES =====================
+  // Scripts extras (ex.: estatisticas.js, colado DEPOIS deste) ouvem os eventos da partida por aqui:
+  //   onX11("goal", (team, scorer, assist) => { ... })
+  // Eventos: join, gameStart, gameStop, tick, touch, kick, restart, goal, foul, offside, sprint, matchEnd.
+  // Um erro numa extensão nunca derruba a sala (só aparece no console).
+  const HOOKS = {};
+  function onX11(name, fn) { (HOOKS[name] = HOOKS[name] || []).push(fn); }
+  function emit(name, ...args) {
+    const list = HOOKS[name];
+    if (!list) return;
+    for (const fn of list) {
+      try { fn(...args); } catch (e) { console.warn(`[x11] Erro na extensão (${name}):`, e); }
+    }
   }
-}
-// Uma extensão pode dar uma nota de 0 a 10 para cada jogador (usada na fila dos pênaltis)
-const X11 = { rating: null };
+  // Uma extensão pode dar uma nota de 0 a 10 para cada jogador (usada na fila dos pênaltis)
+  const X11 = { rating: null };
 
-// ===================== UTIL =====================
-const say = (msg, color = 0xFFFFFF, style = "normal", target = null) =>
-  room.sendAnnouncement(msg, target, color, style, 0);
-const info = (msg, target = null) => say(msg, 0xC7E6BD, "normal", target);
-const alert = (msg) => say(msg, 0xFFD166, "bold");
-const err = (msg, target) => say(msg, 0xFF6B6B, "normal", target);
+  // ===================== UTIL =====================
+  const say = (msg, color = 0xFFFFFF, style = "normal", target = null) =>
+    room.sendAnnouncement(msg, target, color, style, 0);
+  const info = (msg, target = null) => say(msg, 0xC7E6BD, "normal", target);
+  const alert = (msg) => say(msg, 0xFFD166, "bold");
+  const err = (msg, target) => say(msg, 0xFF6B6B, "normal", target);
 
-const teamPlayers = (t) => room.getPlayerList().filter((p) => p.team === t);
-const isAdmin = (p) => p.admin || admins.has(p.id);
-const other = (t) => (t === RED ? BLUE : RED);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const teamMask = (t) => (t === RED ? room.CollisionFlags.red : room.CollisionFlags.blue);
-const gameRunning = () => room.getScores() != null;
+  const teamPlayers = (t) => room.getPlayerList().filter((p) => p.team === t);
+  const isAdmin = (p) => p.admin || admins.has(p.id);
+  const other = (t) => (t === RED ? BLUE : RED);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const teamMask = (t) => (t === RED ? room.CollisionFlags.red : room.CollisionFlags.blue);
+  const gameRunning = () => room.getScores() != null;
 
 function stat(name) {
   return (M.stats[name] = M.stats[name] || { g: 0, a: 0, gc: 0 });   // soma os 2 tempos
@@ -616,78 +628,78 @@ function registerTouch(p) {
   }
 }
 
-function matchEnd() {
-  return CONFIG.matchMinutes * 60;
-}
-
-// ===================== GOLEIROS =====================
-function missingGk() {
-  if (S.shootout) return [];   // na disputa de pênaltis o goleiro fica no spec quando não está defendendo
-  return [RED, BLUE].filter((t) => gk[t] == null || !teamPlayers(t).some((p) => p.id === gk[t]));
-}
-
-function sendGkToGoal(t) {
-  if (gk[t] == null || !gameRunning()) return;
-  room.setPlayerDiscProperties(gk[t], { x: t === RED ? -GK_X : GK_X, y: 0, xspeed: 0, yspeed: 0 });
-}
-
-// ===================== AVATARES =====================
-// Prioridade: pausa (GK / ❌ / ✅) > temporários (⚽ 👟 👋 🏁) > 🚩 em posição de impedimento
-const avatarNow = {};        // o que cada jogador está mostrando agora
-let tempAvatar = {};         // id -> { text, until (tick) }
-function setAvatar(id, text) {
-  if (avatarNow[id] === text) return;
-  avatarNow[id] = text;
-  room.setPlayerAvatar(id, text);
-}
-function showTemp(id, text, ticks) {
-  tempAvatar[id] = { text, until: S.tick + ticks };
-  if (!S.pausedBy) setAvatar(id, text);
-}
-
-function showGkAvatars() {
-  for (const p of room.getPlayerList()) {
-    if (p.team !== 0) setAvatar(p.id, gk[p.team] === p.id ? "GK" : "❌");
+  function matchEnd() {
+    return CONFIG.matchMinutes * 60;
   }
-}
 
-function clearAvatars() {
-  for (const p of room.getPlayerList()) setAvatar(p.id, null);
-}
+  // ===================== GOLEIROS =====================
+  function missingGk() {
+    if (S.shootout) return [];   // na disputa de pênaltis o goleiro fica no spec quando não está defendendo
+    return [RED, BLUE].filter((t) => gk[t] == null || !teamPlayers(t).some((p) => p.id === gk[t]));
+  }
 
-// Quem está em posição de impedimento agora (bandeirinha 🚩)
-function offsidePositions(ball) {
-  const flagged = new Set();
-  if (!CONFIG.offside) return flagged;
-  if (S.restart && S.restart.kind !== "freekick") return flagged;
-  for (const t of [RED, BLUE]) {
-    const dir = ATTACK_DIR[t];
-    const opp = teamPlayers(other(t)).map((p) => p.position).filter(Boolean)
-      .map((pos) => pos.x * dir).sort((a, b) => b - a);
-    if (opp.length < 2) continue;
-    const line = Math.max(opp[1], ball.x * dir);
-    for (const p of teamPlayers(t)) {
-      if (!p.position) continue;
-      // Quem está com a bola nunca está impedido (a regra vale para quem vai receber)
-      if (Math.hypot(p.position.x - ball.x, p.position.y - ball.y) < 35) continue;
-      const ax = p.position.x * dir;
-      if (ax > 0 && ax > line + OFFSIDE_EPS) flagged.add(p.id);
+  function sendGkToGoal(t) {
+    if (gk[t] == null || !gameRunning()) return;
+    room.setPlayerDiscProperties(gk[t], { x: t === RED ? -GK_X : GK_X, y: 0, xspeed: 0, yspeed: 0 });
+  }
+
+  // ===================== AVATARES =====================
+  // Prioridade: pausa (GK / ❌ / ✅) > temporários (⚽ 👟 👋 🏁) > 🚩 em posição de impedimento
+  const avatarNow = {};        // o que cada jogador está mostrando agora
+  let tempAvatar = {};         // id -> { text, until (tick) }
+  function setAvatar(id, text) {
+    if (avatarNow[id] === text) return;
+    avatarNow[id] = text;
+    room.setPlayerAvatar(id, text);
+  }
+  function showTemp(id, text, ticks) {
+    tempAvatar[id] = { text, until: S.tick + ticks };
+    if (!S.pausedBy) setAvatar(id, text);
+  }
+
+  function showGkAvatars() {
+    for (const p of room.getPlayerList()) {
+      if (p.team !== 0) setAvatar(p.id, gk[p.team] === p.id ? "GK" : "❌");
     }
   }
-  return flagged;
-}
 
-function updateAvatars(ball) {
-  const flagged = offsidePositions(ball);
-  S.flagged = flagged;
-  for (const p of room.getPlayerList()) {
-    if (p.team === 0) continue;
-    const t = tempAvatar[p.id];
-    if (t && (t.until <= S.tick || (t.text === "👋" && flagged.has(p.id)))) delete tempAvatar[p.id];
-    const stam = staminaAvatar(p.id);
-    setAvatar(p.id, tempAvatar[p.id] ? tempAvatar[p.id].text : stam ? stam : flagged.has(p.id) ? "🚩" : null);
+  function clearAvatars() {
+    for (const p of room.getPlayerList()) setAvatar(p.id, null);
   }
-}
+
+  // Quem está em posição de impedimento agora (bandeirinha 🚩)
+  function offsidePositions(ball) {
+    const flagged = new Set();
+    if (!CONFIG.offside) return flagged;
+    if (S.restart && S.restart.kind !== "freekick") return flagged;
+    for (const t of [RED, BLUE]) {
+      const dir = ATTACK_DIR[t];
+      const opp = teamPlayers(other(t)).map((p) => p.position).filter(Boolean)
+        .map((pos) => pos.x * dir).sort((a, b) => b - a);
+      if (opp.length < 2) continue;
+      const line = Math.max(opp[1], ball.x * dir);
+      for (const p of teamPlayers(t)) {
+        if (!p.position) continue;
+        // Quem está com a bola nunca está impedido (a regra vale para quem vai receber)
+        if (Math.hypot(p.position.x - ball.x, p.position.y - ball.y) < 35) continue;
+        const ax = p.position.x * dir;
+        if (ax > 0 && ax > line + OFFSIDE_EPS) flagged.add(p.id);
+      }
+    }
+    return flagged;
+  }
+
+  function updateAvatars(ball) {
+    const flagged = offsidePositions(ball);
+    S.flagged = flagged;
+    for (const p of room.getPlayerList()) {
+      if (p.team === 0) continue;
+      const t = tempAvatar[p.id];
+      if (t && (t.until <= S.tick || (t.text === "👋" && flagged.has(p.id)))) delete tempAvatar[p.id];
+      const stam = staminaAvatar(p.id);
+      setAvatar(p.id, tempAvatar[p.id] ? tempAvatar[p.id].text : stam ? stam : flagged.has(p.id) ? "🚩" : null);
+    }
+  }
 
 // ===================== STAMINA =====================
 // Segurar o X por staminaChargeSeconds carrega a stamina.
@@ -766,13 +778,13 @@ function staminaAvatar(id) {
   return null;
 }
 
-function resetStamina() {
-  for (const id in S.stamina) {
-    const st = S.stamina[id];
-    if (st.gx || st.gy) room.setPlayerDiscProperties(+id, { xgravity: 0, ygravity: 0 });
+  function resetStamina() {
+    for (const id in S.stamina) {
+      const st = S.stamina[id];
+      if (st.gx || st.gy) room.setPlayerDiscProperties(+id, { xgravity: 0, ygravity: 0 });
+    }
+    S.stamina = {};
   }
-  S.stamina = {};
-}
 
 // ===================== CHAT DO TIME E AFK =====================
 // "t mensagem" no chat: só o próprio time vê (no spec, só quem está no spec).
@@ -812,11 +824,11 @@ function trackKickTaps(ball) {
   }
 }
 
-function warnMissingGk() {
-  for (const t of missingGk()) {
-    alert(`[🧤] Falta goleiro no ${TEAM_NAME[t]} ${TEAM_ICON[t]}. Use !gk`);
+  function warnMissingGk() {
+    for (const t of missingGk()) {
+      alert(`[🧤] Falta goleiro no ${TEAM_NAME[t]} ${TEAM_ICON[t]}. Use !gk`);
+    }
   }
-}
 
 // ===================== COR / PESO DA BOLA =====================
 // A força do chute no Haxball é proporcional ao invMass da bola.
@@ -852,11 +864,11 @@ function powerColor(pct) {
   return lerpColor(stops[i], stops[i + 1], pos - i);
 }
 
-function setPlayersWeight(invMass) {
-  for (const p of room.getPlayerList()) {
-    if (p.team !== 0) room.setPlayerDiscProperties(p.id, { invMass });
+  function setPlayersWeight(invMass) {
+    for (const p of room.getPlayerList()) {
+      if (p.team !== 0) room.setPlayerDiscProperties(p.id, { invMass });
+    }
   }
-}
 
 // ===================== BARRA DE FORÇA =====================
 // Discos 28-46 do mapa: 29 e 30 são as pontas, 31-46 formam o degradê
@@ -899,46 +911,46 @@ const LOCK_TICKS = 120;      // 2s sem poder chutar
 const BAR_DELAY = 60;        // barra aparece depois de 1s
 const THROW_CHECK_TICKS = 90;      // 1,5s para a bola do lateral entrar no campo
 
-function parkBarrier() {
-  room.setDiscProperties(BARRIER, { x: 9999, y: 9999, radius: 0, cMask: room.CollisionFlags.blue });
-  room.setDiscProperties(BLOCKER, { x: 9999, y: 9999 });
-}
+  function parkBarrier() {
+    room.setDiscProperties(BARRIER, { x: 9999, y: 9999, radius: 0, cMask: room.CollisionFlags.blue });
+    room.setDiscProperties(BLOCKER, { x: 9999, y: 9999 });
+  }
 
-// ---------- Cronômetro no gramado ----------
-//  a           segmentos do dígito (estilo relógio digital)
-// f b
-//  g
-// e c
-//  d
-const CLOCK_W = 22, CLOCK_H = 44;
-const CLOCK_SEGS = {   // [x0, y0, x1, y1] em frações da largura/altura
-  a: [0, 0, 1, 0], b: [1, 0, 1, 0.5], c: [1, 0.5, 1, 1], d: [0, 1, 1, 1],
-  e: [0, 0.5, 0, 1], f: [0, 0, 0, 0.5], g: [0, 0.5, 1, 0.5],
-};
-const CLOCK_DIGITS = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+  // ---------- Cronômetro no gramado ----------
+  //  a           segmentos do dígito (estilo relógio digital)
+  // f b
+  //  g
+  // e c
+  //  d
+  const CLOCK_W = 22, CLOCK_H = 44;
+  const CLOCK_SEGS = {   // [x0, y0, x1, y1] em frações da largura/altura
+    a: [0, 0, 1, 0], b: [1, 0, 1, 0.5], c: [1, 0.5, 1, 1], d: [0, 1, 1, 1],
+    e: [0, 0.5, 0, 1], f: [0, 0, 0, 0.5], g: [0, 0.5, 1, 0.5],
+  };
+  const CLOCK_DIGITS = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
 
-function showClock(n, bx, by) {
-  const on = CLOCK_DIGITS[clamp(n, 0, 9)];
-  const ox = bx - CLOCK_W / 2, oy = by - 50 - CLOCK_H;   // em cima da bola
-  Object.keys(CLOCK_SEGS).forEach((seg, i) => {
-    const a = CLOCK.first + 2 * i;
-    if (on.includes(seg)) {
-      const [x0, y0, x1, y1] = CLOCK_SEGS[seg];
-      room.setDiscProperties(a, { x: ox + x0 * CLOCK_W, y: oy + y0 * CLOCK_H });
-      room.setDiscProperties(a + 1, { x: ox + x1 * CLOCK_W, y: oy + y1 * CLOCK_H });
-    } else {
-      room.setDiscProperties(a, { x: 9999, y: 9999 });
-      room.setDiscProperties(a + 1, { x: 9999, y: 9999 });
-    }
-  });
-  S.clockVisible = true;
-}
+  function showClock(n, bx, by) {
+    const on = CLOCK_DIGITS[clamp(n, 0, 9)];
+    const ox = bx - CLOCK_W / 2, oy = by - 50 - CLOCK_H;   // em cima da bola
+    Object.keys(CLOCK_SEGS).forEach((seg, i) => {
+      const a = CLOCK.first + 2 * i;
+      if (on.includes(seg)) {
+        const [x0, y0, x1, y1] = CLOCK_SEGS[seg];
+        room.setDiscProperties(a, { x: ox + x0 * CLOCK_W, y: oy + y0 * CLOCK_H });
+        room.setDiscProperties(a + 1, { x: ox + x1 * CLOCK_W, y: oy + y1 * CLOCK_H });
+      } else {
+        room.setDiscProperties(a, { x: 9999, y: 9999 });
+        room.setDiscProperties(a + 1, { x: 9999, y: 9999 });
+      }
+    });
+    S.clockVisible = true;
+  }
 
-function hideClock() {
-  if (!S.clockVisible) return;
-  for (let i = 0; i < 14; i++) room.setDiscProperties(CLOCK.first + i, { x: 9999, y: 9999 });
-  S.clockVisible = false;
-}
+  function hideClock() {
+    if (!S.clockVisible) return;
+    for (let i = 0; i < 14; i++) room.setDiscProperties(CLOCK.first + i, { x: 9999, y: 9999 });
+    S.clockVisible = false;
+  }
 
 function startRestart(kind, team, x, y, opts = {}) {
   hideClock();
@@ -1087,12 +1099,12 @@ function restartTimeout(r) {
   else startRestart(r.kind, to, r.x, r.y);   // lateral e tiro livre: mesmo lugar
 }
 
-function revertThrow(team, x, y, reason) {
-  const to = other(team);
-  S.restart = null;
-  alert(`[⚠] Lateral mal cobrado: ${reason}. Vai para o ${TEAM_NAME[to]} ${TEAM_ICON[to]}.`);
-  startRestart("throw", to, x, y);
-}
+  function revertThrow(team, x, y, reason) {
+    const to = other(team);
+    S.restart = null;
+    alert(`[⚠] Lateral mal cobrado: ${reason}. Vai para o ${TEAM_NAME[to]} ${TEAM_ICON[to]}.`);
+    startRestart("throw", to, x, y);
+  }
 
 function restartTick(ball) {
   const r = S.restart;
@@ -1210,32 +1222,32 @@ function endRestart(kicker) {
   resetBall();
 }
 
-// Lateral cobrado: a bola precisa entrar no campo
-function throwCheckTick(ball) {
-  const c = S.throwCheck;
-  // Bateu em adversário que estava fora da linha branca: lateral de novo para o mesmo time, no lugar do contato
-  for (const p of teamPlayers(other(c.team))) {
-    const d = room.getPlayerDiscProperties(p.id);
-    if (!d || Math.abs(d.y) <= FIELD.y) continue;
-    if (Math.hypot(d.x - ball.x, d.y - ball.y) - d.radius - ball.radius < 2) {
+  // Lateral cobrado: a bola precisa entrar no campo
+  function throwCheckTick(ball) {
+    const c = S.throwCheck;
+    // Bateu em adversário que estava fora da linha branca: lateral de novo para o mesmo time, no lugar do contato
+    for (const p of teamPlayers(other(c.team))) {
+      const d = room.getPlayerDiscProperties(p.id);
+      if (!d || Math.abs(d.y) <= FIELD.y) continue;
+      if (Math.hypot(d.x - ball.x, d.y - ball.y) - d.radius - ball.radius < 2) {
+        S.throwCheck = null;
+        info(`[↩] A bola bateu em ${p.name}, que estava fora do campo. Lateral de novo para o ${TEAM_NAME[c.team]} ${TEAM_ICON[c.team]}, no lugar do contato.`);
+        startRestart("throw", c.team, clamp(ball.x, -FIELD.x + 30, FIELD.x - 30), Math.sign(c.y) * THROW_Y);
+        return true;
+      }
+    }
+    if (Math.abs(ball.y) < FIELD.y - ball.radius && Math.abs(ball.x) < FIELD.x) {
       S.throwCheck = null;
-      info(`[↩] A bola bateu em ${p.name}, que estava fora do campo. Lateral de novo para o ${TEAM_NAME[c.team]} ${TEAM_ICON[c.team]}, no lugar do contato.`);
-      startRestart("throw", c.team, clamp(ball.x, -FIELD.x + 30, FIELD.x - 30), Math.sign(c.y) * THROW_Y);
+      S.outGrace = false;
+      return false;
+    }
+    if (++c.ticks > THROW_CHECK_TICKS || Math.abs(ball.x) > FIELD.x) {
+      S.throwCheck = null;
+      revertThrow(c.team, c.x, c.y, "o chute não colocou a bola no campo");
       return true;
     }
-  }
-  if (Math.abs(ball.y) < FIELD.y - ball.radius && Math.abs(ball.x) < FIELD.x) {
-    S.throwCheck = null;
-    S.outGrace = false;
     return false;
   }
-  if (++c.ticks > THROW_CHECK_TICKS || Math.abs(ball.x) > FIELD.x) {
-    S.throwCheck = null;
-    revertThrow(c.team, c.x, c.y, "o chute não colocou a bola no campo");
-    return true;
-  }
-  return false;
-}
 
 // Curva (comba): uma "gravidade" na bola logo depois do chute.
 //   tiro livre e power no vermelho: andar de lado na hora do chute faz a bola curvar para esse lado;
@@ -1277,65 +1289,65 @@ function startCurve(kicker, kind, event) {
   S.curve = { gx, gy, ticks, decay, kicker: kicker.id };
 }
 
-// Outro jogador tocou na bola: a curva acaba
-function stopCurve(byId) {
-  if (!S.curve || S.curve.kicker === byId) return;
-  S.curve = null;
-  room.setDiscProperties(BALL, { xgravity: 0, ygravity: 0 });
-}
-function curveTick() {
-  const c = S.curve;
-  if (!c) return;
-  if (--c.ticks <= 0) {
+  // Outro jogador tocou na bola: a curva acaba
+  function stopCurve(byId) {
+    if (!S.curve || S.curve.kicker === byId) return;
     S.curve = null;
     room.setDiscProperties(BALL, { xgravity: 0, ygravity: 0 });
-    return;
   }
-  c.gx *= c.decay; c.gy *= c.decay;
-  room.setDiscProperties(BALL, { xgravity: c.gx, ygravity: c.gy });
-}
+  function curveTick() {
+    const c = S.curve;
+    if (!c) return;
+    if (--c.ticks <= 0) {
+      S.curve = null;
+      room.setDiscProperties(BALL, { xgravity: 0, ygravity: 0 });
+      return;
+    }
+    c.gx *= c.decay; c.gy *= c.decay;
+    room.setDiscProperties(BALL, { xgravity: c.gx, ygravity: c.gy });
+  }
 
-function checkBallOut(ball) {
-  const r = ball.radius;
-  // Depois de uma cobrança a bola pode ainda estar fora; só checa quando entrar no campo
-  if (S.outGrace) {
-    if (Math.abs(ball.y) < FIELD.y && Math.abs(ball.x) < FIELD.x) S.outGrace = false;
-    else return;
-  }
-  // Lateral
-  if (Math.abs(ball.y) > FIELD.y + r) {
-    const last = S.touches[0];
-    const team = last ? other(last.team) : RED;
-    const x = clamp(ball.x, -FIELD.x + 30, FIELD.x - 30), y = Math.sign(ball.y) * THROW_Y;
-    return outOfPlay(() => {
-      if (varWrongRestart("throw", team, x, y, "throw", other(team), x, y, ball)) return;
-      startRestart("throw", team, x, y);
-    });
-  }
-  // Linha de fundo (fora do gol)
-  if (Math.abs(ball.x) > FIELD.x + r && Math.abs(ball.y) > GOAL_Y) {
-    const side = Math.sign(ball.x);             // -1 = campo do Red, +1 = campo do Blue
-    const defender = side < 0 ? RED : BLUE;
-    const last = S.touches[0];
-    const cx = side * CORNER.x, cy = Math.sign(ball.y) * CORNER.y, gkx = side * GOALKICK_X;
-    if (last && last.team === defender) {
+  function checkBallOut(ball) {
+    const r = ball.radius;
+    // Depois de uma cobrança a bola pode ainda estar fora; só checa quando entrar no campo
+    if (S.outGrace) {
+      if (Math.abs(ball.y) < FIELD.y && Math.abs(ball.x) < FIELD.x) S.outGrace = false;
+      else return;
+    }
+    // Lateral
+    if (Math.abs(ball.y) > FIELD.y + r) {
+      const last = S.touches[0];
+      const team = last ? other(last.team) : RED;
+      const x = clamp(ball.x, -FIELD.x + 30, FIELD.x - 30), y = Math.sign(ball.y) * THROW_Y;
       return outOfPlay(() => {
-        if (varWrongRestart("corner", other(defender), cx, cy, "goalkick", defender, gkx, 0, ball)) return;
-        startRestart("corner", other(defender), cx, cy);
+        if (varWrongRestart("throw", team, x, y, "throw", other(team), x, y, ball)) return;
+        startRestart("throw", team, x, y);
       });
     }
-    return outOfPlay(() => {
-      if (varWrongRestart("goalkick", defender, gkx, 0, "corner", other(defender), cx, cy, ball)) return;
-      startRestart("goalkick", defender, gkx, 0);
-      S.restart.sideY = Math.sign(ball.y) || 1;   // lado por onde saiu (para o escanteio, se reverter)
-    });
+    // Linha de fundo (fora do gol)
+    if (Math.abs(ball.x) > FIELD.x + r && Math.abs(ball.y) > GOAL_Y) {
+      const side = Math.sign(ball.x);             // -1 = campo do Red, +1 = campo do Blue
+      const defender = side < 0 ? RED : BLUE;
+      const last = S.touches[0];
+      const cx = side * CORNER.x, cy = Math.sign(ball.y) * CORNER.y, gkx = side * GOALKICK_X;
+      if (last && last.team === defender) {
+        return outOfPlay(() => {
+          if (varWrongRestart("corner", other(defender), cx, cy, "goalkick", defender, gkx, 0, ball)) return;
+          startRestart("corner", other(defender), cx, cy);
+        });
+      }
+      return outOfPlay(() => {
+        if (varWrongRestart("goalkick", defender, gkx, 0, "corner", other(defender), cx, cy, ball)) return;
+        startRestart("goalkick", defender, gkx, 0);
+        S.restart.sideY = Math.sign(ball.y) || 1;   // lado por onde saiu (para o escanteio, se reverter)
+      });
+    }
   }
-}
 
-function outOfPlay(restartFn) {
-  if (S.lastPlay) return endMatch();
-  restartFn();
-}
+  function outOfPlay(restartFn) {
+    if (S.lastPlay) return endMatch();
+    restartFn();
+  }
 
 // ===================== EVENTOS ALEATÓRIOS =====================
 // Sorteados no início de cada bola parada. Para criar um novo evento:
@@ -2471,120 +2483,120 @@ function matchEventTick() {
   startMatchEvent(ev);
 }
 
-function rollRandomEvent(restart) {
-  if (!restart) return;
-  // Forçado pelo admin com !evento vento
-  if (S.forcedRestartEvent) {
-    const ev = RANDOM_EVENTS.find((e) => e.name === S.forcedRestartEvent);
-    if (ev && ev.kinds.includes(restart.kind)) {
-      S.forcedRestartEvent = null;
-      restart.event = ev.name;
-      alert(ev.message(restart));
-      return;
+  function rollRandomEvent(restart) {
+    if (!restart) return;
+    // Forçado pelo admin com !evento vento
+    if (S.forcedRestartEvent) {
+      const ev = RANDOM_EVENTS.find((e) => e.name === S.forcedRestartEvent);
+      if (ev && ev.kinds.includes(restart.kind)) {
+        S.forcedRestartEvent = null;
+        restart.event = ev.name;
+        alert(ev.message(restart));
+        return;
+      }
+    }
+    if (!CONFIG.randomEvents) return;
+    // Um sorteio só: cada evento ocupa uma faixa (ex.: tiro livre = 0-20% vento, 20-35% falta perfeita),
+    // assim cada um sai na chance exata e nunca dois na mesma cobrança.
+    let r = Math.random();
+    for (const ev of RANDOM_EVENTS) {
+      if (!ev.kinds.includes(restart.kind)) continue;
+      if (r < ev.chance()) {
+        restart.event = ev.name;
+        alert(ev.message(restart));
+        return;
+      }
+      r -= ev.chance();
     }
   }
-  if (!CONFIG.randomEvents) return;
-  // Um sorteio só: cada evento ocupa uma faixa (ex.: tiro livre = 0-20% vento, 20-35% falta perfeita),
-  // assim cada um sai na chance exata e nunca dois na mesma cobrança.
-  let r = Math.random();
-  for (const ev of RANDOM_EVENTS) {
-    if (!ev.kinds.includes(restart.kind)) continue;
-    if (r < ev.chance()) {
-      restart.event = ev.name;
-      alert(ev.message(restart));
-      return;
-    }
-    r -= ev.chance();
+
+  // ===================== ANIMAÇÕES =====================
+  // As animações andam junto com os frames do jogo (onGameTick, 60 por segundo).
+  // NÃO usar setInterval/setTimeout para animar: a aba do headless quase sempre fica em segundo plano
+  // e o Chrome desacelera os timers dela para 1 vez por segundo (a animação "morria" no começo).
+  // Com o jogo pausado não há frames, então as animações rodam antes da pausa.
+  const LINE_ANIM_FRAMES = 90;   // 1,5 s para as linhas crescerem
+  const GLIDE_DAMPING = 0.95;    // desaceleração do deslize (0.95^90 ≈ 1%: chega quase parando)
+
+  // Faz um disco deslizar de "from" até "to" em `frames` frames, com desaceleração no fim.
+  // Em vez de mudar a posição a cada frame (degraus, e 1 mensagem por frame), dá velocidade ao disco
+  // e deixa o próprio jogo movê-lo: cada jogador vê o movimento suave na taxa de quadros dele.
+  // No fim, crava a posição exata e zera a velocidade. Só 2 mensagens por animação.
+  function glide(name, disc, from, to, frames, done) {
+    const k = 1 - GLIDE_DAMPING;
+    const total = 1 - Math.pow(GLIDE_DAMPING, frames);       // fração do caminho feita em `frames`
+    room.setDiscProperties(disc, {
+      x: from.x, y: from.y, damping: GLIDE_DAMPING,
+      xspeed: ((to.x - from.x) * k) / total, yspeed: ((to.y - from.y) * k) / total,
+    });
+    startAnim(name, frames, () => { }, () => {
+      room.setDiscProperties(disc, { x: to.x, y: to.y, xspeed: 0, yspeed: 0 });
+      if (done) done();
+    });
   }
-}
+  let anims = [];
 
-// ===================== ANIMAÇÕES =====================
-// As animações andam junto com os frames do jogo (onGameTick, 60 por segundo).
-// NÃO usar setInterval/setTimeout para animar: a aba do headless quase sempre fica em segundo plano
-// e o Chrome desacelera os timers dela para 1 vez por segundo (a animação "morria" no começo).
-// Com o jogo pausado não há frames, então as animações rodam antes da pausa.
-const LINE_ANIM_FRAMES = 90;   // 1,5 s para as linhas crescerem
-const GLIDE_DAMPING = 0.95;    // desaceleração do deslize (0.95^90 ≈ 1%: chega quase parando)
+  function startAnim(name, frames, update, done) {
+    anims = anims.filter((a) => a.name !== name);
+    anims.push({ name, frames, f: 0, update, done });
+    update(0);
+  }
 
-// Faz um disco deslizar de "from" até "to" em `frames` frames, com desaceleração no fim.
-// Em vez de mudar a posição a cada frame (degraus, e 1 mensagem por frame), dá velocidade ao disco
-// e deixa o próprio jogo movê-lo: cada jogador vê o movimento suave na taxa de quadros dele.
-// No fim, crava a posição exata e zera a velocidade. Só 2 mensagens por animação.
-function glide(name, disc, from, to, frames, done) {
-  const k = 1 - GLIDE_DAMPING;
-  const total = 1 - Math.pow(GLIDE_DAMPING, frames);       // fração do caminho feita em `frames`
-  room.setDiscProperties(disc, {
-    x: from.x, y: from.y, damping: GLIDE_DAMPING,
-    xspeed: ((to.x - from.x) * k) / total, yspeed: ((to.y - from.y) * k) / total,
-  });
-  startAnim(name, frames, () => {}, () => {
-    room.setDiscProperties(disc, { x: to.x, y: to.y, xspeed: 0, yspeed: 0 });
-    if (done) done();
-  });
-}
-let anims = [];
+  function stopAnim(name) {
+    anims = anims.filter((a) => a.name !== name);
+  }
 
-function startAnim(name, frames, update, done) {
-  anims = anims.filter((a) => a.name !== name);
-  anims.push({ name, frames, f: 0, update, done });
-  update(0);
-}
-
-function stopAnim(name) {
-  anims = anims.filter((a) => a.name !== name);
-}
-
-function animTick() {
-  if (!anims.length) return;
-  for (const a of anims.slice()) {
-    a.f++;
-    const progress = Math.min(1, a.f / a.frames);
-    if (a.f % 2 === 0 || progress >= 1) a.update(progress);   // 30 atualizações por segundo bastam
-    if (progress >= 1) {
-      anims = anims.filter((x) => x !== a);
-      if (a.done) a.done();
+  function animTick() {
+    if (!anims.length) return;
+    for (const a of anims.slice()) {
+      a.f++;
+      const progress = Math.min(1, a.f / a.frames);
+      if (a.f % 2 === 0 || progress >= 1) a.update(progress);   // 30 atualizações por segundo bastam
+      if (progress >= 1) {
+        anims = anims.filter((x) => x !== a);
+        if (a.done) a.done();
+      }
     }
   }
-}
 
-// ===================== IMPEDIMENTO (Regra 11) =====================
-// Posição de impedimento, no momento em que um companheiro joga ou toca a bola:
-//   - estar no campo do adversário (no meio-campo exato não conta);
-//   - estar mais perto da linha de fundo adversária do que a bola E do que o
-//     penúltimo adversário (o goleiro conta como adversário). Na mesma linha = legal.
-// Só vira infração se o jogador participar do lance (tocar na bola).
-// Não há impedimento direto de lateral, escanteio e tiro de meta.
-// Um chute do adversário (jogada deliberada) zera; desvio/defesa (toque rápido sem chute) não zera.
-// Tiro livre para o adversário no lugar onde a infração aconteceu.
-const OFFSIDE_EPS = 0.5;
-const UNITS_TO_M = 105 / (2 * FIELD.x);   // campo de 105 m
+  // ===================== IMPEDIMENTO (Regra 11) =====================
+  // Posição de impedimento, no momento em que um companheiro joga ou toca a bola:
+  //   - estar no campo do adversário (no meio-campo exato não conta);
+  //   - estar mais perto da linha de fundo adversária do que a bola E do que o
+  //     penúltimo adversário (o goleiro conta como adversário). Na mesma linha = legal.
+  // Só vira infração se o jogador participar do lance (tocar na bola).
+  // Não há impedimento direto de lateral, escanteio e tiro de meta.
+  // Um chute do adversário (jogada deliberada) zera; desvio/defesa (toque rápido sem chute) não zera.
+  // Tiro livre para o adversário no lugar onde a infração aconteceu.
+  const OFFSIDE_EPS = 0.5;
+  const UNITS_TO_M = 105 / (2 * FIELD.x);   // campo de 105 m
 
-function recordOffside(passer) {
-  if (!CONFIG.offside) return;
-  if (S.exemptPasser === passer.id) return;   // ainda é o toque da cobrança de lateral/escanteio/tiro de meta
-  const dir = ATTACK_DIR[passer.team];
-  const ball = room.getDiscProperties(BALL);
-  const opponents = teamPlayers(other(passer.team))
-    .map((p) => ({ p, d: room.getPlayerDiscProperties(p.id) })).filter((o) => o.d)
-    .sort((a, b) => b.d.x * dir - a.d.x * dir);
-  if (opponents.length < 2) { S.offsideSet = null; return; }
-  const second = opponents[1];
-  const byBall = ball.x * dir > second.d.x * dir;
-  const lineX = byBall ? ball.x : second.d.x;
-  const players = new Map(), all = new Map();
-  for (const p of teamPlayers(passer.team)) {
-    if (p.id === passer.id) continue;
-    const d = room.getPlayerDiscProperties(p.id);
-    if (!d) continue;
-    all.set(p.id, { x: d.x, y: d.y });   // posição de todos no passe (o VAR usa)
-    const ax = d.x * dir;
-    if (ax > 0 && ax > lineX * dir + OFFSIDE_EPS) players.set(p.id, { x: d.x, y: d.y });
+  function recordOffside(passer) {
+    if (!CONFIG.offside) return;
+    if (S.exemptPasser === passer.id) return;   // ainda é o toque da cobrança de lateral/escanteio/tiro de meta
+    const dir = ATTACK_DIR[passer.team];
+    const ball = room.getDiscProperties(BALL);
+    const opponents = teamPlayers(other(passer.team))
+      .map((p) => ({ p, d: room.getPlayerDiscProperties(p.id) })).filter((o) => o.d)
+      .sort((a, b) => b.d.x * dir - a.d.x * dir);
+    if (opponents.length < 2) { S.offsideSet = null; return; }
+    const second = opponents[1];
+    const byBall = ball.x * dir > second.d.x * dir;
+    const lineX = byBall ? ball.x : second.d.x;
+    const players = new Map(), all = new Map();
+    for (const p of teamPlayers(passer.team)) {
+      if (p.id === passer.id) continue;
+      const d = room.getPlayerDiscProperties(p.id);
+      if (!d) continue;
+      all.set(p.id, { x: d.x, y: d.y });   // posição de todos no passe (o VAR usa)
+      const ax = d.x * dir;
+      if (ax > 0 && ax > lineX * dir + OFFSIDE_EPS) players.set(p.id, { x: d.x, y: d.y });
+    }
+    S.offsideSet = {
+      team: passer.team, passer: passer.id, passerName: passer.name, players, all, lineX, byBall,
+      defender: { name: second.p.name, x: second.d.x, y: second.d.y }, deflect: 0,
+    };
   }
-  S.offsideSet = {
-    team: passer.team, passer: passer.id, passerName: passer.name, players, all, lineX, byBall,
-    defender: { name: second.p.name, x: second.d.x, y: second.d.y }, deflect: 0,
-  };
-}
 
 // Retorna true se marcou impedimento
 function checkOffside(toucher, byKick) {
@@ -2600,192 +2612,192 @@ function checkOffside(toucher, byKick) {
   return false;
 }
 
-function callOffside(toucher, set) {
-  S.offsideSet = null;
-  const at = set.players.get(toucher.id);
-  const meters = (Math.abs(at.x - set.lineX) * UNITS_TO_M).toFixed(2).replace(".", ",");
-  const ref = set.byBall ? "a bola" : `${set.defender.name} (penúltimo defensor)`;
-  alert(`[🚩] IMPEDIMENTO de ${toucher.name}!`);
-  emit("offside", toucher);
-  info(`[📏] Linha amarela: ${ref}. Linha vermelha: ${toucher.name}, ${meters} m à frente no passe de ${set.passerName}.`);
-  showOffsideLines(set.lineX, at.x, set.byBall ? null : set.defender, at);
-  // Tiro livre onde a infração aconteceu (onde ele tocou na bola)
-  const ball = room.getDiscProperties(BALL);
-  const x = clamp(ball.x, -FIELD.x + 20, FIELD.x - 20);
-  const y = clamp(ball.y, -FIELD.y + 20, FIELD.y - 20);
-  startRestart("freekick", other(toucher.team), x, y);
-  showTemp(toucher.id, "🏁", 240);
-  // A pausa (para todo mundo ver as linhas) começa quando as linhas terminam de crescer: ver showOffsideLines
-}
-
-function startOffsidePause() {
-  if (CONFIG.offsidePauseSeconds <= 0 || S.pausedBy != null || S.ended) return;
-  S.pausedBy = "offside";
-  room.pauseGame(true);
-  clearTimeout(offsideTimer);
-  offsideTimer = setTimeout(() => {
-    offsideTimer = null;
-    if (S.pausedBy === "offside") room.pauseGame(false);
-  }, CONFIG.offsidePauseSeconds * 1000);
-}
-let offsideTimer = null;
-
-// ---------- Animação: linhas amarela e vermelha + "fantasmas" dos jogadores ----------
-// Discos e linhas extras adicionados ao mapa (ver addOffsideDrawing).
-const OFF_ANIM_TICKS = 150;   // linhas ficam mais 2,5s depois que o jogo volta
-function hideOffsideLines() {
-  stopAnim("offsideYellow");
-  stopAnim("offsideRed");
-  for (let i = OFF.first; i <= OFF.last; i++) room.setDiscProperties(i, { x: 9999, y: 9999, xspeed: 0, yspeed: 0 });
-  S.offsideAnim = null;
-}
-// Mesma animação da recriação de golaço: fantasmas brancos e as linhas crescendo de um lado ao outro do campo
-function showOffsideLines(yellowX, redX, defPos, offPos, onDone = startOffsidePause) {
-  S.offsideAnim = { ticks: 0 };
-  if (defPos) room.setDiscProperties(OFF.ghostYellow, { x: defPos.x, y: defPos.y, radius: 15, color: WHITE });
-  room.setDiscProperties(OFF.ghostRed, { x: offPos.x, y: offPos.y, radius: 15, color: WHITE });
-  for (const [top, x] of [[OFF.yellow, yellowX], [OFF.red, redX]]) {
-    room.setDiscProperties(top, { x, y: -FIELD.y });
-    room.setDiscProperties(top + 1, { x, y: -FIELD.y });
+  function callOffside(toucher, set) {
+    S.offsideSet = null;
+    const at = set.players.get(toucher.id);
+    const meters = (Math.abs(at.x - set.lineX) * UNITS_TO_M).toFixed(2).replace(".", ",");
+    const ref = set.byBall ? "a bola" : `${set.defender.name} (penúltimo defensor)`;
+    alert(`[🚩] IMPEDIMENTO de ${toucher.name}!`);
+    emit("offside", toucher);
+    info(`[📏] Linha amarela: ${ref}. Linha vermelha: ${toucher.name}, ${meters} m à frente no passe de ${set.passerName}.`);
+    showOffsideLines(set.lineX, at.x, set.byBall ? null : set.defender, at);
+    // Tiro livre onde a infração aconteceu (onde ele tocou na bola)
+    const ball = room.getDiscProperties(BALL);
+    const x = clamp(ball.x, -FIELD.x + 20, FIELD.x - 20);
+    const y = clamp(ball.y, -FIELD.y + 20, FIELD.y - 20);
+    startRestart("freekick", other(toucher.team), x, y);
+    showTemp(toucher.id, "🏁", 240);
+    // A pausa (para todo mundo ver as linhas) começa quando as linhas terminam de crescer: ver showOffsideLines
   }
-  // As linhas crescem de um lado ao outro do campo; quando terminam, o jogo pausa por alguns segundos
-  glide("offsideYellow", OFF.yellow + 1, { x: yellowX, y: -FIELD.y }, { x: yellowX, y: FIELD.y }, LINE_ANIM_FRAMES);
-  glide("offsideRed", OFF.red + 1, { x: redX, y: -FIELD.y }, { x: redX, y: FIELD.y }, LINE_ANIM_FRAMES, onDone);
-}
-function offsideAnimTick() {
-  const a = S.offsideAnim;
-  if (a && ++a.ticks > OFF_ANIM_TICKS) hideOffsideLines();
-}
 
-// ===================== xG (EXPECTATIVA DE GOL) E RECRIAÇÃO DE GOLAÇOS =====================
-// Todo chute ao gol ganha um xG (chance de virar gol), calculado no momento do chute:
-//   - base: distância e ângulo do gol (quanto do gol o chutador "enxerga");
-//   - cada defensor dentro do triângulo bola → traves diminui a chance;
-//   - goleiro dentro do triângulo diminui; goleiro fora do gol (ou sem goleiro) aumenta;
-//   - força do chute (powershot/barra) aumenta.
-// Pênalti tem xG fixo (CONFIG.penaltyXg).
-// Golaço (de fora da área com o power no vermelho) e gol de pênalti são recriados no campo:
-// bola, chutador, defensores e goleiro na posição do chute + linha do chute, e uma pausa curta.
-const SHOT_MAX_DIST = 1700;          // mais longe que isso não conta como chute ao gol
-const RED_POWER_RESTART = 0.85;      // barra acima disso = vermelho
-const RED_POWER_CHARGE = 0.99;       // powershot a 100% = bola vermelha
+  function startOffsidePause() {
+    if (CONFIG.offsidePauseSeconds <= 0 || S.pausedBy != null || S.ended) return;
+    S.pausedBy = "offside";
+    room.pauseGame(true);
+    clearTimeout(offsideTimer);
+    offsideTimer = setTimeout(() => {
+      offsideTimer = null;
+      if (S.pausedBy === "offside") room.pauseGame(false);
+    }, CONFIG.offsidePauseSeconds * 1000);
+  }
+  let offsideTimer = null;
 
-function pointInTriangle(px, py, a, b, c) {
-  const s = (x1, y1, x2, y2, x3, y3) => (x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3);
-  const d1 = s(px, py, a.x, a.y, b.x, b.y), d2 = s(px, py, b.x, b.y, c.x, c.y), d3 = s(px, py, c.x, c.y, a.x, a.y);
-  const neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
-  return !(neg && pos);
-}
-
-function computeXg(ball, team, opponents, keeperId, kind, speed) {
-  if (kind === "penalty") return { xg: CONFIG.penaltyXg, blockers: 0, keeper: "pênalti" };
-  const goalX = ATTACK_DIR[team] * FIELD.x;
-  const dist = Math.hypot(goalX - ball.x, ball.y);
-  const a1 = Math.atan2(-GOAL_Y - ball.y, goalX - ball.x), a2 = Math.atan2(GOAL_Y - ball.y, goalX - ball.x);
-  let angle = Math.abs(a2 - a1);
-  if (angle > Math.PI) angle = 2 * Math.PI - angle;
-  let odds = Math.exp(-0.2 + 1.2 * angle - 0.12 * dist * UNITS_TO_M);   // base: ângulo e distância (em metros)
-  const tri = [{ x: ball.x, y: ball.y }, { x: goalX, y: -GOAL_Y }, { x: goalX, y: GOAL_Y }];
-  let blockers = 0, keeper = "sem goleiro";
-  for (const o of opponents) {
-    const inside = pointInTriangle(o.x, o.y, tri[0], tri[1], tri[2]);
-    if (o.id === keeperId) {
-      if (inside) { odds *= 0.7; keeper = "bem posicionado"; }
-      else if (Math.hypot(o.x - goalX, o.y) > 300) { odds *= 2; keeper = "fora do gol"; }
-      else { odds *= 1.3; keeper = "fora do ângulo"; }
-    } else if (inside) {
-      blockers++;
-      odds *= 0.6;
+  // ---------- Animação: linhas amarela e vermelha + "fantasmas" dos jogadores ----------
+  // Discos e linhas extras adicionados ao mapa (ver addOffsideDrawing).
+  const OFF_ANIM_TICKS = 150;   // linhas ficam mais 2,5s depois que o jogo volta
+  function hideOffsideLines() {
+    stopAnim("offsideYellow");
+    stopAnim("offsideRed");
+    for (let i = OFF.first; i <= OFF.last; i++) room.setDiscProperties(i, { x: 9999, y: 9999, xspeed: 0, yspeed: 0 });
+    S.offsideAnim = null;
+  }
+  // Mesma animação da recriação de golaço: fantasmas brancos e as linhas crescendo de um lado ao outro do campo
+  function showOffsideLines(yellowX, redX, defPos, offPos, onDone = startOffsidePause) {
+    S.offsideAnim = { ticks: 0 };
+    if (defPos) room.setDiscProperties(OFF.ghostYellow, { x: defPos.x, y: defPos.y, radius: 15, color: WHITE });
+    room.setDiscProperties(OFF.ghostRed, { x: offPos.x, y: offPos.y, radius: 15, color: WHITE });
+    for (const [top, x] of [[OFF.yellow, yellowX], [OFF.red, redX]]) {
+      room.setDiscProperties(top, { x, y: -FIELD.y });
+      room.setDiscProperties(top + 1, { x, y: -FIELD.y });
     }
+    // As linhas crescem de um lado ao outro do campo; quando terminam, o jogo pausa por alguns segundos
+    glide("offsideYellow", OFF.yellow + 1, { x: yellowX, y: -FIELD.y }, { x: yellowX, y: FIELD.y }, LINE_ANIM_FRAMES);
+    glide("offsideRed", OFF.red + 1, { x: redX, y: -FIELD.y }, { x: redX, y: FIELD.y }, LINE_ANIM_FRAMES, onDone);
   }
-  if (keeper === "sem goleiro") odds *= 2.5;
-  odds *= clamp(speed / 12, 0.6, 2);
-  return { xg: clamp(odds / (1 + odds), 0.01, 0.97), blockers, keeper };
-}
-
-// Chamado em todo chute (depois do impulso). ctx: { kind, power, charge }
-function recordShot(p, ctx) {
-  const side = ATTACK_DIR[p.team], goalX = side * FIELD.x;
-  const b = room.getDiscProperties(BALL);
-  if (!b || Math.hypot(goalX - b.x, b.y) > SHOT_MAX_DIST) return;
-  // Precisa estar indo em direção ao gol (escanteio e pênalti sempre contam: o escanteio curva)
-  if (ctx.kind !== "corner" && ctx.kind !== "penalty") {
-    if (b.xspeed * side < 0.5) return;
-    const yAtGoal = b.y + b.yspeed * (goalX - b.x) / b.xspeed;
-    if (Math.abs(yAtGoal) > GOAL_Y + 120) return;
+  function offsideAnimTick() {
+    const a = S.offsideAnim;
+    if (a && ++a.ticks > OFF_ANIM_TICKS) hideOffsideLines();
   }
-  const keeperId = gk[other(p.team)];
-  const opponents = teamPlayers(other(p.team)).map((o) => {
-    const d = room.getPlayerDiscProperties(o.id);
-    return d && { id: o.id, x: d.x, y: d.y };
-  }).filter(Boolean);
-  const me = room.getPlayerDiscProperties(p.id);
-  const speed = Math.hypot(b.xspeed, b.yspeed);
-  const res = computeXg(b, p.team, opponents, keeperId, ctx.kind, speed);
-  const yGoal = b.xspeed * side > 0.1 ? b.y + b.yspeed * (goalX - b.x) / b.xspeed : Infinity;
-  const onTarget = ctx.kind !== "corner" && Math.abs(yGoal) <= GOAL_Y + 5;   // escanteio: só se entrar
-  const red = ctx.kind === "open" ? ctx.charge >= RED_POWER_CHARGE : (ctx.power != null && ctx.power >= RED_POWER_RESTART);
-  S.lastShot = {
-    kicker: p.id, name: p.name, team: p.team, kind: ctx.kind, tick: S.tick, red,
-    outside: !inOwnBox(other(p.team), b.x, b.y),
-    distM: Math.hypot(goalX - b.x, b.y) * UNITS_TO_M,
-    ball: { x: b.x, y: b.y }, shooter: me ? { x: me.x, y: me.y } : null,
-    opponents, keeperId, onTarget, ...res,
-  };
-  S.xg[p.team] += res.xg;
-}
 
-// ---------- Recriação do lance ----------
-// Tudo em branco: bola, chutador, defensores e goleiro na posição do chute,
-// e uma linha branca que cresce da bola até onde ela entrou no gol.
-let replayTimer = null;
-const WHITE = 0xFFFFFF;
+  // ===================== xG (EXPECTATIVA DE GOL) E RECRIAÇÃO DE GOLAÇOS =====================
+  // Todo chute ao gol ganha um xG (chance de virar gol), calculado no momento do chute:
+  //   - base: distância e ângulo do gol (quanto do gol o chutador "enxerga");
+  //   - cada defensor dentro do triângulo bola → traves diminui a chance;
+  //   - goleiro dentro do triângulo diminui; goleiro fora do gol (ou sem goleiro) aumenta;
+  //   - força do chute (powershot/barra) aumenta.
+  // Pênalti tem xG fixo (CONFIG.penaltyXg).
+  // Golaço (de fora da área com o power no vermelho) e gol de pênalti são recriados no campo:
+  // bola, chutador, defensores e goleiro na posição do chute + linha do chute, e uma pausa curta.
+  const SHOT_MAX_DIST = 1700;          // mais longe que isso não conta como chute ao gol
+  const RED_POWER_RESTART = 0.85;      // barra acima disso = vermelho
+  const RED_POWER_CHARGE = 0.99;       // powershot a 100% = bola vermelha
 
-function showShotScene(shot, end) {
-  room.setDiscProperties(XG.ball, { x: shot.ball.x, y: shot.ball.y, radius: 8, color: WHITE });
-  if (shot.shooter) room.setDiscProperties(XG.shooter, { x: shot.shooter.x, y: shot.shooter.y, radius: 15, color: WHITE });
-  for (let i = 0; i < XG.othersCount; i++) {
-    const o = shot.opponents[i];
-    if (o) room.setDiscProperties(XG.others + i, { x: o.x, y: o.y, radius: 15, color: WHITE });
-    else room.setDiscProperties(XG.others + i, { x: 9999, y: 9999 });
+  function pointInTriangle(px, py, a, b, c) {
+    const s = (x1, y1, x2, y2, x3, y3) => (x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3);
+    const d1 = s(px, py, a.x, a.y, b.x, b.y), d2 = s(px, py, b.x, b.y, c.x, c.y), d3 = s(px, py, c.x, c.y, a.x, a.y);
+    const neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+    return !(neg && pos);
   }
-  S.sceneVisible = true;
-  S.sceneLine = { a: { x: shot.ball.x, y: shot.ball.y }, b: { x: end.x, y: end.y } };
-  animateShotLine();
-}
 
-// A linha começa na bola e vai crescendo até o gol (durante a comemoração do gol)
-function animateShotLine() {
-  const line = S.sceneLine;
-  if (!line) return;
-  const { a, b } = line;
-  room.setDiscProperties(XG.lineA, { x: a.x, y: a.y });
-  glide("shotLine", XG.lineB, a, b, LINE_ANIM_FRAMES);
-}
+  function computeXg(ball, team, opponents, keeperId, kind, speed) {
+    if (kind === "penalty") return { xg: CONFIG.penaltyXg, blockers: 0, keeper: "pênalti" };
+    const goalX = ATTACK_DIR[team] * FIELD.x;
+    const dist = Math.hypot(goalX - ball.x, ball.y);
+    const a1 = Math.atan2(-GOAL_Y - ball.y, goalX - ball.x), a2 = Math.atan2(GOAL_Y - ball.y, goalX - ball.x);
+    let angle = Math.abs(a2 - a1);
+    if (angle > Math.PI) angle = 2 * Math.PI - angle;
+    let odds = Math.exp(-0.2 + 1.2 * angle - 0.12 * dist * UNITS_TO_M);   // base: ângulo e distância (em metros)
+    const tri = [{ x: ball.x, y: ball.y }, { x: goalX, y: -GOAL_Y }, { x: goalX, y: GOAL_Y }];
+    let blockers = 0, keeper = "sem goleiro";
+    for (const o of opponents) {
+      const inside = pointInTriangle(o.x, o.y, tri[0], tri[1], tri[2]);
+      if (o.id === keeperId) {
+        if (inside) { odds *= 0.7; keeper = "bem posicionado"; }
+        else if (Math.hypot(o.x - goalX, o.y) > 300) { odds *= 2; keeper = "fora do gol"; }
+        else { odds *= 1.3; keeper = "fora do ângulo"; }
+      } else if (inside) {
+        blockers++;
+        odds *= 0.6;
+      }
+    }
+    if (keeper === "sem goleiro") odds *= 2.5;
+    odds *= clamp(speed / 12, 0.6, 2);
+    return { xg: clamp(odds / (1 + odds), 0.01, 0.97), blockers, keeper };
+  }
 
-function hideShotScene() {
-  if (!S.sceneVisible) return;
-  stopAnim("shotLine");
-  for (let i = XG.first; i <= XG.last; i++) room.setDiscProperties(i, { x: 9999, y: 9999, xspeed: 0, yspeed: 0 });
-  S.sceneVisible = false;
-  S.sceneLine = null;
-}
+  // Chamado em todo chute (depois do impulso). ctx: { kind, power, charge }
+  function recordShot(p, ctx) {
+    const side = ATTACK_DIR[p.team], goalX = side * FIELD.x;
+    const b = room.getDiscProperties(BALL);
+    if (!b || Math.hypot(goalX - b.x, b.y) > SHOT_MAX_DIST) return;
+    // Precisa estar indo em direção ao gol (escanteio e pênalti sempre contam: o escanteio curva)
+    if (ctx.kind !== "corner" && ctx.kind !== "penalty") {
+      if (b.xspeed * side < 0.5) return;
+      const yAtGoal = b.y + b.yspeed * (goalX - b.x) / b.xspeed;
+      if (Math.abs(yAtGoal) > GOAL_Y + 120) return;
+    }
+    const keeperId = gk[other(p.team)];
+    const opponents = teamPlayers(other(p.team)).map((o) => {
+      const d = room.getPlayerDiscProperties(o.id);
+      return d && { id: o.id, x: d.x, y: d.y };
+    }).filter(Boolean);
+    const me = room.getPlayerDiscProperties(p.id);
+    const speed = Math.hypot(b.xspeed, b.yspeed);
+    const res = computeXg(b, p.team, opponents, keeperId, ctx.kind, speed);
+    const yGoal = b.xspeed * side > 0.1 ? b.y + b.yspeed * (goalX - b.x) / b.xspeed : Infinity;
+    const onTarget = ctx.kind !== "corner" && Math.abs(yGoal) <= GOAL_Y + 5;   // escanteio: só se entrar
+    const red = ctx.kind === "open" ? ctx.charge >= RED_POWER_CHARGE : (ctx.power != null && ctx.power >= RED_POWER_RESTART);
+    S.lastShot = {
+      kicker: p.id, name: p.name, team: p.team, kind: ctx.kind, tick: S.tick, red,
+      outside: !inOwnBox(other(p.team), b.x, b.y),
+      distM: Math.hypot(goalX - b.x, b.y) * UNITS_TO_M,
+      ball: { x: b.x, y: b.y }, shooter: me ? { x: me.x, y: me.y } : null,
+      opponents, keeperId, onTarget, ...res,
+    };
+    S.xg[p.team] += res.xg;
+  }
 
-function startReplayPause() {
-  if (CONFIG.replayPauseSeconds <= 0 || S.pausedBy != null || S.ended) { hideShotScene(); return; }
-  S.pausedBy = "replay";
-  room.pauseGame(true);
-  // Na pausa a animação não anda (o jogo parado não tem frames): a linha fica completa
-  stopAnim("shotLine");
-  if (S.sceneLine) room.setDiscProperties(XG.lineB, { x: S.sceneLine.b.x, y: S.sceneLine.b.y, xspeed: 0, yspeed: 0 });
-  clearTimeout(replayTimer);
-  replayTimer = setTimeout(() => {
-    replayTimer = null;
-    if (S.pausedBy === "replay") room.pauseGame(false);
-  }, CONFIG.replayPauseSeconds * 1000);
-}
-const pct = (x) => `${Math.round(x * 100)}%`;
-const fmtXg = (x) => x.toFixed(2).replace(".", ",");
+  // ---------- Recriação do lance ----------
+  // Tudo em branco: bola, chutador, defensores e goleiro na posição do chute,
+  // e uma linha branca que cresce da bola até onde ela entrou no gol.
+  let replayTimer = null;
+  const WHITE = 0xFFFFFF;
+
+  function showShotScene(shot, end) {
+    room.setDiscProperties(XG.ball, { x: shot.ball.x, y: shot.ball.y, radius: 8, color: WHITE });
+    if (shot.shooter) room.setDiscProperties(XG.shooter, { x: shot.shooter.x, y: shot.shooter.y, radius: 15, color: WHITE });
+    for (let i = 0; i < XG.othersCount; i++) {
+      const o = shot.opponents[i];
+      if (o) room.setDiscProperties(XG.others + i, { x: o.x, y: o.y, radius: 15, color: WHITE });
+      else room.setDiscProperties(XG.others + i, { x: 9999, y: 9999 });
+    }
+    S.sceneVisible = true;
+    S.sceneLine = { a: { x: shot.ball.x, y: shot.ball.y }, b: { x: end.x, y: end.y } };
+    animateShotLine();
+  }
+
+  // A linha começa na bola e vai crescendo até o gol (durante a comemoração do gol)
+  function animateShotLine() {
+    const line = S.sceneLine;
+    if (!line) return;
+    const { a, b } = line;
+    room.setDiscProperties(XG.lineA, { x: a.x, y: a.y });
+    glide("shotLine", XG.lineB, a, b, LINE_ANIM_FRAMES);
+  }
+
+  function hideShotScene() {
+    if (!S.sceneVisible) return;
+    stopAnim("shotLine");
+    for (let i = XG.first; i <= XG.last; i++) room.setDiscProperties(i, { x: 9999, y: 9999, xspeed: 0, yspeed: 0 });
+    S.sceneVisible = false;
+    S.sceneLine = null;
+  }
+
+  function startReplayPause() {
+    if (CONFIG.replayPauseSeconds <= 0 || S.pausedBy != null || S.ended) { hideShotScene(); return; }
+    S.pausedBy = "replay";
+    room.pauseGame(true);
+    // Na pausa a animação não anda (o jogo parado não tem frames): a linha fica completa
+    stopAnim("shotLine");
+    if (S.sceneLine) room.setDiscProperties(XG.lineB, { x: S.sceneLine.b.x, y: S.sceneLine.b.y, xspeed: 0, yspeed: 0 });
+    clearTimeout(replayTimer);
+    replayTimer = setTimeout(() => {
+      replayTimer = null;
+      if (S.pausedBy === "replay") room.pauseGame(false);
+    }, CONFIG.replayPauseSeconds * 1000);
+  }
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const fmtXg = (x) => x.toFixed(2).replace(".", ",");
 
 // ===================== VAR (evento aleatório) =====================
 // De vez em quando o bot ERRA DE PROPÓSITO uma decisão que dá para corrigir, e o VAR revisa:
@@ -2808,52 +2820,52 @@ function scheduleVar() {
   S.varAt = Math.floor(first + Math.random() * (last - first));
 }
 
-function varRoll() {
-  if (!CONFIG.var || S.var) return false;
-  if (S.forceVar) { S.forceVar = false; return true; }
-  if (S.varAt != null && S.tick >= S.varAt) { S.varAt = null; return true; }   // o VAR desta partida
-  return false;
-}
+  function varRoll() {
+    if (!CONFIG.var || S.var) return false;
+    if (S.forceVar) { S.forceVar = false; return true; }
+    if (S.varAt != null && S.tick >= S.varAt) { S.varAt = null; return true; }   // o VAR desta partida
+    return false;
+  }
 
-// review: { verdict: string, fix: () => void }
-function startVar(review) {
-  review.callAt = S.tick + CONFIG.varDelaySeconds * 60;   // a decisão errada vale por alguns segundos
-  S.var = review;
-}
+  // review: { verdict: string, fix: () => void }
+  function startVar(review) {
+    review.callAt = S.tick + CONFIG.varDelaySeconds * 60;   // a decisão errada vale por alguns segundos
+    S.var = review;
+  }
 
-// A cada frame: chegou a hora do VAR chamar o lance?
-function varTick(ball) {
-  const v = S.var;
-  if (!v || v.active || S.tick < v.callAt) return;
-  if (S.afterGoal || S.ended) { S.var = null; return; }
-  v.active = true;
-  // Para o jogo onde estiver: congela a cobrança atual ou "segura" a bola onde ela está
-  if (S.restart) S.restart.frozen = true;
-  else S.restart = { kind: "var", team: 0, x: ball.x, y: ball.y, frozen: true, warned: {} };
-  room.setDiscProperties(BALL, { xspeed: 0, yspeed: 0 });
-  alert("[📺] VAR: o árbitro de vídeo chamou o lance para revisão...");
-  startVarPause();
-}
+  // A cada frame: chegou a hora do VAR chamar o lance?
+  function varTick(ball) {
+    const v = S.var;
+    if (!v || v.active || S.tick < v.callAt) return;
+    if (S.afterGoal || S.ended) { S.var = null; return; }
+    v.active = true;
+    // Para o jogo onde estiver: congela a cobrança atual ou "segura" a bola onde ela está
+    if (S.restart) S.restart.frozen = true;
+    else S.restart = { kind: "var", team: 0, x: ball.x, y: ball.y, frozen: true, warned: {} };
+    room.setDiscProperties(BALL, { xspeed: 0, yspeed: 0 });
+    alert("[📺] VAR: o árbitro de vídeo chamou o lance para revisão...");
+    startVarPause();
+  }
 
-function startVarPause() {
-  if (!S.var) return;
-  if (S.pausedBy != null || S.ended) return finishVar();
-  S.pausedBy = "var";
-  room.pauseGame(true);
-  clearTimeout(varTimer);
-  varTimer = setTimeout(() => {
-    varTimer = null;
-    if (S.pausedBy === "var") room.pauseGame(false);
-  }, CONFIG.varPauseSeconds * 1000);
-}
+  function startVarPause() {
+    if (!S.var) return;
+    if (S.pausedBy != null || S.ended) return finishVar();
+    S.pausedBy = "var";
+    room.pauseGame(true);
+    clearTimeout(varTimer);
+    varTimer = setTimeout(() => {
+      varTimer = null;
+      if (S.pausedBy === "var") room.pauseGame(false);
+    }, CONFIG.varPauseSeconds * 1000);
+  }
 
-function finishVar() {
-  const v = S.var;
-  if (!v) return;
-  S.var = null;
-  alert(v.verdict);
-  v.fix();
-}
+  function finishVar() {
+    const v = S.var;
+    if (!v) return;
+    S.var = null;
+    alert(v.verdict);
+    v.fix();
+  }
 
 // Lateral / escanteio / tiro de meta: decide errado e chama o VAR. Retorna true se usou o VAR.
 function varWrongRestart(kind, team, x, y, wrongKind, wrongTeam, wrongX, wrongY, ball) {
@@ -2869,19 +2881,19 @@ function varWrongRestart(kind, team, x, y, wrongKind, wrongTeam, wrongX, wrongY,
   return true;
 }
 
-// ===================== FALTAS =====================
-// Só vale em disputa de bola: um adversário colado no corpo de quem está com a bola,
-// SEM tocar na bola, por 4s seguidos = falta (agarrão, ou o portador protegendo e cavando).
-// Contato longe da bola não conta. Se o adversário encostar na bola, é disputa: zera.
-// Falta dentro da própria grande área = pênalti.
-const FOUL_GAP_TICKS = 30;          // perder o contato por menos de meio segundo não zera
-const FOUL_BALL_RANGE = 70;         // bola até ~2 m do portador ainda é disputa
-const WALL_DIST = 314;              // 9,15 m em unidades do mapa
+  // ===================== FALTAS =====================
+  // Só vale em disputa de bola: um adversário colado no corpo de quem está com a bola,
+  // SEM tocar na bola, por 4s seguidos = falta (agarrão, ou o portador protegendo e cavando).
+  // Contato longe da bola não conta. Se o adversário encostar na bola, é disputa: zera.
+  // Falta dentro da própria grande área = pênalti.
+  const FOUL_GAP_TICKS = 30;          // perder o contato por menos de meio segundo não zera
+  const FOUL_BALL_RANGE = 70;         // bola até ~2 m do portador ainda é disputa
+  const WALL_DIST = 314;              // 9,15 m em unidades do mapa
 
-function inOwnBox(team, x, y) {
-  const side = team === RED ? -1 : 1;   // Red defende o lado esquerdo
-  return Math.abs(y) <= BOX.y && x * side >= BOX.x0;
-}
+  function inOwnBox(team, x, y) {
+    const side = team === RED ? -1 : 1;   // Red defende o lado esquerdo
+    return Math.abs(y) <= BOX.y && x * side >= BOX.x0;
+  }
 
 function foulTick(ball) {
   if (!CONFIG.fouls) return;
@@ -3090,16 +3102,16 @@ function sendOff(p) {
   if (now && now.team !== 0) room.setPlayerTeam(p.id, 0);
 }
 
-// ---------- Pênalti ----------
-// Só o goleiro e quem sofreu o pênalti ficam na área. O mapa já tem "cercados" invisíveis:
-//   - contorno de cada grande área + meia-lua: c0 (área da esquerda) e c1 (área da direita);
-//   - linha na boca de cada gol, em x = ±1785: c3 (gol da esquerda) e c2 (gol da direita).
-// Quem tem o bit do cercado no cGroup bate nessas linhas. Então:
-//   - os outros jogadores ganham o bit da área (não entram); quem estava dentro é posto fora;
-//   - o goleiro ganha o bit da linha do gol e fica preso entre a linha e a rede (anda só para os lados).
-// Tudo volta ao normal no chute (ou se a cobrança acabar de outro jeito).
-const PENALTY_RUNUP = 150;      // distância do cobrador até a bola no começo
-const PENALTY_BAR_MARK = 0.3;   // posição do ponto travado na barra (parte verde). A força real é CONFIG.penaltyPower.
+  // ---------- Pênalti ----------
+  // Só o goleiro e quem sofreu o pênalti ficam na área. O mapa já tem "cercados" invisíveis:
+  //   - contorno de cada grande área + meia-lua: c0 (área da esquerda) e c1 (área da direita);
+  //   - linha na boca de cada gol, em x = ±1785: c3 (gol da esquerda) e c2 (gol da direita).
+  // Quem tem o bit do cercado no cGroup bate nessas linhas. Então:
+  //   - os outros jogadores ganham o bit da área (não entram); quem estava dentro é posto fora;
+  //   - o goleiro ganha o bit da linha do gol e fica preso entre a linha e a rede (anda só para os lados).
+  // Tudo volta ao normal no chute (ou se a cobrança acabar de outro jeito).
+  const PENALTY_RUNUP = 150;      // distância do cobrador até a bola no começo
+  const PENALTY_BAR_MARK = 0.3;   // posição do ponto travado na barra (parte verde). A força real é CONFIG.penaltyPower.
 
 function setupPenalty(team, takerId, side = ATTACK_DIR[team]) {   // side: lado do gol atacado (+1 direita)
   const F = room.CollisionFlags;
@@ -3137,45 +3149,45 @@ function setupPenalty(team, takerId, side = ATTACK_DIR[team]) {   // side: lado 
   if (keeper == null) info("[🧤] O time que defende está sem goleiro (!gk).");
 }
 
-// Corrida do pênalti: depois que o cobrador começa a correr para a bola, tem que ir direto até tocar nela.
-// Parar ou andar para trás no meio do caminho = paradinha: pênalti anulado, tiro de meta para quem defende.
-// Antes de começar a corrida ele pode esperar parado; depois de tocar na bola, pode voltar normalmente.
-const RUN_START_SPEED = 1.0;    // velocidade em direção à bola que conta como "começou a correr"
-const RUN_STOP_SPEED = 0.6;     // abaixo disso = parou
-function penaltyRunTick(r, ball) {
-  if (r.taker == null || r.runDone) return false;
-  const d = room.getPlayerDiscProperties(r.taker);
-  if (!d) return false;
-  const dx = ball.x - d.x, dy = ball.y - d.y, dist = Math.hypot(dx, dy);
-  if (dist - d.radius - ball.radius < 4) { r.runDone = true; return false; }   // tocou na bola: liberado
-  const toward = (d.xspeed * dx + d.yspeed * dy) / dist;
-  if (!r.runStarted) {
-    if (toward > RUN_START_SPEED) r.runStarted = true;
+  // Corrida do pênalti: depois que o cobrador começa a correr para a bola, tem que ir direto até tocar nela.
+  // Parar ou andar para trás no meio do caminho = paradinha: pênalti anulado, tiro de meta para quem defende.
+  // Antes de começar a corrida ele pode esperar parado; depois de tocar na bola, pode voltar normalmente.
+  const RUN_START_SPEED = 1.0;    // velocidade em direção à bola que conta como "começou a correr"
+  const RUN_STOP_SPEED = 0.6;     // abaixo disso = parou
+  function penaltyRunTick(r, ball) {
+    if (r.taker == null || r.runDone) return false;
+    const d = room.getPlayerDiscProperties(r.taker);
+    if (!d) return false;
+    const dx = ball.x - d.x, dy = ball.y - d.y, dist = Math.hypot(dx, dy);
+    if (dist - d.radius - ball.radius < 4) { r.runDone = true; return false; }   // tocou na bola: liberado
+    const toward = (d.xspeed * dx + d.yspeed * dy) / dist;
+    if (!r.runStarted) {
+      if (toward > RUN_START_SPEED) r.runStarted = true;
+      return false;
+    }
+    if (Math.hypot(d.xspeed, d.yspeed) < RUN_STOP_SPEED || toward < 0.3) {
+      const def = other(r.team);
+      const name = (room.getPlayerList().find((p) => p.id === r.taker) || {}).name || "O cobrador";
+      if (S.shootout) { shootoutResult(false, `PARADINHA de ${name}`); return true; }
+      alert(`[🚫] PARADINHA! ${name} parou antes de chutar. Pênalti anulado: tiro de meta para o ${TEAM_NAME[def]} ${TEAM_ICON[def]}.`);
+      startRestart("goalkick", def, Math.sign(r.x) * GOALKICK_X, 0);
+      return true;
+    }
     return false;
   }
-  if (Math.hypot(d.xspeed, d.yspeed) < RUN_STOP_SPEED || toward < 0.3) {
-    const def = other(r.team);
-    const name = (room.getPlayerList().find((p) => p.id === r.taker) || {}).name || "O cobrador";
-    if (S.shootout) { shootoutResult(false, `PARADINHA de ${name}`); return true; }
-    alert(`[🚫] PARADINHA! ${name} parou antes de chutar. Pênalti anulado: tiro de meta para o ${TEAM_NAME[def]} ${TEAM_ICON[def]}.`);
-    startRestart("goalkick", def, Math.sign(r.x) * GOALKICK_X, 0);
-    return true;
+
+  function clearPenaltySetup() {
+    if (!S.penaltySetup) return;
+    for (const c of S.penaltySetup) room.setPlayerDiscProperties(c.id, { cGroup: c.base });
+    S.penaltySetup = null;
   }
-  return false;
-}
 
-function clearPenaltySetup() {
-  if (!S.penaltySetup) return;
-  for (const c of S.penaltySetup) room.setPlayerDiscProperties(c.id, { cGroup: c.base });
-  S.penaltySetup = null;
-}
-
-// Raio do círculo do tiro livre: 9,15 m, mas sem empurrar o goleiro para dentro do gol
-function freekickRadius(team, x, y) {
-  const goalX = ATTACK_DIR[team] * FIELD.x;
-  const toGoal = Math.hypot(goalX - x, Math.max(0, Math.abs(y) - GOAL_Y));
-  return Math.round(clamp(toGoal - 60, 120, WALL_DIST));
-}
+  // Raio do círculo do tiro livre: 9,15 m, mas sem empurrar o goleiro para dentro do gol
+  function freekickRadius(team, x, y) {
+    const goalX = ATTACK_DIR[team] * FIELD.x;
+    const toGoal = Math.hypot(goalX - x, Math.max(0, Math.abs(y) - GOAL_Y));
+    return Math.round(clamp(toGoal - 60, 120, WALL_DIST));
+  }
 
 // ===================== DISPUTA DE PÊNALTIS =====================
 // Partida empatada no fim: disputa de pênaltis, reaproveitando a cobrança de pênalti normal
@@ -3201,12 +3213,12 @@ function playerRating(p, isGk) {
 }
 const fmtNota = (x) => x.toFixed(1).replace(".", ",");
 
-function shootoutOrder(team) {
-  return teamPlayers(team).map((p) => {
-    const isGk = gk[team] === p.id;
-    return { id: p.id, name: p.name, isGk, nota: playerRating(p, isGk) };
-  }).sort((a, b) => (a.isGk - b.isGk) || (b.nota - a.nota));
-}
+  function shootoutOrder(team) {
+    return teamPlayers(team).map((p) => {
+      const isGk = gk[team] === p.id;
+      return { id: p.id, name: p.name, isGk, nota: playerRating(p, isGk) };
+    }).sort((a, b) => (a.isGk - b.isGk) || (b.nota - a.nota));
+  }
 
 function startShootout() {
   if (S.restart) endRestart(null);
@@ -3252,18 +3264,18 @@ function shootoutQueue(team) {
     !outOfMatch(room.getPlayer(o.id)));
 }
 
-// Deixa em campo só quem participa da cobrança; o resto vai para o spec
-function shootoutLineup(taker, team, keeper) {
-  const so = S.shootout;
-  for (const t of [RED, BLUE]) {
-    for (const id of so.roster[t]) {
-      const p = room.getPlayer(id);
-      if (!p) continue;
-      const want = id === taker ? team : id === keeper ? t : 0;
-      if (p.team !== want) room.setPlayerTeam(id, want);
+  // Deixa em campo só quem participa da cobrança; o resto vai para o spec
+  function shootoutLineup(taker, team, keeper) {
+    const so = S.shootout;
+    for (const t of [RED, BLUE]) {
+      for (const id of so.roster[t]) {
+        const p = room.getPlayer(id);
+        if (!p) continue;
+        const want = id === taker ? team : id === keeper ? t : 0;
+        if (p.team !== want) room.setPlayerTeam(id, want);
+      }
     }
   }
-}
 
 // Fim da disputa: todo mundo volta para o seu time
 function shootoutRestoreTeams() {
@@ -3276,25 +3288,25 @@ function shootoutRestoreTeams() {
   }
 }
 
-function nextShootoutKick() {
-  const so = S.shootout;
-  const t = so.turn;
-  const queue = shootoutQueue(t);
-  if (!queue.length) return finishShootout(teamPlayers(other(t)).length ? other(t) : null);
-  const taker = queue[so.idx[t] % queue.length];
-  so.idx[t]++;
-  so.taker = taker.id; so.takerName = taker.name; so.team = t;
-  const keeper = gk[other(t)];
-  so.keeper = keeper != null && so.roster[other(t)].includes(keeper) && room.getPlayer(keeper) ? keeper : null;
-  so.keeperTouched = false;
-  const n = so.kicks[t] + 1;
-  const label = n <= CONFIG.shootoutKicks ? `${n}ª cobrança` : "Morte súbita";
-  alert(`[🥅] ${label} do ${TEAM_NAME[t]} ${TEAM_ICON[t]}: ${taker.name}`);
-  shootoutLineup(taker.id, t, so.keeper);
-  // A troca de time chega na sala alguns frames depois: a cobrança começa logo em seguida
-  so.phase = "lineup";
-  so.nextAt = S.tick + 30;
-}
+  function nextShootoutKick() {
+    const so = S.shootout;
+    const t = so.turn;
+    const queue = shootoutQueue(t);
+    if (!queue.length) return finishShootout(teamPlayers(other(t)).length ? other(t) : null);
+    const taker = queue[so.idx[t] % queue.length];
+    so.idx[t]++;
+    so.taker = taker.id; so.takerName = taker.name; so.team = t;
+    const keeper = gk[other(t)];
+    so.keeper = keeper != null && so.roster[other(t)].includes(keeper) && room.getPlayer(keeper) ? keeper : null;
+    so.keeperTouched = false;
+    const n = so.kicks[t] + 1;
+    const label = n <= CONFIG.shootoutKicks ? `${n}ª cobrança` : "Morte súbita";
+    alert(`[🥅] ${label} do ${TEAM_NAME[t]} ${TEAM_ICON[t]}: ${taker.name}`);
+    shootoutLineup(taker.id, t, so.keeper);
+    // A troca de time chega na sala alguns frames depois: a cobrança começa logo em seguida
+    so.phase = "lineup";
+    so.nextAt = S.tick + 30;
+  }
 
 function startShootoutKick() {
   const so = S.shootout;
@@ -3302,26 +3314,26 @@ function startShootoutKick() {
   startRestart("penalty", so.team, so.side * PENALTY_X, 0, { taker: so.taker });
 }
 
-// Chute ou toque durante a disputa (substitui o onPlayerBallKick normal)
-function shootoutKick(p) {
-  const so = S.shootout;
-  const r = S.restart;
-  if (r && r.kind === "penalty") {
-    if (!r.settled) return;
-    const invalid = p.id !== r.taker ? `Quem bate agora é ${so.takerName}.` : !r.unlocked ? "Espere 2 segundos antes de cobrar." : null;
-    if (invalid) {
-      room.setDiscProperties(BALL, { x: r.x, y: r.y, xspeed: 0, yspeed: 0 });
-      return warnOnce(p, invalid);
+  // Chute ou toque durante a disputa (substitui o onPlayerBallKick normal)
+  function shootoutKick(p) {
+    const so = S.shootout;
+    const r = S.restart;
+    if (r && r.kind === "penalty") {
+      if (!r.settled) return;
+      const invalid = p.id !== r.taker ? `Quem bate agora é ${so.takerName}.` : !r.unlocked ? "Espere 2 segundos antes de cobrar." : null;
+      if (invalid) {
+        room.setDiscProperties(BALL, { x: r.x, y: r.y, xspeed: 0, yspeed: 0 });
+        return warnOnce(p, invalid);
+      }
+      endRestart(p);
+      so.phase = "flight";
+      so.flightAt = S.tick;
+      return;
     }
-    endRestart(p);
-    so.phase = "flight";
-    so.flightAt = S.tick;
-    return;
+    if (so.phase !== "flight") return;
+    if (p.id === so.taker && S.tick - so.flightAt > 15) shootoutResult(false, `${p.name} tocou duas vezes na bola`);
+    else if (p.id === so.keeper) so.keeperTouched = true;
   }
-  if (so.phase !== "flight") return;
-  if (p.id === so.taker && S.tick - so.flightAt > 15) shootoutResult(false, `${p.name} tocou duas vezes na bola`);
-  else if (p.id === so.keeper) so.keeperTouched = true;
-}
 
 // A cada frame durante a disputa
 function shootoutTick(ball) {
@@ -3352,49 +3364,49 @@ function shootoutTick(ball) {
   if (out || (t > 30 && Math.hypot(ball.xspeed, ball.yspeed) < 0.3) || t > 300) shootoutResult(false);
 }
 
-function shootoutWinner() {
-  const so = S.shootout, N = CONFIG.shootoutKicks, k = so.kicks, g = so.goals;
-  if (k[RED] < N || k[BLUE] < N) {
-    if (g[RED] > g[BLUE] + (N - k[BLUE])) return RED;      // o outro não alcança mais
-    if (g[BLUE] > g[RED] + (N - k[RED])) return BLUE;
+  function shootoutWinner() {
+    const so = S.shootout, N = CONFIG.shootoutKicks, k = so.kicks, g = so.goals;
+    if (k[RED] < N || k[BLUE] < N) {
+      if (g[RED] > g[BLUE] + (N - k[BLUE])) return RED;      // o outro não alcança mais
+      if (g[BLUE] > g[RED] + (N - k[RED])) return BLUE;
+      return null;
+    }
+    if (k[RED] === k[BLUE] && g[RED] !== g[BLUE]) return g[RED] > g[BLUE] ? RED : BLUE;
+    if (k[RED] === k[BLUE] && k[RED] >= N + SHOOTOUT_MAX_EXTRA) return "draw";   // ninguém acerta: acaba empatado
     return null;
   }
-  if (k[RED] === k[BLUE] && g[RED] !== g[BLUE]) return g[RED] > g[BLUE] ? RED : BLUE;
-  if (k[RED] === k[BLUE] && k[RED] >= N + SHOOTOUT_MAX_EXTRA) return "draw";   // ninguém acerta: acaba empatado
-  return null;
-}
-const SHOOTOUT_MAX_EXTRA = 10;   // rodadas de morte súbita antes de desistir (time sem ninguém batendo)
+  const SHOOTOUT_MAX_EXTRA = 10;   // rodadas de morte súbita antes de desistir (time sem ninguém batendo)
 
-const shootoutMarks = (t) => S.shootout.history[t].map((x) => (x ? "✅" : "❌")).join("") || "—";
+  const shootoutMarks = (t) => S.shootout.history[t].map((x) => (x ? "✅" : "❌")).join("") || "—";
 
-// Penalidade: "por que errou" (paradinha, tempo, dois toques) ou defesa/erro normal
-function shootoutResult(scored, why) {
-  const so = S.shootout;
-  if (so.phase === "next" || so.phase === "done") return;
-  if (S.restart) { clearPenaltySetup(); hideClock(); hidePowerBar(); parkBarrier(); S.restart = null; setPlayersWeight(PLAYER_INVMASS); }
-  const t = so.team;
-  so.kicks[t]++;
-  if (scored) so.goals[t]++;
-  so.history[t].push(scored);
-  if (!scored) room.setDiscProperties(BALL, { xspeed: 0, yspeed: 0 });
-  const keeper = so.keeper != null && room.getPlayer(so.keeper);
-  if (scored) {
-    alert(`[⚽] GOL! ${so.takerName} converte para o ${TEAM_NAME[t]} ${TEAM_ICON[t]}.`);
-    showTemp(so.taker, "⚽", 180);
-  } else if (why) {
-    alert(`[❌] Perdeu! ${why}.`);
-  } else if (so.keeperTouched && keeper) {
-    alert(`[🧤] DEFENDEU! ${keeper.name} pega a cobrança de ${so.takerName}.`);
-    showTemp(so.keeper, "🧤", 180);
-  } else {
-    alert(`[❌] Para fora! ${so.takerName} perde a cobrança.`);
+  // Penalidade: "por que errou" (paradinha, tempo, dois toques) ou defesa/erro normal
+  function shootoutResult(scored, why) {
+    const so = S.shootout;
+    if (so.phase === "next" || so.phase === "done") return;
+    if (S.restart) { clearPenaltySetup(); hideClock(); hidePowerBar(); parkBarrier(); S.restart = null; setPlayersWeight(PLAYER_INVMASS); }
+    const t = so.team;
+    so.kicks[t]++;
+    if (scored) so.goals[t]++;
+    so.history[t].push(scored);
+    if (!scored) room.setDiscProperties(BALL, { xspeed: 0, yspeed: 0 });
+    const keeper = so.keeper != null && room.getPlayer(so.keeper);
+    if (scored) {
+      alert(`[⚽] GOL! ${so.takerName} converte para o ${TEAM_NAME[t]} ${TEAM_ICON[t]}.`);
+      showTemp(so.taker, "⚽", 180);
+    } else if (why) {
+      alert(`[❌] Perdeu! ${why}.`);
+    } else if (so.keeperTouched && keeper) {
+      alert(`[🧤] DEFENDEU! ${keeper.name} pega a cobrança de ${so.takerName}.`);
+      showTemp(so.keeper, "🧤", 180);
+    } else {
+      alert(`[❌] Para fora! ${so.takerName} perde a cobrança.`);
+    }
+    info(`[🥅] Pênaltis: Red ${so.goals[RED]} ${shootoutMarks(RED)}  x  ${shootoutMarks(BLUE)} ${so.goals[BLUE]} Blue`);
+    so.turn = other(t);
+    so.winner = shootoutWinner();
+    so.phase = so.winner ? "done" : "next";
+    so.nextAt = S.tick + (so.winner ? 120 : 180);
   }
-  info(`[🥅] Pênaltis: Red ${so.goals[RED]} ${shootoutMarks(RED)}  x  ${shootoutMarks(BLUE)} ${so.goals[BLUE]} Blue`);
-  so.turn = other(t);
-  so.winner = shootoutWinner();
-  so.phase = so.winner ? "done" : "next";
-  so.nextAt = S.tick + (so.winner ? 120 : 180);
-}
 
 function finishShootout(winner) {
   const so = S.shootout;
@@ -3855,30 +3867,30 @@ room.onGameStop = () => {
   clearAvatars();
 };
 
-room.onGamePause = () => {
-  if (S.pausedBy == null) S.pausedBy = "admin";   // pausa pelo botão P do admin
-  if (S.pausedBy === "offside" || S.pausedBy === "replay" || S.pausedBy === "var") return;   // pausas automáticas
-  S.ready = { 1: false, 2: false };
-  showGkAvatars();
-};
+  room.onGamePause = () => {
+    if (S.pausedBy == null) S.pausedBy = "admin";   // pausa pelo botão P do admin
+    if (S.pausedBy === "offside" || S.pausedBy === "replay" || S.pausedBy === "var") return;   // pausas automáticas
+    S.ready = { 1: false, 2: false };
+    showGkAvatars();
+  };
 
-room.onGameUnpause = () => {
-  if (CONFIG.requireGk && missingGk().length) {
-    warnMissingGk();
-    S.pausedBy = "gk";
-    room.pauseGame(true);
-    return;
-  }
-  const wasVar = S.pausedBy === "var";
-  const wasAuto = S.pausedBy === "offside" || S.pausedBy === "replay" || wasVar;
-  if (S.pausedBy === "replay") hideShotScene();
-  S.pausedBy = null;
-  clearAvatars();
-  if (!wasAuto) info("[🆗] Jogo despausado.");
-  if (wasVar) finishVar();
-  const sc = room.getScores();
-  if (sc && sc.time < 1) for (const t of [RED, BLUE]) sendGkToGoal(t);   // início da partida
-};
+  room.onGameUnpause = () => {
+    if (CONFIG.requireGk && missingGk().length) {
+      warnMissingGk();
+      S.pausedBy = "gk";
+      room.pauseGame(true);
+      return;
+    }
+    const wasVar = S.pausedBy === "var";
+    const wasAuto = S.pausedBy === "offside" || S.pausedBy === "replay" || wasVar;
+    if (S.pausedBy === "replay") hideShotScene();
+    S.pausedBy = null;
+    clearAvatars();
+    if (!wasAuto) info("[🆗] Jogo despausado.");
+    if (wasVar) finishVar();
+    const sc = room.getScores();
+    if (sc && sc.time < 1) for (const t of [RED, BLUE]) sendGkToGoal(t);   // início da partida
+  };
 
 room.onPositionsReset = () => {
   S.afterGoal = false;
@@ -3936,12 +3948,12 @@ room.onPlayerBallKick = (p) => {
   S.holder = null; S.holdTicks = 0; S.charge = 0;
   setBall(BALL_INVMASS, idleBallColor());
 
-  const exempt = ["throw", "corner", "goalkick"].includes(S.lastKickRestartKind);
-  S.lastKickRestartKind = null;
-  S.lastKick = { id: p.id };
-  if (exempt) { S.offsideSet = null; S.exemptPasser = p.id; }
-  else { if (S.exemptPasser !== p.id) S.exemptPasser = null; recordOffside(p); }
-};
+    const exempt = ["throw", "corner", "goalkick"].includes(S.lastKickRestartKind);
+    S.lastKickRestartKind = null;
+    S.lastKick = { id: p.id };
+    if (exempt) { S.offsideSet = null; S.exemptPasser = p.id; }
+    else { if (S.exemptPasser !== p.id) S.exemptPasser = null; recordOffside(p); }
+  };
 
 room.onTeamGoal = (team) => {
   if (S.ended) return;               // partida já acabou (gol depois do apito não conta)
@@ -4118,41 +4130,41 @@ const COMMANDS = {
   },
   help(p) { COMMANDS.ajuda(p); },
 
-  gk(p) {
-    if (S.shootout) return err("Na disputa de pênaltis não dá para trocar o goleiro.", p.id);
-    if (p.team === 0) return err("Entre em um time primeiro.", p.id);
-    gk[p.team] = p.id;
-    sendGkToGoal(p.team);
-    info(`[✅] ${p.name} é o goleiro do ${TEAM_ICON[p.team]} ${TEAM_NAME[p.team]}`);
-    if (S.pausedBy) showGkAvatars();
-    autoStartIfReady();
-  },
+    gk(p) {
+      if (S.shootout) return err("Na disputa de pênaltis não dá para trocar o goleiro.", p.id);
+      if (p.team === 0) return err("Entre em um time primeiro.", p.id);
+      gk[p.team] = p.id;
+      sendGkToGoal(p.team);
+      info(`[✅] ${p.name} é o goleiro do ${TEAM_ICON[p.team]} ${TEAM_NAME[p.team]}`);
+      if (S.pausedBy) showGkAvatars();
+      autoStartIfReady();
+    },
 
-  p(p) {
-    if (p.team === 0) return err("Só jogadores podem pausar.", p.id);
-    if (!gameRunning()) return err("Não há partida em andamento.", p.id);
-    if (S.pausedBy != null) return gkReady(p);
-    if (S.pauses[p.team] >= CONFIG.pausesPerTeam && !isAdmin(p)) {
-      return err(`O ${TEAM_NAME[p.team]} já usou as ${CONFIG.pausesPerTeam} pausas.`, p.id);
-    }
-    S.pauses[p.team]++;
-    S.pausedBy = p.team;
-    room.pauseGame(true);
-    alert(`[⏸] ${p.name} pausou o jogo (${S.pauses[p.team]}/${CONFIG.pausesPerTeam} do ${TEAM_NAME[p.team]}). Para voltar, os dois goleiros digitam !p.`);
-  },
+    p(p) {
+      if (p.team === 0) return err("Só jogadores podem pausar.", p.id);
+      if (!gameRunning()) return err("Não há partida em andamento.", p.id);
+      if (S.pausedBy != null) return gkReady(p);
+      if (S.pauses[p.team] >= CONFIG.pausesPerTeam && !isAdmin(p)) {
+        return err(`O ${TEAM_NAME[p.team]} já usou as ${CONFIG.pausesPerTeam} pausas.`, p.id);
+      }
+      S.pauses[p.team]++;
+      S.pausedBy = p.team;
+      room.pauseGame(true);
+      alert(`[⏸] ${p.name} pausou o jogo (${S.pauses[p.team]}/${CONFIG.pausesPerTeam} do ${TEAM_NAME[p.team]}). Para voltar, os dois goleiros digitam !p.`);
+    },
 
-  up(p) {
-    if (S.pausedBy == null) return err("O jogo não está pausado.", p.id);
-    const teamPause = S.pausedBy === RED || S.pausedBy === BLUE;
-    if (!isAdmin(p) && !(teamPause && p.team === S.pausedBy)) {
-      return err(teamPause ? "Só o time que pausou (ou um admin) pode despausar." : "Só um admin pode despausar.", p.id);
-    }
-    room.pauseGame(false);
-  },
-  unp(p) { COMMANDS.up(p); },
+    up(p) {
+      if (S.pausedBy == null) return err("O jogo não está pausado.", p.id);
+      const teamPause = S.pausedBy === RED || S.pausedBy === BLUE;
+      if (!isAdmin(p) && !(teamPause && p.team === S.pausedBy)) {
+        return err(teamPause ? "Só o time que pausou (ou um admin) pode despausar." : "Só um admin pode despausar.", p.id);
+      }
+      room.pauseGame(false);
+    },
+    unp(p) { COMMANDS.up(p); },
 
-  lado(p) { moveGoalKick(p, "lado"); },
-  centro(p) { moveGoalKick(p, "centro"); },
+    lado(p) { moveGoalKick(p, "lado"); },
+    centro(p) { moveGoalKick(p, "centro"); },
 
   placar(p) {
     const sc = room.getScores();
@@ -4189,13 +4201,13 @@ const COMMANDS = {
   },
 
 
-  admin(p, args) {
-    if (args[0] === CONFIG.adminPassword) {
-      admins.add(p.id);
-      room.setPlayerAdmin(p.id, true);
-      info("Agora você é admin.", p.id);
-    } else err("Senha incorreta.", p.id);
-  },
+    admin(p, args) {
+      if (args[0] === CONFIG.adminPassword) {
+        admins.add(p.id);
+        room.setPlayerAdmin(p.id, true);
+        info("Agora você é admin.", p.id);
+      } else err("Senha incorreta.", p.id);
+    },
 
   impedimento(p, args) {
     if (!isAdmin(p)) return;
@@ -4350,47 +4362,47 @@ function swapTeams() {
   info("[🔄] Times trocados: quem era Red agora é Blue e vice-versa.");
 }
 
-// Pausado esperando goleiro (início da partida ou goleiro saiu):
-// assim que os dois times têm goleiro pelo !gk, o jogo despausa sozinho.
-function autoStartIfReady() {
-  if (!gameRunning() || S.ended) return;
-  if (S.pausedBy !== "start" && S.pausedBy !== "gk") return;
-  if (CONFIG.requireGk && missingGk().length) return;
-  alert("[✅] Os dois times têm goleiro. Bola rolando!");
-  room.pauseGame(false);
-}
-
-// Jogo pausado: cada goleiro dá !p; quando os dois derem, o jogo volta
-function gkReady(p) {
-  if (S.pausedBy === "offside") return err("Aguarde: revisão do impedimento.", p.id);
-  if (S.pausedBy === "replay") return err("Aguarde: recriação do golaço.", p.id);
-  if (S.pausedBy === "var") return err("Aguarde: o VAR está revisando o lance.", p.id);
-  if (gk[p.team] !== p.id) {
-    return err("O jogo está pausado. Para voltar, os dois goleiros digitam !p.", p.id);
+  // Pausado esperando goleiro (início da partida ou goleiro saiu):
+  // assim que os dois times têm goleiro pelo !gk, o jogo despausa sozinho.
+  function autoStartIfReady() {
+    if (!gameRunning() || S.ended) return;
+    if (S.pausedBy !== "start" && S.pausedBy !== "gk") return;
+    if (CONFIG.requireGk && missingGk().length) return;
+    alert("[✅] Os dois times têm goleiro. Bola rolando!");
+    room.pauseGame(false);
   }
-  if (missingGk().length) return warnMissingGk();
-  if (S.ready[p.team]) return info("Você já está pronto. Falta o outro goleiro.", p.id);
-  S.ready[p.team] = true;
-  setAvatar(p.id, "✅");
-  const o = other(p.team);
-  if (!S.ready[o]) {
-    return info(`[✅] Goleiro do ${TEAM_NAME[p.team]} ${TEAM_ICON[p.team]} pronto (1/2). Falta o goleiro do ${TEAM_NAME[o]} dar !p.`);
-  }
-  info("[✅] Os dois goleiros estão prontos (2/2)!");
-  room.pauseGame(false);
-}
 
-function moveGoalKick(p, mode) {
-  const r = S.restart;
-  if (!r || r.kind !== "goalkick" || r.team !== p.team) return err("Só vale em tiro de meta do seu time.", p.id);
-  if (gk[p.team] !== p.id && !isAdmin(p)) return err("Só o goleiro pode escolher.", p.id);
-  // !lado alterna entre os dois lados da pequena área; !centro volta ao meio
-  const y = mode === "centro" ? 0 : (r.y > 0 ? -1 : 1) * (SMALL_AREA.y - 30);
-  r.y = y;
-  room.setDiscProperties(BALL, { x: r.x, y, xspeed: 0, yspeed: 0 });
-  if (r.ticks < LOCK_TICKS) room.setDiscProperties(BLOCKER, { x: r.x, y });
-  if (r.bar) showPowerBar(r.x, y);
-}
+  // Jogo pausado: cada goleiro dá !p; quando os dois derem, o jogo volta
+  function gkReady(p) {
+    if (S.pausedBy === "offside") return err("Aguarde: revisão do impedimento.", p.id);
+    if (S.pausedBy === "replay") return err("Aguarde: recriação do golaço.", p.id);
+    if (S.pausedBy === "var") return err("Aguarde: o VAR está revisando o lance.", p.id);
+    if (gk[p.team] !== p.id) {
+      return err("O jogo está pausado. Para voltar, os dois goleiros digitam !p.", p.id);
+    }
+    if (missingGk().length) return warnMissingGk();
+    if (S.ready[p.team]) return info("Você já está pronto. Falta o outro goleiro.", p.id);
+    S.ready[p.team] = true;
+    setAvatar(p.id, "✅");
+    const o = other(p.team);
+    if (!S.ready[o]) {
+      return info(`[✅] Goleiro do ${TEAM_NAME[p.team]} ${TEAM_ICON[p.team]} pronto (1/2). Falta o goleiro do ${TEAM_NAME[o]} dar !p.`);
+    }
+    info("[✅] Os dois goleiros estão prontos (2/2)!");
+    room.pauseGame(false);
+  }
+
+  function moveGoalKick(p, mode) {
+    const r = S.restart;
+    if (!r || r.kind !== "goalkick" || r.team !== p.team) return err("Só vale em tiro de meta do seu time.", p.id);
+    if (gk[p.team] !== p.id && !isAdmin(p)) return err("Só o goleiro pode escolher.", p.id);
+    // !lado alterna entre os dois lados da pequena área; !centro volta ao meio
+    const y = mode === "centro" ? 0 : (r.y > 0 ? -1 : 1) * (SMALL_AREA.y - 30);
+    r.y = y;
+    room.setDiscProperties(BALL, { x: r.x, y, xspeed: 0, yspeed: 0 });
+    if (r.ticks < LOCK_TICKS) room.setDiscProperties(BLOCKER, { x: r.x, y });
+    if (r.bar) showPowerBar(r.x, y);
+  }
 
 room.onPlayerChat = (p, msg) => {
   { const t = msg.match(/^t\s+(.+)$/is); chatLogPlayer(p, t ? t[1] : msg, t ? "team" : msg.startsWith("!") ? "cmd" : "chat"); }
@@ -4429,284 +4441,285 @@ setInterval(() => {
   info(AUTO_MESSAGES[autoIdx++ % AUTO_MESSAGES.length]);
 }, CONFIG.autoMessageMinutes * 60 * 1000);
 
-// ===================== MAPA (HaxEleven RSx11) =====================
-// Um item por linha. Os índices dos discos importam: 0 = bola, 1 = círculo da bola parada,
-// 2 = bloqueio dos 2s, 26 = "pele" da bola, 28-46 = barra de força.
-function mapaDoEstadio() {
-  return {
-    "name": "HaxEleven RSx11 [1800, 1200]",
-    "width": 2150,
-    "height": 1459.86,
-    "ballPhysics": "disc0",
-    "vertexes": [
-      {"x":0,"y":-335,"cGroup":["kick"]},  // 0
-      {"x":0,"y":335,"cGroup":["kick"]},  // 1
-      {"x":0,"y":-335,"cGroup":["kick"]},  // 2
-      {"x":0,"y":335,"cGroup":["kick"]},  // 3
-      {"x":-1050,"y":-675,"cMask":["c0"],"cGroup":["red","blue"]},  // 4
-      {"x":-1050,"y":675,"cMask":["c0"],"cGroup":["red","blue"]},  // 5
-      {"x":1050,"y":-675,"cMask":["c1"],"cGroup":["red","blue"]},  // 6
-      {"x":1050,"y":675,"cMask":["c1"],"cGroup":["red","blue"]},  // 7
-      {"x":1050,"y":-300,"cMask":["c1"],"cGroup":["red","blue"]},  // 8
-      {"x":1050,"y":300,"cMask":["c1"],"cGroup":["red","blue"]},  // 9
-      {"x":-1050,"y":-300,"cMask":["c0"],"cGroup":["kick"]},  // 10
-      {"x":-1050,"y":300,"cMask":["c0"],"cGroup":["kick"]},  // 11
-      {"x":-1800,"y":-665,"cMask":["c0"],"cGroup":["c0"]},  // 12
-      {"x":-1800,"y":-675,"cGroup":["c0"]},  // 13
-      {"x":-1800,"y":665,"cMask":["c0"],"cGroup":["c0"]},  // 14
-      {"x":-1800,"y":675,"cGroup":["c0"]},  // 15
-      {"x":1800,"y":-665,"cMask":["c1"],"cGroup":["c1"]},  // 16
-      {"x":1800,"y":-675,"cGroup":["c1"]},  // 17
-      {"x":1800,"y":665,"cMask":["c1"],"cGroup":["c1"]},  // 18
-      {"x":1800,"y":675,"cGroup":["c1"]},  // 19
-      {"x":-1535,"y":-350,"cGroup":["kick"]},  // 20
-      {"x":-1535,"y":350,"cGroup":["kick"]},  // 21
-      {"x":1535,"y":-350,"cGroup":["kick"]},  // 22
-      {"x":1535,"y":350,"cGroup":["kick"]},  // 23
-      {"x":-1535,"y":-350,"cGroup":["kick"]},  // 24
-      {"x":-1800,"y":-350,"cGroup":["kick"]},  // 25
-      {"x":-1535,"y":350,"cGroup":["kick"]},  // 26
-      {"x":-1800,"y":350,"cGroup":["kick"]},  // 27
-      {"x":1535,"y":-350,"cGroup":["kick"]},  // 28
-      {"x":1800,"y":-350,"cGroup":["kick"]},  // 29
-      {"x":1535,"y":350,"cGroup":["kick"]},  // 30
-      {"x":1800,"y":350,"cGroup":["kick"]},  // 31
-      {"x":1750,"y":1200,"cGroup":["kick"]},  // 32
-      {"x":1800,"y":1150,"cGroup":["kick"]},  // 33
-      {"x":1750,"y":-1200,"cGroup":["kick"]},  // 34
-      {"x":1800,"y":-1150,"cGroup":["kick"]},  // 35
-      {"x":-1750,"y":1200,"cGroup":["kick"]},  // 36
-      {"x":-1800,"y":1150,"cGroup":["kick"]},  // 37
-      {"x":-1750,"y":-1200,"cGroup":["kick"]},  // 38
-      {"x":-1800,"y":-1150,"cGroup":["kick"]},  // 39
-      {"x":-1800,"y":-172},  // 40
-      {"x":-1908,"y":-172},  // 41
-      {"x":-1800,"y":172},  // 42
-      {"x":-1908,"y":172},  // 43
-      {"x":-1908,"y":-172},  // 44
-      {"x":-1908,"y":172},  // 45
-      {"x":1800,"y":-172},  // 46
-      {"x":1908,"y":-172},  // 47
-      {"x":1800,"y":172},  // 48
-      {"x":1908,"y":172},  // 49
-      {"x":1908,"y":-172},  // 50
-      {"x":1908,"y":172},  // 51
-      {"x":-1908,"y":172},  // 52
-      {"x":-2010,"y":260},  // 53
-      {"x":-1908,"y":-172},  // 54
-      {"x":-2010,"y":-260},  // 55
-      {"x":1908,"y":172},  // 56
-      {"x":2010,"y":260},  // 57
-      {"x":1908,"y":-172},  // 58
-      {"x":2010,"y":-260},  // 59
-      {"x":0,"y":-335,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 60
-      {"x":0,"y":-1200,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 61
-      {"x":0,"y":-1200,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 62
-      {"x":0,"y":-1600,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 63
-      {"x":0,"y":335,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 64
-      {"x":0,"y":1200,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 65
-      {"x":0,"y":1200,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 66
-      {"x":0,"y":1600,"cMask":["red","blue"],"cGroup":["redKO","blueKO"]},  // 67
-      {"x":1275,"y":2.5,"cGroup":["kick"]},  // 68
-      {"x":1275,"y":-2.5,"cGroup":["kick"]},  // 69
-      {"x":-1275,"y":2.5,"cGroup":["kick"]},  // 70
-      {"x":-1275,"y":-2.5,"cGroup":["kick"]},  // 71
-      {"x":-1800,"y":675,"cMask":["c0"]},  // 72
-      {"x":-2300,"y":675,"cMask":["c0"],"cGroup":["c0"]},  // 73
-      {"x":-1800,"y":-675,"cMask":["c0"]},  // 74
-      {"x":-2300,"y":-675,"cMask":["c0"],"cGroup":["c0"]},  // 75
-      {"x":1800,"y":675,"cMask":["c1"]},  // 76
-      {"x":2300,"y":675,"cMask":["c1"],"cGroup":["c1"]},  // 77
-      {"x":1800,"y":-675,"cMask":["c1"],"cGroup":["c1"]},  // 78
-      {"x":2300,"y":-675,"cMask":["c1"],"cGroup":["c1"]},  // 79
-      {"x":1800,"y":-1200,"cGroup":["kick"]},  // 80
-      {"x":1800,"y":1200,"cGroup":["kick"]},  // 81
-      {"x":-1800,"y":-1200,"cGroup":["kick"]},  // 82
-      {"x":-1800,"y":1200,"cGroup":["kick"]},  // 83
-      {"x":1785,"y":174,"cGroup":["c2"]},  // 84
-      {"x":1785,"y":-174,"cGroup":["c2"]},  // 85
-      {"x":-1785,"y":174,"cGroup":["c3"]},  // 86
-      {"x":-1785,"y":-174,"cGroup":["c3"]},  // 87
-      {"x":2050,"y":-1259.86,"cGroup":["kick"]},  // 88
-      {"x":2050,"y":1259.86,"cGroup":["kick"]},  // 89
-      {"x":-2050,"y":-1259.86,"cGroup":["kick"]},  // 90
-      {"x":-2050,"y":1259.86,"cGroup":["kick"]},  // 91
-      {"x":2052,"y":-1261.86,"cGroup":["kick"]},  // 92
-      {"x":2052,"y":1261.86,"cGroup":["kick"]},  // 93
-      {"x":-2052,"y":-1261.86,"cGroup":["kick"]},  // 94
-      {"x":-2052,"y":1261.86,"cGroup":["kick"]}  // 95
-    ],
-    "segments": [
-      {"v0":0,"v1":1,"curve":180,"curveF":6.123233995736766e-17,"cMask":["red","blue"],"cGroup":["redKO","kick"],"color":"C7E6BD"},  // 0
-      {"v0":3,"v1":2,"curve":180,"curveF":6.123233995736766e-17,"cMask":["red","blue"],"cGroup":["blueKO","kick"],"color":"C7E6BD"},  // 1
-      {"v0":9,"v1":8,"curve":107,"curveF":0.7399610750284877,"cMask":["c1"],"color":"C7E6BD"},  // 2
-      {"v0":10,"v1":11,"curve":107,"curveF":0.7399610750284877,"cMask":["c0"],"color":"C7E6BD"},  // 3
-      {"v0":12,"v1":13,"vis":false,"cMask":["c0"],"color":"C7E6BD"},  // 4
-      {"v0":14,"v1":15,"vis":false,"cMask":["c0"],"color":"C7E6BD"},  // 5
-      {"v0":16,"v1":17,"vis":false,"cMask":["c1"],"color":"C7E6BD"},  // 6
-      {"v0":18,"v1":19,"vis":false,"cMask":["c1"],"color":"C7E6BD"},  // 7
-      {"v0":20,"v1":21,"cGroup":["kick"],"color":"C7E6BD"},  // 8
-      {"v0":22,"v1":23,"cGroup":["kick"],"color":"C7E6BD"},  // 9
-      {"v0":24,"v1":25,"cGroup":["kick"],"color":"C7E6BD"},  // 10
-      {"v0":26,"v1":27,"cGroup":["kick"],"color":"C7E6BD"},  // 11
-      {"v0":28,"v1":29,"cGroup":["kick"],"color":"C7E6BD"},  // 12
-      {"v0":30,"v1":31,"cGroup":["kick"],"color":"C7E6BD"},  // 13
-      {"v0":32,"v1":33,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 14
-      {"v0":35,"v1":34,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 15
-      {"v0":37,"v1":36,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 16
-      {"v0":38,"v1":39,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 17
-      {"v0":52,"v1":53,"color":"FFFFFF"},  // 18
-      {"v0":54,"v1":55,"color":"FFFFFF"},  // 19
-      {"v0":56,"v1":57,"color":"FFFFFF"},  // 20
-      {"v0":58,"v1":59,"color":"FFFFFF"},  // 21
-      {"v0":60,"v1":61,"cMask":["red","blue"],"cGroup":["redKO","blueKO"],"color":"C7E6BD"},  // 22
-      {"v0":62,"v1":63,"vis":false,"cMask":["red","blue"],"cGroup":["redKO","blueKO"],"color":"transparent"},  // 23
-      {"v0":64,"v1":65,"cMask":["red","blue"],"cGroup":["redKO","blueKO"],"color":"C1E7C0"},  // 24
-      {"v0":66,"v1":67,"vis":false,"cMask":["red","blue"],"cGroup":["redKO","blueKO"],"color":"transparent"},  // 25
-      {"v0":68,"v1":69,"curve":180,"curveF":6.123233995736766e-17,"cGroup":["kick"],"color":"C7E6BD"},  // 26
-      {"v0":68,"v1":69,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 27
-      {"v0":68,"v1":69,"cGroup":["kick"],"color":"C7E6BD"},  // 28
-      {"v0":69,"v1":68,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 29
-      {"v0":69,"v1":68,"curve":180,"curveF":6.123233995736766e-17,"cGroup":["kick"],"color":"C7E6BD"},  // 30
-      {"v0":70,"v1":71,"curve":180,"curveF":6.123233995736766e-17,"cGroup":["kick"],"color":"C7E6BD"},  // 31
-      {"v0":70,"v1":71,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 32
-      {"v0":70,"v1":71,"cGroup":["kick"],"color":"C7E6BD"},  // 33
-      {"v0":71,"v1":70,"curve":89.99999999999999,"curveF":1.0000000000000002,"cGroup":["kick"],"color":"C7E6BD"},  // 34
-      {"v0":71,"v1":70,"curve":180,"curveF":6.123233995736766e-17,"cGroup":["kick"],"color":"C7E6BD"},  // 35
-      {"v0":72,"v1":73,"vis":false,"cMask":["c0"],"color":"transparent"},  // 36
-      {"v0":74,"v1":75,"vis":false,"cMask":["c0"],"color":"transparent"},  // 37
-      {"v0":76,"v1":77,"vis":false,"cMask":["c1"],"color":"transparent"},  // 38
-      {"v0":78,"v1":79,"vis":false,"cMask":["c1"],"color":"transparent"},  // 39
-      {"v0":80,"v1":81,"cGroup":["kick"],"color":"C7E6BD"},  // 40
-      {"v0":82,"v1":83,"cGroup":["kick"],"color":"C7E6BD"},  // 41
-      {"v0":80,"v1":82,"cGroup":["kick"],"color":"C7E6BD"},  // 42
-      {"v0":81,"v1":83,"cGroup":["kick"],"color":"C7E6BD"},  // 43
-      {"v0":5,"v1":72,"cMask":["c0"],"color":"C7E6BD"},  // 44
-      {"v0":4,"v1":74,"cMask":["c0"],"color":"C7E6BD"},  // 45
-      {"v0":6,"v1":78,"cMask":["c1"],"color":"C7E6BD"},  // 46
-      {"v0":7,"v1":76,"cMask":["c1"],"color":"C7E6BD"},  // 47
-      {"v0":48,"v1":56,"bCoef":1.1,"cMask":["red","blue","ball"],"color":"FFFFFF"},  // 48
-      {"v0":46,"v1":58,"color":"FFFFFF"},  // 49
-      {"v0":58,"v1":56,"color":"FFFFFF"},  // 50
-      {"v0":54,"v1":40,"color":"FFFFFF"},  // 51
-      {"v0":52,"v1":42,"color":"FFFFFF"},  // 52
-      {"v0":54,"v1":52,"color":"FFFFFF"},  // 53
-      {"v0":6,"v1":8,"cMask":["c1"],"color":"C7E6BD"},  // 54
-      {"v0":9,"v1":7,"cMask":["c1"],"color":"C7E6BD"},  // 55
-      {"v0":8,"v1":9,"cGroup":["kick"],"color":"C7E6BD"},  // 56
-      {"v0":5,"v1":11,"cMask":["c0"],"color":"C7E6BD"},  // 57
-      {"v0":10,"v1":11,"cGroup":["kick"],"color":"C7E6BD"},  // 58
-      {"v0":10,"v1":4,"cMask":["c0"],"color":"C7E6BD"},  // 59
-      {"v0":84,"v1":85,"bCoef":0,"vis":false,"cMask":["c2"]},  // 60
-      {"v0":86,"v1":87,"bCoef":0,"vis":false,"cMask":["c3"]},  // 61
-      {"v0":88,"v1":89,"cGroup":["kick"],"color":"43774E"},  // 62
-      {"v0":90,"v1":91,"cGroup":["kick"],"color":"43774E"},  // 63
-      {"v0":88,"v1":90,"cGroup":["kick"],"color":"43774E"},  // 64
-      {"v0":89,"v1":91,"cGroup":["kick"],"color":"43774E"},  // 65
-      {"v0":92,"v1":93,"cGroup":["kick"],"color":"43774E"},  // 66
-      {"v0":94,"v1":95,"cGroup":["kick"],"color":"43774E"},  // 67
-      {"v0":92,"v1":94,"cGroup":["kick"],"color":"43774E"},  // 68
-      {"v0":93,"v1":95,"cGroup":["kick"],"color":"43774E"}  // 69
-    ],
-    "planes": [
-      {"normal":[0,1],"dist":-1238.14,"bCoef":0,"cMask":["ball"]},  // 0
-      {"normal":[0,-1],"dist":-1238.14,"bCoef":0,"cMask":["ball"]},  // 1
-      {"normal":[-1,0],"dist":-2300,"bCoef":0,"cMask":["ball"]},  // 2
-      {"normal":[1,0],"dist":-2300,"bCoef":0,"cMask":["ball"]},  // 3
-      {"normal":[0,-1],"dist":-1459.86,"bCoef":0},  // 4
-      {"normal":[0,1],"dist":-1659.86,"bCoef":0},  // 5
-      {"normal":[1,0],"dist":-2150,"bCoef":0},  // 6
-      {"normal":[-1,0],"dist":-2150,"bCoef":0},  // 7
-      {"normal":[0,1],"dist":-1459.86,"bCoef":0}  // 8
-    ],
-    "goals": [
-      {"p0":[-1810,-170],"p1":[-1810,170],"team":"red"},  // 0
-      {"p0":[1810,170],"p1":[1810,-170],"team":"blue"}  // 1
-    ],
-    "playerPhysics": {"bCoef":0.05,"acceleration":0.119,"kickingAcceleration":0.1},
-    "discs": [
-      {"radius":8,"bCoef":0.2,"invMass":1.65,"cGroup":["ball","kick","score"]},  // 0
-      {"pos":[0,9999],"radius":50,"bCoef":0,"invMass":0,"color":"transparent","cMask":["red"],"cGroup":["ball","c2","c3"]},  // 1
-      {"pos":[0,9999],"radius":17.5,"bCoef":0,"invMass":0,"color":"transparent","cMask":["red","blue"],"cGroup":["ball"]},  // 2
-      {"pos":[-1800,-172],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 3
-      {"pos":[-1800,172],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 4
-      {"pos":[1800,172],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 5
-      {"pos":[1800,-172],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 6
-      {"pos":[-2010,260],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 7
-      {"pos":[2010,260],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 8
-      {"pos":[-2010,-260],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 9
-      {"pos":[2010,-260],"radius":5,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 10
-      {"pos":[-1800,1200],"radius":3,"bCoef":1,"invMass":0,"damping":0,"color":"F89123","cMask":["ball"],"cGroup":["wall"]},  // 11
-      {"pos":[-1800,-1200],"radius":3,"bCoef":1,"invMass":0,"damping":0,"color":"F89123","cMask":["ball"],"cGroup":["wall"]},  // 12
-      {"pos":[1800,1200],"radius":3,"bCoef":1,"invMass":0,"damping":0,"color":"F89123","cMask":["ball"],"cGroup":["wall"]},  // 13
-      {"pos":[1800,-1200],"radius":3,"bCoef":1,"invMass":0,"damping":0,"color":"F89123","cMask":["ball"],"cGroup":["wall"]},  // 14
-      {"pos":[-1908,-172],"radius":3,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 15
-      {"pos":[-1908,172],"radius":3,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 16
-      {"pos":[1908,172],"radius":3,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 17
-      {"pos":[1908,-172],"radius":3,"bCoef":1.1,"invMass":0,"damping":0,"cMask":["red","blue","ball"],"cGroup":["wall"]},  // 18
-      {"pos":[9999,9999],"radius":0,"invMass":0,"color":"54EC","cMask":[],"cGroup":[]},  // 19
-      {"pos":[9999,-9999],"radius":0,"invMass":0,"color":"54EC","cMask":[],"cGroup":[]},  // 20
-      {"pos":[-9999,9999],"radius":0,"invMass":0,"color":"54EC","cMask":[],"cGroup":[]},  // 21
-      {"pos":[-9999,-9999],"radius":0,"invMass":0,"color":"54EC","cMask":[],"cGroup":[]},  // 22
-      {"pos":[0,5.14],"radius":0,"invMass":1e+250,"color":"transparent","cMask":[],"cGroup":[]},  // 23
-      {"pos":[-4.5,-2.6],"radius":0,"invMass":1e+250,"color":"transparent","cMask":[],"cGroup":[]},  // 24
-      {"pos":[4.5,-2.6],"radius":0,"invMass":1e+250,"color":"transparent","cMask":[],"cGroup":[]},  // 25
-      {"radius":0,"invMass":1e+250,"cMask":[],"cGroup":[]},  // 26
-      {"radius":0,"invMass":1e+250,"cMask":[],"cGroup":[]},  // 27
-      {"pos":[9990,-16],"radius":2,"bCoef":1,"damping":1,"color":"0","cMask":["ball","c1"],"cGroup":["c0"]},  // 28
-      {"pos":[9990,-32],"radius":0,"bCoef":1,"invMass":0,"damping":1,"color":"0","cMask":["ball","c0"],"cGroup":["c1"]},  // 29
-      {"pos":[9990,32],"radius":0,"bCoef":1,"invMass":0,"damping":1,"color":"0","cMask":["ball","c0"],"cGroup":["c1"]},  // 30
-      {"pos":[9990,-30],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 31
-      {"pos":[9990,-26],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 32
-      {"pos":[9990,-22],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 33
-      {"pos":[9990,-18],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 34
-      {"pos":[9990,-14],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 35
-      {"pos":[9990,-10],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 36
-      {"pos":[9990,-6],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 37
-      {"pos":[9990,-2],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 38
-      {"pos":[9990,2],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 39
-      {"pos":[9990,6],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 40
-      {"pos":[9990,10],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 41
-      {"pos":[9990,14],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 42
-      {"pos":[9990,18],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 43
-      {"pos":[9990,22],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 44
-      {"pos":[9990,26],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]},  // 45
-      {"pos":[9990,30],"radius":0,"bCoef":0,"invMass":0,"damping":0,"color":"0","cMask":["ball","c0"],"cGroup":["c2"]}  // 46
-    ],
-    "maxViewWidth": 3550,
-    "spawnDistance": 400,
-    "joints": [
-      {"d0":19,"d1":20,"length":19998,"color":"ED6A5A"},  // 0
-      {"d0":21,"d1":22,"length":19998,"color":"5995ED"},  // 1
-      {"d0":0,"d1":26,"length":0,"color":"transparent"},  // 2
-      {"d0":0,"d1":27,"length":0,"color":"transparent"},  // 3
-      {"d0":0,"d1":23,"length":5.14,"color":"transparent"},  // 4
-      {"d0":0,"d1":24,"length":5.14,"color":"transparent"},  // 5
-      {"d0":0,"d1":25,"length":5.14,"color":"transparent"},  // 6
-      {"d0":23,"d1":24,"length":8.902,"color":"transparent"},  // 7
-      {"d0":23,"d1":25,"length":8.902,"color":"transparent"},  // 8
-      {"d0":24,"d1":25,"length":8.902,"color":"transparent"},  // 9
-      {"d0":29,"d1":30,"length":0,"color":"FF0000","strength":0},  // 10
-      {"d0":29,"d1":31,"length":0,"color":"FF1200","strength":0},  // 11
-      {"d0":31,"d1":32,"length":0,"color":"FF2400","strength":0},  // 12
-      {"d0":32,"d1":33,"length":0,"color":"FF4900","strength":0},  // 13
-      {"d0":33,"d1":34,"length":0,"color":"FF6D00","strength":0},  // 14
-      {"d0":34,"d1":35,"length":0,"color":"FF9200","strength":0},  // 15
-      {"d0":35,"d1":36,"length":0,"color":"FFB600","strength":0},  // 16
-      {"d0":36,"d1":37,"length":0,"color":"FFDB00","strength":0},  // 17
-      {"d0":37,"d1":38,"length":0,"color":"FFFF00","strength":0},  // 18
-      {"d0":38,"d1":39,"length":0,"color":"DBFF00","strength":0},  // 19
-      {"d0":39,"d1":40,"length":0,"color":"B6FF00","strength":0},  // 20
-      {"d0":40,"d1":41,"length":0,"color":"92FF00","strength":0},  // 21
-      {"d0":41,"d1":42,"length":0,"color":"6DFF00","strength":0},  // 22
-      {"d0":42,"d1":43,"length":0,"color":"49FF00","strength":0},  // 23
-      {"d0":43,"d1":44,"length":0,"color":"24FF00","strength":0},  // 24
-      {"d0":44,"d1":45,"length":0,"color":"12FF00","strength":0},  // 25
-      {"d0":45,"d1":46,"length":0,"color":"FF00","strength":0},  // 26
-      {"d0":46,"d1":30,"length":0,"color":"FF00","strength":0}  // 27
-    ],
-    "redSpawnPoints": [[-930,0],[-920,50],[-920,-50],[-915,100],[-915,-100],[-910,150],[-910,-150],[-900,200],[-900,-200],[-880,250],[-880,-250],[-150,1300]],
-    "blueSpawnPoints": [[930,0],[920,50],[920,-50],[915,100],[915,-100],[910,150],[910,-150],[900,200],[900,-200],[880,250],[880,-250],[150,1300]],
-    "bg": {"type":"grass","width":2050,"height":1259.86,"kickOffRadius":2,"cornerRadius":4,"color":"43774E"}
-  };
-}
+  // ===================== MAPA (HaxEleven RSx11) =====================
+  // Um item por linha. Os índices dos discos importam: 0 = bola, 1 = círculo da bola parada,
+  // 2 = bloqueio dos 2s, 26 = "pele" da bola, 28-46 = barra de força.
+  function mapaDoEstadio() {
+    return {
+      "name": "HaxEleven RSx11 [1800, 1200]",
+      "width": 2150,
+      "height": 1459.86,
+      "ballPhysics": "disc0",
+      "vertexes": [
+        { "x": 0, "y": -335, "cGroup": ["kick"] },  // 0
+        { "x": 0, "y": 335, "cGroup": ["kick"] },  // 1
+        { "x": 0, "y": -335, "cGroup": ["kick"] },  // 2
+        { "x": 0, "y": 335, "cGroup": ["kick"] },  // 3
+        { "x": -1050, "y": -675, "cMask": ["c0"], "cGroup": ["red", "blue"] },  // 4
+        { "x": -1050, "y": 675, "cMask": ["c0"], "cGroup": ["red", "blue"] },  // 5
+        { "x": 1050, "y": -675, "cMask": ["c1"], "cGroup": ["red", "blue"] },  // 6
+        { "x": 1050, "y": 675, "cMask": ["c1"], "cGroup": ["red", "blue"] },  // 7
+        { "x": 1050, "y": -300, "cMask": ["c1"], "cGroup": ["red", "blue"] },  // 8
+        { "x": 1050, "y": 300, "cMask": ["c1"], "cGroup": ["red", "blue"] },  // 9
+        { "x": -1050, "y": -300, "cMask": ["c0"], "cGroup": ["kick"] },  // 10
+        { "x": -1050, "y": 300, "cMask": ["c0"], "cGroup": ["kick"] },  // 11
+        { "x": -1800, "y": -665, "cMask": ["c0"], "cGroup": ["c0"] },  // 12
+        { "x": -1800, "y": -675, "cGroup": ["c0"] },  // 13
+        { "x": -1800, "y": 665, "cMask": ["c0"], "cGroup": ["c0"] },  // 14
+        { "x": -1800, "y": 675, "cGroup": ["c0"] },  // 15
+        { "x": 1800, "y": -665, "cMask": ["c1"], "cGroup": ["c1"] },  // 16
+        { "x": 1800, "y": -675, "cGroup": ["c1"] },  // 17
+        { "x": 1800, "y": 665, "cMask": ["c1"], "cGroup": ["c1"] },  // 18
+        { "x": 1800, "y": 675, "cGroup": ["c1"] },  // 19
+        { "x": -1535, "y": -350, "cGroup": ["kick"] },  // 20
+        { "x": -1535, "y": 350, "cGroup": ["kick"] },  // 21
+        { "x": 1535, "y": -350, "cGroup": ["kick"] },  // 22
+        { "x": 1535, "y": 350, "cGroup": ["kick"] },  // 23
+        { "x": -1535, "y": -350, "cGroup": ["kick"] },  // 24
+        { "x": -1800, "y": -350, "cGroup": ["kick"] },  // 25
+        { "x": -1535, "y": 350, "cGroup": ["kick"] },  // 26
+        { "x": -1800, "y": 350, "cGroup": ["kick"] },  // 27
+        { "x": 1535, "y": -350, "cGroup": ["kick"] },  // 28
+        { "x": 1800, "y": -350, "cGroup": ["kick"] },  // 29
+        { "x": 1535, "y": 350, "cGroup": ["kick"] },  // 30
+        { "x": 1800, "y": 350, "cGroup": ["kick"] },  // 31
+        { "x": 1750, "y": 1200, "cGroup": ["kick"] },  // 32
+        { "x": 1800, "y": 1150, "cGroup": ["kick"] },  // 33
+        { "x": 1750, "y": -1200, "cGroup": ["kick"] },  // 34
+        { "x": 1800, "y": -1150, "cGroup": ["kick"] },  // 35
+        { "x": -1750, "y": 1200, "cGroup": ["kick"] },  // 36
+        { "x": -1800, "y": 1150, "cGroup": ["kick"] },  // 37
+        { "x": -1750, "y": -1200, "cGroup": ["kick"] },  // 38
+        { "x": -1800, "y": -1150, "cGroup": ["kick"] },  // 39
+        { "x": -1800, "y": -172 },  // 40
+        { "x": -1908, "y": -172 },  // 41
+        { "x": -1800, "y": 172 },  // 42
+        { "x": -1908, "y": 172 },  // 43
+        { "x": -1908, "y": -172 },  // 44
+        { "x": -1908, "y": 172 },  // 45
+        { "x": 1800, "y": -172 },  // 46
+        { "x": 1908, "y": -172 },  // 47
+        { "x": 1800, "y": 172 },  // 48
+        { "x": 1908, "y": 172 },  // 49
+        { "x": 1908, "y": -172 },  // 50
+        { "x": 1908, "y": 172 },  // 51
+        { "x": -1908, "y": 172 },  // 52
+        { "x": -2010, "y": 260 },  // 53
+        { "x": -1908, "y": -172 },  // 54
+        { "x": -2010, "y": -260 },  // 55
+        { "x": 1908, "y": 172 },  // 56
+        { "x": 2010, "y": 260 },  // 57
+        { "x": 1908, "y": -172 },  // 58
+        { "x": 2010, "y": -260 },  // 59
+        { "x": 0, "y": -335, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 60
+        { "x": 0, "y": -1200, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 61
+        { "x": 0, "y": -1200, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 62
+        { "x": 0, "y": -1600, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 63
+        { "x": 0, "y": 335, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 64
+        { "x": 0, "y": 1200, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 65
+        { "x": 0, "y": 1200, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 66
+        { "x": 0, "y": 1600, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"] },  // 67
+        { "x": 1275, "y": 2.5, "cGroup": ["kick"] },  // 68
+        { "x": 1275, "y": -2.5, "cGroup": ["kick"] },  // 69
+        { "x": -1275, "y": 2.5, "cGroup": ["kick"] },  // 70
+        { "x": -1275, "y": -2.5, "cGroup": ["kick"] },  // 71
+        { "x": -1800, "y": 675, "cMask": ["c0"] },  // 72
+        { "x": -2300, "y": 675, "cMask": ["c0"], "cGroup": ["c0"] },  // 73
+        { "x": -1800, "y": -675, "cMask": ["c0"] },  // 74
+        { "x": -2300, "y": -675, "cMask": ["c0"], "cGroup": ["c0"] },  // 75
+        { "x": 1800, "y": 675, "cMask": ["c1"] },  // 76
+        { "x": 2300, "y": 675, "cMask": ["c1"], "cGroup": ["c1"] },  // 77
+        { "x": 1800, "y": -675, "cMask": ["c1"], "cGroup": ["c1"] },  // 78
+        { "x": 2300, "y": -675, "cMask": ["c1"], "cGroup": ["c1"] },  // 79
+        { "x": 1800, "y": -1200, "cGroup": ["kick"] },  // 80
+        { "x": 1800, "y": 1200, "cGroup": ["kick"] },  // 81
+        { "x": -1800, "y": -1200, "cGroup": ["kick"] },  // 82
+        { "x": -1800, "y": 1200, "cGroup": ["kick"] },  // 83
+        { "x": 1785, "y": 174, "cGroup": ["c2"] },  // 84
+        { "x": 1785, "y": -174, "cGroup": ["c2"] },  // 85
+        { "x": -1785, "y": 174, "cGroup": ["c3"] },  // 86
+        { "x": -1785, "y": -174, "cGroup": ["c3"] },  // 87
+        { "x": 2050, "y": -1259.86, "cGroup": ["kick"] },  // 88
+        { "x": 2050, "y": 1259.86, "cGroup": ["kick"] },  // 89
+        { "x": -2050, "y": -1259.86, "cGroup": ["kick"] },  // 90
+        { "x": -2050, "y": 1259.86, "cGroup": ["kick"] },  // 91
+        { "x": 2052, "y": -1261.86, "cGroup": ["kick"] },  // 92
+        { "x": 2052, "y": 1261.86, "cGroup": ["kick"] },  // 93
+        { "x": -2052, "y": -1261.86, "cGroup": ["kick"] },  // 94
+        { "x": -2052, "y": 1261.86, "cGroup": ["kick"] }  // 95
+      ],
+      "segments": [
+        { "v0": 0, "v1": 1, "curve": 180, "curveF": 6.123233995736766e-17, "cMask": ["red", "blue"], "cGroup": ["redKO", "kick"], "color": "C7E6BD" },  // 0
+        { "v0": 3, "v1": 2, "curve": 180, "curveF": 6.123233995736766e-17, "cMask": ["red", "blue"], "cGroup": ["blueKO", "kick"], "color": "C7E6BD" },  // 1
+        { "v0": 9, "v1": 8, "curve": 107, "curveF": 0.7399610750284877, "cMask": ["c1"], "color": "C7E6BD" },  // 2
+        { "v0": 10, "v1": 11, "curve": 107, "curveF": 0.7399610750284877, "cMask": ["c0"], "color": "C7E6BD" },  // 3
+        { "v0": 12, "v1": 13, "vis": false, "cMask": ["c0"], "color": "C7E6BD" },  // 4
+        { "v0": 14, "v1": 15, "vis": false, "cMask": ["c0"], "color": "C7E6BD" },  // 5
+        { "v0": 16, "v1": 17, "vis": false, "cMask": ["c1"], "color": "C7E6BD" },  // 6
+        { "v0": 18, "v1": 19, "vis": false, "cMask": ["c1"], "color": "C7E6BD" },  // 7
+        { "v0": 20, "v1": 21, "cGroup": ["kick"], "color": "C7E6BD" },  // 8
+        { "v0": 22, "v1": 23, "cGroup": ["kick"], "color": "C7E6BD" },  // 9
+        { "v0": 24, "v1": 25, "cGroup": ["kick"], "color": "C7E6BD" },  // 10
+        { "v0": 26, "v1": 27, "cGroup": ["kick"], "color": "C7E6BD" },  // 11
+        { "v0": 28, "v1": 29, "cGroup": ["kick"], "color": "C7E6BD" },  // 12
+        { "v0": 30, "v1": 31, "cGroup": ["kick"], "color": "C7E6BD" },  // 13
+        { "v0": 32, "v1": 33, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 14
+        { "v0": 35, "v1": 34, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 15
+        { "v0": 37, "v1": 36, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 16
+        { "v0": 38, "v1": 39, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 17
+        { "v0": 52, "v1": 53, "color": "FFFFFF" },  // 18
+        { "v0": 54, "v1": 55, "color": "FFFFFF" },  // 19
+        { "v0": 56, "v1": 57, "color": "FFFFFF" },  // 20
+        { "v0": 58, "v1": 59, "color": "FFFFFF" },  // 21
+        { "v0": 60, "v1": 61, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"], "color": "C7E6BD" },  // 22
+        { "v0": 62, "v1": 63, "vis": false, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"], "color": "transparent" },  // 23
+        { "v0": 64, "v1": 65, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"], "color": "C1E7C0" },  // 24
+        { "v0": 66, "v1": 67, "vis": false, "cMask": ["red", "blue"], "cGroup": ["redKO", "blueKO"], "color": "transparent" },  // 25
+        { "v0": 68, "v1": 69, "curve": 180, "curveF": 6.123233995736766e-17, "cGroup": ["kick"], "color": "C7E6BD" },  // 26
+        { "v0": 68, "v1": 69, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 27
+        { "v0": 68, "v1": 69, "cGroup": ["kick"], "color": "C7E6BD" },  // 28
+        { "v0": 69, "v1": 68, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 29
+        { "v0": 69, "v1": 68, "curve": 180, "curveF": 6.123233995736766e-17, "cGroup": ["kick"], "color": "C7E6BD" },  // 30
+        { "v0": 70, "v1": 71, "curve": 180, "curveF": 6.123233995736766e-17, "cGroup": ["kick"], "color": "C7E6BD" },  // 31
+        { "v0": 70, "v1": 71, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 32
+        { "v0": 70, "v1": 71, "cGroup": ["kick"], "color": "C7E6BD" },  // 33
+        { "v0": 71, "v1": 70, "curve": 89.99999999999999, "curveF": 1.0000000000000002, "cGroup": ["kick"], "color": "C7E6BD" },  // 34
+        { "v0": 71, "v1": 70, "curve": 180, "curveF": 6.123233995736766e-17, "cGroup": ["kick"], "color": "C7E6BD" },  // 35
+        { "v0": 72, "v1": 73, "vis": false, "cMask": ["c0"], "color": "transparent" },  // 36
+        { "v0": 74, "v1": 75, "vis": false, "cMask": ["c0"], "color": "transparent" },  // 37
+        { "v0": 76, "v1": 77, "vis": false, "cMask": ["c1"], "color": "transparent" },  // 38
+        { "v0": 78, "v1": 79, "vis": false, "cMask": ["c1"], "color": "transparent" },  // 39
+        { "v0": 80, "v1": 81, "cGroup": ["kick"], "color": "C7E6BD" },  // 40
+        { "v0": 82, "v1": 83, "cGroup": ["kick"], "color": "C7E6BD" },  // 41
+        { "v0": 80, "v1": 82, "cGroup": ["kick"], "color": "C7E6BD" },  // 42
+        { "v0": 81, "v1": 83, "cGroup": ["kick"], "color": "C7E6BD" },  // 43
+        { "v0": 5, "v1": 72, "cMask": ["c0"], "color": "C7E6BD" },  // 44
+        { "v0": 4, "v1": 74, "cMask": ["c0"], "color": "C7E6BD" },  // 45
+        { "v0": 6, "v1": 78, "cMask": ["c1"], "color": "C7E6BD" },  // 46
+        { "v0": 7, "v1": 76, "cMask": ["c1"], "color": "C7E6BD" },  // 47
+        { "v0": 48, "v1": 56, "bCoef": 1.1, "cMask": ["red", "blue", "ball"], "color": "FFFFFF" },  // 48
+        { "v0": 46, "v1": 58, "color": "FFFFFF" },  // 49
+        { "v0": 58, "v1": 56, "color": "FFFFFF" },  // 50
+        { "v0": 54, "v1": 40, "color": "FFFFFF" },  // 51
+        { "v0": 52, "v1": 42, "color": "FFFFFF" },  // 52
+        { "v0": 54, "v1": 52, "color": "FFFFFF" },  // 53
+        { "v0": 6, "v1": 8, "cMask": ["c1"], "color": "C7E6BD" },  // 54
+        { "v0": 9, "v1": 7, "cMask": ["c1"], "color": "C7E6BD" },  // 55
+        { "v0": 8, "v1": 9, "cGroup": ["kick"], "color": "C7E6BD" },  // 56
+        { "v0": 5, "v1": 11, "cMask": ["c0"], "color": "C7E6BD" },  // 57
+        { "v0": 10, "v1": 11, "cGroup": ["kick"], "color": "C7E6BD" },  // 58
+        { "v0": 10, "v1": 4, "cMask": ["c0"], "color": "C7E6BD" },  // 59
+        { "v0": 84, "v1": 85, "bCoef": 0, "vis": false, "cMask": ["c2"] },  // 60
+        { "v0": 86, "v1": 87, "bCoef": 0, "vis": false, "cMask": ["c3"] },  // 61
+        { "v0": 88, "v1": 89, "cGroup": ["kick"], "color": "43774E" },  // 62
+        { "v0": 90, "v1": 91, "cGroup": ["kick"], "color": "43774E" },  // 63
+        { "v0": 88, "v1": 90, "cGroup": ["kick"], "color": "43774E" },  // 64
+        { "v0": 89, "v1": 91, "cGroup": ["kick"], "color": "43774E" },  // 65
+        { "v0": 92, "v1": 93, "cGroup": ["kick"], "color": "43774E" },  // 66
+        { "v0": 94, "v1": 95, "cGroup": ["kick"], "color": "43774E" },  // 67
+        { "v0": 92, "v1": 94, "cGroup": ["kick"], "color": "43774E" },  // 68
+        { "v0": 93, "v1": 95, "cGroup": ["kick"], "color": "43774E" }  // 69
+      ],
+      "planes": [
+        { "normal": [0, 1], "dist": -1238.14, "bCoef": 0, "cMask": ["ball"] },  // 0
+        { "normal": [0, -1], "dist": -1238.14, "bCoef": 0, "cMask": ["ball"] },  // 1
+        { "normal": [-1, 0], "dist": -2300, "bCoef": 0, "cMask": ["ball"] },  // 2
+        { "normal": [1, 0], "dist": -2300, "bCoef": 0, "cMask": ["ball"] },  // 3
+        { "normal": [0, -1], "dist": -1459.86, "bCoef": 0 },  // 4
+        { "normal": [0, 1], "dist": -1659.86, "bCoef": 0 },  // 5
+        { "normal": [1, 0], "dist": -2150, "bCoef": 0 },  // 6
+        { "normal": [-1, 0], "dist": -2150, "bCoef": 0 },  // 7
+        { "normal": [0, 1], "dist": -1459.86, "bCoef": 0 }  // 8
+      ],
+      "goals": [
+        { "p0": [-1810, -170], "p1": [-1810, 170], "team": "red" },  // 0
+        { "p0": [1810, 170], "p1": [1810, -170], "team": "blue" }  // 1
+      ],
+      "playerPhysics": { "bCoef": 0.05, "acceleration": 0.119, "kickingAcceleration": 0.1 },
+      "discs": [
+        { "radius": 8, "bCoef": 0.2, "invMass": 1.65, "cGroup": ["ball", "kick", "score"] },  // 0
+        { "pos": [0, 9999], "radius": 50, "bCoef": 0, "invMass": 0, "color": "transparent", "cMask": ["red"], "cGroup": ["ball", "c2", "c3"] },  // 1
+        { "pos": [0, 9999], "radius": 17.5, "bCoef": 0, "invMass": 0, "color": "transparent", "cMask": ["red", "blue"], "cGroup": ["ball"] },  // 2
+        { "pos": [-1800, -172], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 3
+        { "pos": [-1800, 172], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 4
+        { "pos": [1800, 172], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 5
+        { "pos": [1800, -172], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 6
+        { "pos": [-2010, 260], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 7
+        { "pos": [2010, 260], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 8
+        { "pos": [-2010, -260], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 9
+        { "pos": [2010, -260], "radius": 5, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 10
+        { "pos": [-1800, 1200], "radius": 3, "bCoef": 1, "invMass": 0, "damping": 0, "color": "F89123", "cMask": ["ball"], "cGroup": ["wall"] },  // 11
+        { "pos": [-1800, -1200], "radius": 3, "bCoef": 1, "invMass": 0, "damping": 0, "color": "F89123", "cMask": ["ball"], "cGroup": ["wall"] },  // 12
+        { "pos": [1800, 1200], "radius": 3, "bCoef": 1, "invMass": 0, "damping": 0, "color": "F89123", "cMask": ["ball"], "cGroup": ["wall"] },  // 13
+        { "pos": [1800, -1200], "radius": 3, "bCoef": 1, "invMass": 0, "damping": 0, "color": "F89123", "cMask": ["ball"], "cGroup": ["wall"] },  // 14
+        { "pos": [-1908, -172], "radius": 3, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 15
+        { "pos": [-1908, 172], "radius": 3, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 16
+        { "pos": [1908, 172], "radius": 3, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 17
+        { "pos": [1908, -172], "radius": 3, "bCoef": 1.1, "invMass": 0, "damping": 0, "cMask": ["red", "blue", "ball"], "cGroup": ["wall"] },  // 18
+        { "pos": [9999, 9999], "radius": 0, "invMass": 0, "color": "54EC", "cMask": [], "cGroup": [] },  // 19
+        { "pos": [9999, -9999], "radius": 0, "invMass": 0, "color": "54EC", "cMask": [], "cGroup": [] },  // 20
+        { "pos": [-9999, 9999], "radius": 0, "invMass": 0, "color": "54EC", "cMask": [], "cGroup": [] },  // 21
+        { "pos": [-9999, -9999], "radius": 0, "invMass": 0, "color": "54EC", "cMask": [], "cGroup": [] },  // 22
+        { "pos": [0, 5.14], "radius": 0, "invMass": 1e+250, "color": "transparent", "cMask": [], "cGroup": [] },  // 23
+        { "pos": [-4.5, -2.6], "radius": 0, "invMass": 1e+250, "color": "transparent", "cMask": [], "cGroup": [] },  // 24
+        { "pos": [4.5, -2.6], "radius": 0, "invMass": 1e+250, "color": "transparent", "cMask": [], "cGroup": [] },  // 25
+        { "radius": 0, "invMass": 1e+250, "cMask": [], "cGroup": [] },  // 26
+        { "radius": 0, "invMass": 1e+250, "cMask": [], "cGroup": [] },  // 27
+        { "pos": [9990, -16], "radius": 2, "bCoef": 1, "damping": 1, "color": "0", "cMask": ["ball", "c1"], "cGroup": ["c0"] },  // 28
+        { "pos": [9990, -32], "radius": 0, "bCoef": 1, "invMass": 0, "damping": 1, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c1"] },  // 29
+        { "pos": [9990, 32], "radius": 0, "bCoef": 1, "invMass": 0, "damping": 1, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c1"] },  // 30
+        { "pos": [9990, -30], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 31
+        { "pos": [9990, -26], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 32
+        { "pos": [9990, -22], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 33
+        { "pos": [9990, -18], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 34
+        { "pos": [9990, -14], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 35
+        { "pos": [9990, -10], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 36
+        { "pos": [9990, -6], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 37
+        { "pos": [9990, -2], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 38
+        { "pos": [9990, 2], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 39
+        { "pos": [9990, 6], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 40
+        { "pos": [9990, 10], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 41
+        { "pos": [9990, 14], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 42
+        { "pos": [9990, 18], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 43
+        { "pos": [9990, 22], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 44
+        { "pos": [9990, 26], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] },  // 45
+        { "pos": [9990, 30], "radius": 0, "bCoef": 0, "invMass": 0, "damping": 0, "color": "0", "cMask": ["ball", "c0"], "cGroup": ["c2"] }  // 46
+      ],
+      "maxViewWidth": 3550,
+      "spawnDistance": 400,
+      "joints": [
+        { "d0": 19, "d1": 20, "length": 19998, "color": "ED6A5A" },  // 0
+        { "d0": 21, "d1": 22, "length": 19998, "color": "5995ED" },  // 1
+        { "d0": 0, "d1": 26, "length": 0, "color": "transparent" },  // 2
+        { "d0": 0, "d1": 27, "length": 0, "color": "transparent" },  // 3
+        { "d0": 0, "d1": 23, "length": 5.14, "color": "transparent" },  // 4
+        { "d0": 0, "d1": 24, "length": 5.14, "color": "transparent" },  // 5
+        { "d0": 0, "d1": 25, "length": 5.14, "color": "transparent" },  // 6
+        { "d0": 23, "d1": 24, "length": 8.902, "color": "transparent" },  // 7
+        { "d0": 23, "d1": 25, "length": 8.902, "color": "transparent" },  // 8
+        { "d0": 24, "d1": 25, "length": 8.902, "color": "transparent" },  // 9
+        { "d0": 29, "d1": 30, "length": 0, "color": "FF0000", "strength": 0 },  // 10
+        { "d0": 29, "d1": 31, "length": 0, "color": "FF1200", "strength": 0 },  // 11
+        { "d0": 31, "d1": 32, "length": 0, "color": "FF2400", "strength": 0 },  // 12
+        { "d0": 32, "d1": 33, "length": 0, "color": "FF4900", "strength": 0 },  // 13
+        { "d0": 33, "d1": 34, "length": 0, "color": "FF6D00", "strength": 0 },  // 14
+        { "d0": 34, "d1": 35, "length": 0, "color": "FF9200", "strength": 0 },  // 15
+        { "d0": 35, "d1": 36, "length": 0, "color": "FFB600", "strength": 0 },  // 16
+        { "d0": 36, "d1": 37, "length": 0, "color": "FFDB00", "strength": 0 },  // 17
+        { "d0": 37, "d1": 38, "length": 0, "color": "FFFF00", "strength": 0 },  // 18
+        { "d0": 38, "d1": 39, "length": 0, "color": "DBFF00", "strength": 0 },  // 19
+        { "d0": 39, "d1": 40, "length": 0, "color": "B6FF00", "strength": 0 },  // 20
+        { "d0": 40, "d1": 41, "length": 0, "color": "92FF00", "strength": 0 },  // 21
+        { "d0": 41, "d1": 42, "length": 0, "color": "6DFF00", "strength": 0 },  // 22
+        { "d0": 42, "d1": 43, "length": 0, "color": "49FF00", "strength": 0 },  // 23
+        { "d0": 43, "d1": 44, "length": 0, "color": "24FF00", "strength": 0 },  // 24
+        { "d0": 44, "d1": 45, "length": 0, "color": "12FF00", "strength": 0 },  // 25
+        { "d0": 45, "d1": 46, "length": 0, "color": "FF00", "strength": 0 },  // 26
+        { "d0": 46, "d1": 30, "length": 0, "color": "FF00", "strength": 0 }  // 27
+      ],
+      "redSpawnPoints": [[-930, 0], [-920, 50], [-920, -50], [-915, 100], [-915, -100], [-910, 150], [-910, -150], [-900, 200], [-900, -200], [-880, 250], [-880, -250], [-150, 1300]],
+      "blueSpawnPoints": [[930, 0], [920, 50], [920, -50], [915, 100], [915, -100], [910, 150], [910, -150], [900, 200], [900, -200], [880, 250], [880, -250], [150, 1300]],
+      "bg": { "type": "grass", "width": 2050, "height": 1259.86, "kickOffRadius": 2, "cornerRadius": 4, "color": "43774E" }
+    };
+  }
+})

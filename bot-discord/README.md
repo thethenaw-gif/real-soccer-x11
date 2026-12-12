@@ -1,5 +1,58 @@
 # Bot da sala x11 (estatísticas e GIFs dos lances)
 
+## Otimização de mídia e validação
+
+O modo somente MP4 tenta gerar diretamente o arquivo final, mantendo resolução, fps,
+`veryfast` e CRF 20. Quando o arquivo cabe no limite configurado, há uma codificação.
+Se não couber, o bot renderiza novamente a base CRF 12 e usa a sequência de compressão
+existente. Esse caso exige trabalho adicional para preservar a qualidade da fonte.
+GIFs desenham apenas sua janela; `gif+mp4` mantém uma base compartilhada para os dois.
+
+Para reproduzir as versões do `package-lock.json` deste bot, execute nesta pasta:
+
+```bash
+npm ci
+npm test
+```
+
+A suíte usa replay sintético, renderizador, Canvas e codecs reais, com texturas locais.
+Não faz login no Discord nem baixa recursos do HaxBall. Ela verifica resolução/fps,
+janelas, limite de tamanho, fallback com e sem gifsicle e liberação de recursos em erros.
+O FFmpeg vem do pacote opcional `ffmpeg-static` ou do sistema.
+
+O diagnóstico e os resultados da primeira etapa estão em [MAPEAMENTO.md](MAPEAMENTO.md).
+
+Para medir uma partida na VPS, adicione `"perfil": true` dentro de `gifs` no
+`config.json` e execute na pasta do bot:
+
+```bash
+/usr/bin/time -f 'CPU usuário %U s, sistema %S s, duração %e s' node clipes/testar.js partida.hbr2 lances.json
+```
+
+O perfil vem desligado. A linha `[perfil-replay]` registra o tempo para mapear a
+gravação. Cada `[perfil-clipe]` registra quadros enviados, tentativas de qualidade,
+bytes finais e se o MP4 direto exigiu nova renderização. Os tempos são de relógio.
+`campoMs`, `placarMs` (inclui marca d’água), `faixaMs` e `pixelsMs` detalham o tempo
+acumulado de cada parte nos quadros enviados. Canvas pode executar desenho pendente
+durante a extração de pixels. Esses tempos já estão incluídos em `desenhoMs`.
+`desenhoMs` mede desenho e extração dos pixels dos quadros de saída e está incluído
+em `renderComEncoderMs`, que também abrange a simulação, a câmera e a espera pelo
+FFmpeg. `conversaoMs` mede as conversões posteriores. Em caso de erro, as etapas
+interrompidas podem ficar com tempo zero. Para comparar CPU total antes/depois,
+repita com o perfil desligado, o mesmo replay e as texturas já em cache.
+
+### Comparar compressão na VPS
+Com o mesmo replay, lances, resolução, limite e `fpsVideo: 60`, execute o teste
+offline acima primeiro com os valores do exemplo e depois altere uma opção por vez em `gifs`:
+
+- `perdaInicialGif: 90` começa o gifsicle em 960 px/25 fps com perda 90. O padrão 60 preserva mais detalhes quando cabe. O fallback por FFmpeg funciona com ambos os valores.
+- `presetMp4Direto: "superfast"` experimenta uma codificação H.264 mais rápida só na tentativa direta. O padrão é `"veryfast"`. Um MP4 maior pode exigir outra renderização. Compare também `fallbackMp4`, o tamanho final e a aparência.
+
+Use `perfil: true` para ver as tentativas e os bytes enviados ao FFmpeg (`bytesPipe`).
+`escritaPipeMs` mede as chamadas síncronas de escrita e `esperaDrainMs` a espera posterior.
+Compare os segundos de CPU com o comando acima e as texturas já em cache. Conserve
+as saídas de cada execução separadamente, pois o teste reutiliza nomes em `gifs-teste/`.
+
 ## Como funciona
 
 1. No fim de cada partida, a sala manda uma **súmula** para um canal do Discord pelo webhook.

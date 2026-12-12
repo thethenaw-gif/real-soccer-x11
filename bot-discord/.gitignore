@@ -1,0 +1,2 @@
+# O bot tem instalação independente: fixe suas versões no repositório.
+!package-lock.json

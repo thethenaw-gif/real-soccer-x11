@@ -18,7 +18,19 @@ Object.assign(global.window, {
   devicePixelRatio: 1,
 });
 
-const API = require("node-haxball")();
+// O inicializador padrão carrega WebRTC para salas online. O worker usa só
+// a API de replay do node-haxball 2.3.1 e suas dependências de leitura.
+const core = require.resolve("node-haxball/src/api.js");
+const requireHaxball = require("node:module").createRequire(core);
+const API = require(core)({
+  setTimeout, clearTimeout, setInterval, clearInterval, console,
+  performance: require("node:perf_hooks").performance,
+  crypto: require("node:crypto").webcrypto,
+  requestAnimationFrame: (callback) => setTimeout(callback, 1000 / 60),
+  cancelAnimationFrame: clearTimeout,
+  JSON5: requireHaxball("json5"),
+  pako: requireHaxball("pako"),
+}, {});
 const { desenharPlacar } = require("./placar");
 const { desenharFaixa, fotoDoJogador } = require("./faixa");
 const RenderizadorPadrao = require("node-haxball/examples/renderers/defaultRenderer.js");
@@ -115,10 +127,16 @@ function abrir(bytes, opcoes) {
   // Desenha o quadro atual. dt = segundos desde o último quadro (para o "Red Scores!" animar no tempo certo).
   // gol (opcional): { info, t } = dados do gol e segundos desde que a bola entrou (a faixa de GOL aparece em t >= 0)
   const fotos = new WeakMap();
-  function desenhar(dt, gol) {
+  function desenhar(dt, gol, perfil) {
+    let inicio = perfil && performance.now();
     relogio += dt * 1000;
     if (cam) rend.setOrigin(cam);
     rend.render();
+    if (perfil) {
+      const agora = performance.now();
+      perfil.campoMs += agora - inicio;
+      inicio = agora;
+    }
     const ctx = canvas.getContext("2d");
     if (opcoes.placar === "simples") barraDePlacar(ctx, comPlacarTotal(leitor.state.gameState), opcoes.marca);
     else {
@@ -127,6 +145,11 @@ function abrir(bytes, opcoes) {
       if (gs) desenharPlacar(ctx, gs, relogioDoJogo(gs.timeElapsed), opcoes.placarTamanho || 0.2, golP);
       marcaDagua(ctx, opcoes.marca);
     }
+    if (perfil) {
+      const agora = performance.now();
+      perfil.placarMs += agora - inicio;
+      inicio = agora;
+    }
     if (gol && gol.t >= 0) {
       if (opcoes.placar === "simples") faixaDeGol(ctx, gol.info, gol.t);
       else {
@@ -134,6 +157,7 @@ function abrir(bytes, opcoes) {
         if (!fotos.has(gol.info)) fotos.set(gol.info, fotoDoJogador(leitor.state, gol.info.autor, gol.info.time));
         desenharFaixa(ctx, gol.info, gol.t, fotos.get(gol.info), opcoes.faixaTamanho || 1, opcoes.faixaTema || "claro");
       }
+      if (perfil) perfil.faixaMs += performance.now() - inicio;
     }
     return canvas;
   }
