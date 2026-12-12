@@ -32,6 +32,8 @@
     "animacaoGol": true,
     "alturaVideo": 1080,
     "fpsVideo": 60,
+    "perdaInicialGif": 60,
+    "presetMp4Direto": "veryfast",
     "limiteMB": 9.5
   }
 }

@@ -129,7 +129,7 @@ async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualid
     let fimEntrada;
     const { width: w, height: h } = r.canvas;
     await rodar(opcoes.ffmpegBin, ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${w}x${h}`, "-r", String(fps), "-i", "-",
-      "-c:v", "libx264", "-preset", "veryfast", "-crf", String(qualidadeFinal ? qualidadeFinal.crf : 12),
+      "-c:v", "libx264", "-preset", qualidadeFinal ? opcoes.presetMp4Direto : "veryfast", "-crf", String(qualidadeFinal ? qualidadeFinal.crf : 12),
       "-pix_fmt", "yuv420p", ...(qualidadeFinal ? ["-movflags", "+faststart"] : []), saida], async (stdin) => {
       stdin.on("error", () => {});
       for (let f = de; f <= ate; f++) {
@@ -148,7 +148,13 @@ async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualid
           perfil.desenhoMs += fim - inicioDesenho;
           perfil.framesEnviados++;
         }
-        if (!stdin.write(quadro)) {
+        const inicioEscrita = perfil && performance.now();
+        const aceito = stdin.write(quadro);
+        if (perfil) {
+          perfil.escritaPipeMs += performance.now() - inicioEscrita;
+          perfil.bytesPipe += quadro.byteLength;
+        }
+        if (!aceito) {
           const inicioEspera = perfil && performance.now();
           await once(stdin, "drain");
           if (perfil) perfil.esperaDrainMs += performance.now() - inicioEspera;
@@ -175,13 +181,14 @@ const filtroGif = (largura, fps, cores) => `fps=${fps},scale=${largura}:-1:flags
   `[a]palettegen=max_colors=${cores}:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`;
 
 // corte: ["-ss", início, "-t", duração] (em segundos) para usar só um pedaço do vídeo base
-async function virarGif(video, saida, limite, ffmpegBin, corte = [], perfil) {
+async function virarGif(video, saida, limite, ffmpegBin, corte, perfil, perdaInicial) {
   const gs = await acharGifsicle();
   if (gs) {
     const base = saida.replace(/\.gif$/, "-base.gif");
     let feito = "";
     try {
       for (const q of QUALIDADES_GIFSICLE) {
+        if (q.perda < perdaInicial) continue;
         const inicio = perfil && performance.now();
         if (perfil) perfil.tentativas++;
         const chave = `${q.largura}/${q.fps}`;
@@ -252,7 +259,9 @@ async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null) {
   const videoAntesGol = config.videoSegundosAntesDoGol ?? 8, videoDepoisGol = config.videoSegundosDepoisDoGol ?? 7;
   // Altura em que o MP4 é desenhado (1080 = Full HD; 720 deixa mais leve para a máquina). O GIF usa 540.
   const alturaVideo = [720, 1080].includes(config.alturaVideo) ? config.alturaVideo : 1080;
-  const opcoesVideo = { ...opcoes, altura: alturaVideo, largura: Math.round(alturaVideo * 16 / 9),
+  const perdaInicialGif = config.perdaInicialGif === 90 ? 90 : 60;
+  const presetMp4Direto = config.presetMp4Direto === "superfast" ? "superfast" : "veryfast";
+  const opcoesVideo = { ...opcoes, presetMp4Direto, altura: alturaVideo, largura: Math.round(alturaVideo * 16 / 9),
     zoom: opcoes.zoom * alturaVideo / 540 };          // mesmo pedaço do campo, só que com mais pixels
   const inicioMapa = medir && performance.now();
   const mapa = mapear(bytes, opcoes);
@@ -292,7 +301,7 @@ async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null) {
     const corte = (j) => ["-ss", ((j[0] - de) / 60).toFixed(3), "-t", ((j[1] - j[0]) / 60 + 0.001).toFixed(3)];
     const video = path.join(pasta, `lance-${i + 1}.mp4`), gif = path.join(pasta, `lance-${i + 1}.gif`);
     const bruto = path.join(pasta, `bruto-${i + 1}.mp4`);
-    const perfil = medir ? { formato, indice: p.indice ?? i, framesEnviados: 0, tentativas: 0, fallbackMp4: false,
+    const perfil = medir ? { formato, presetMp4Direto: formato === "mp4" ? presetMp4Direto : null, escritaPipeMs: 0, bytesPipe: 0, indice: p.indice ?? i, framesEnviados: 0, tentativas: 0, fallbackMp4: false,
       avancoCameraMs: 0, esperaDrainMs: 0, fimEncoderMs: 0, tentativasGif: [],
       campoMs: 0, placarMs: 0, faixaMs: 0, pixelsMs: 0, desenhoMs: 0, renderComEncoderMs: 0, conversaoMs: 0, bytesGif: 0, bytesMp4: 0, sucesso: false } : null;
     try {
@@ -321,7 +330,7 @@ async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null) {
           perfil.renderComEncoderMs += performance.now() - inicio;
           inicio = performance.now();
         }
-        q = formato === "mp4" ? null : await virarGif(bruto, gif, limite, opcoes.ffmpegBin, corte(jGif), perfil);
+        q = formato === "mp4" ? null : await virarGif(bruto, gif, limite, opcoes.ffmpegBin, corte(jGif), perfil, perdaInicialGif);
         if (comVideo || !q) {
           qv = await virarMp4(bruto, video, limite, opcoes.ffmpegBin, corte(comVideo ? jVideo : jGif), comVideo ? alturaVideo : opcoes.altura, perfil);
         }

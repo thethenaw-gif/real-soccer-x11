@@ -41,6 +41,18 @@ FFmpeg. `conversaoMs` mede as conversões posteriores. Em caso de erro, as etapa
 interrompidas podem ficar com tempo zero. Para comparar CPU total antes/depois,
 repita com o perfil desligado, o mesmo replay e as texturas já em cache.
 
+### Comparar compressão na VPS
+Com o mesmo replay, lances, resolução, limite e `fpsVideo: 60`, execute o teste
+offline acima primeiro com os valores do exemplo e depois altere uma opção por vez em `gifs`:
+
+- `perdaInicialGif: 90` começa o gifsicle em 960 px/25 fps com perda 90. O padrão 60 preserva mais detalhes quando cabe. O fallback por FFmpeg funciona com ambos os valores.
+- `presetMp4Direto: "superfast"` experimenta uma codificação H.264 mais rápida só na tentativa direta. O padrão é `"veryfast"`. Um MP4 maior pode exigir outra renderização. Compare também `fallbackMp4`, o tamanho final e a aparência.
+
+Use `perfil: true` para ver as tentativas e os bytes enviados ao FFmpeg (`bytesPipe`).
+`escritaPipeMs` mede as chamadas síncronas de escrita e `esperaDrainMs` a espera posterior.
+Compare os segundos de CPU com o comando acima e as texturas já em cache. Conserve
+as saídas de cada execução separadamente, pois o teste reutiliza nomes em `gifs-teste/`.
+
 ## Como funciona
 
 1. No fim de cada partida, a sala manda uma **súmula** para um canal do Discord pelo webhook.

@@ -133,7 +133,7 @@ function decodificar(arquivo) {
 for (const [altura, fps] of [[720, 30], [1080, 60]]) {
   test(`MP4 ${altura}p/${fps} fps é entregue em uma codificação`, { timeout: 30000 }, async (t) => {
     const a = ambiente(t), entregues = [];
-    const [c] = await a.gerar({ alturaVideo: altura, fpsVideo: fps }, lances(), (c) => entregues.push(c));
+    const [c] = await a.gerar({ alturaVideo: altura, fpsVideo: fps, presetMp4Direto: fps === 60 ? "superfast" : "veryfast" }, lances(), (c) => entregues.push(c));
     assert.ok(c.video, c.erro);
     assert.equal(c.indice, 7);
     assert.equal(entregues.length, 1);
@@ -141,6 +141,7 @@ for (const [altura, fps] of [[720, 30], [1080, 60]]) {
     assert.equal(c.qualidadeVideo.crf, 20);
     assert.ok(c.qualidadeVideo.tamanho <= 9.5 * 1024 * 1024);
     assert.equal(a.processos.length, 1);
+    assert.ok(a.processos[0].args.includes(fps === 60 ? "superfast" : "veryfast"));
     assert.ok(a.processos[0].args.includes("+faststart"));
     const d = decodificar(c.video);
     assert.match(d.texto, new RegExp(`#dimensions 0: ${Math.round(altura * 16 / 9)}x${altura}`));
@@ -252,6 +253,8 @@ test("perfil mede uma renderização direta", async (t) => {
   assert.ok(registro("[perfil-replay]").mapaMs >= 0);
   const m = registro("[perfil-clipe]");
   assert.equal(m.framesEnviados, 13);
+  assert.equal(m.bytesPipe, 1280 * 720 * 4 * 13);
+  assert.ok(m.escritaPipeMs >= 0);
   assert.equal(m.bytesMp4, fs.statSync(c.video).size);
   assert.equal(m.tentativas, 1);
   assert.equal(m.fallbackMp4, false);
@@ -290,4 +293,16 @@ test("perfil registra tamanho e duração do GIF entregue", async (t) => {
   assert.equal(ultima.bytes, fs.statSync(c.gif).size);
   assert.ok(ultima.coube && ultima.bytes <= ultima.limiteBytes);
   assert.ok(ultima.duracaoMs > 0 && ultima.duracaoMs <= m.conversaoMs);
+});
+
+test("GIF pode começar em perda 90", async (t) => {
+  let bin;
+  try { bin = (await import("gifsicle")).default; } catch { /* opcional */ }
+  if (!bin || !fs.existsSync(bin)) return t.skip("gifsicle indisponível");
+  const a = ambiente(t);
+  const [c] = await a.gerar({ formatoGol: "gif", perdaInicialGif: 90 });
+  assert.ok(c.gif, c.erro);
+  assert.equal(c.qualidade.perda, 90);
+  assert.deepEqual(a.processos.filter((p) => p.programa === bin)
+    .map((p) => p.args.find((arg) => arg.startsWith("--lossy="))), ["--lossy=90"]);
 });
