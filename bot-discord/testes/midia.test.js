@@ -258,6 +258,9 @@ test("perfil mede uma renderização direta", async (t) => {
   assert.ok(m.desenhoMs > 0 && m.desenhoMs <= m.renderComEncoderMs);
   for (const etapa of ["campoMs", "placarMs", "faixaMs", "pixelsMs"]) assert.ok(m[etapa] > 0, etapa);
   assert.ok(m.campoMs + m.placarMs + m.faixaMs + m.pixelsMs <= m.desenhoMs);
+  assert.ok(m.avancoCameraMs > 0 && m.fimEncoderMs > 0);
+  assert.ok(m.esperaDrainMs >= 0);
+  assert.ok(m.avancoCameraMs + m.desenhoMs + m.esperaDrainMs + m.fimEncoderMs <= m.renderComEncoderMs);
   assert.equal(m.conversaoMs, 0);
 });
 
@@ -274,4 +277,17 @@ test("o worker de replay inicia sem carregar WebRTC", () => {
   `;
   const r = spawnSync(process.execPath, ["-e", script, worker], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
+});
+
+test("perfil registra tamanho e duração do GIF entregue", async (t) => {
+  const a = ambiente(t, { semGifsicle: true }), logs = [];
+  t.mock.method(console, "log", (tag, json) => logs.push([tag, json]));
+  const [c] = await a.gerar({ formatoGol: "gif", perfil: true });
+  const m = JSON.parse(logs.find(([tag]) => tag === "[perfil-clipe]")[1]);
+  assert.equal(m.tentativasGif.length, m.tentativas);
+  const ultima = m.tentativasGif.at(-1);
+  assert.equal(ultima.motor, "ffmpeg");
+  assert.equal(ultima.bytes, fs.statSync(c.gif).size);
+  assert.ok(ultima.coube && ultima.bytes <= ultima.limiteBytes);
+  assert.ok(ultima.duracaoMs > 0 && ultima.duracaoMs <= m.conversaoMs);
 });

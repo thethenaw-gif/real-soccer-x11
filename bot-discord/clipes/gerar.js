@@ -126,14 +126,17 @@ async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualid
     r.irPara(ini);
     r.centralizar();
     for (let f = ini + 1; f < de; f++) { r.irPara(f); r.moverCamera(); if (f % passo === 0) r.desenhar(1 / fps); }
+    let fimEntrada;
     const { width: w, height: h } = r.canvas;
     await rodar(opcoes.ffmpegBin, ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${w}x${h}`, "-r", String(fps), "-i", "-",
       "-c:v", "libx264", "-preset", "veryfast", "-crf", String(qualidadeFinal ? qualidadeFinal.crf : 12),
       "-pix_fmt", "yuv420p", ...(qualidadeFinal ? ["-movflags", "+faststart"] : []), saida], async (stdin) => {
       stdin.on("error", () => {});
       for (let f = de; f <= ate; f++) {
+        const inicioAvanco = perfil && performance.now();
         r.irPara(f);
         r.moverCamera();
+        if (perfil) perfil.avancoCameraMs += performance.now() - inicioAvanco;
         if ((f - de) % passo) continue;
         const inicioDesenho = perfil && performance.now();
         const canvas = r.desenhar(1 / fps, gol ? { info: gol.info, t: (f - gol.frame) / 60 } : null, perfil);
@@ -145,10 +148,16 @@ async function gravarVideo(bytes, de, ate, opcoes, saida, fps, gol, mapa, qualid
           perfil.desenhoMs += fim - inicioDesenho;
           perfil.framesEnviados++;
         }
-        if (!stdin.write(quadro)) await once(stdin, "drain");
+        if (!stdin.write(quadro)) {
+          const inicioEspera = perfil && performance.now();
+          await once(stdin, "drain");
+          if (perfil) perfil.esperaDrainMs += performance.now() - inicioEspera;
+        }
       }
+      if (perfil) fimEntrada = performance.now();
       stdin.end();
     });
+    if (perfil) perfil.fimEncoderMs += performance.now() - fimEntrada;
   } finally {
     r.fechar();
   }
@@ -173,11 +182,15 @@ async function virarGif(video, saida, limite, ffmpegBin, corte = [], perfil) {
     let feito = "";
     try {
       for (const q of QUALIDADES_GIFSICLE) {
+        const inicio = perfil && performance.now();
         if (perfil) perfil.tentativas++;
         const chave = `${q.largura}/${q.fps}`;
         if (chave !== feito) { await rodar(ffmpegBin, [...corte, "-i", video, "-vf", filtroGif(q.largura, q.fps, 256), "-loop", "0", base]); feito = chave; }
+        const fimBase = perfil && performance.now();
         await executar(gs, ["-O2", `--lossy=${q.perda}`, "-o", saida, base]);
         const tamanho = fs.statSync(saida).size;
+        if (perfil) perfil.tentativasGif.push({ motor: "gifsicle", ...q, bytes: tamanho, limiteBytes: limite,
+          baseMs: fimBase - inicio, duracaoMs: performance.now() - inicio, coube: tamanho <= limite });
         if (tamanho <= limite) return { tamanho, ...q };
       }
     } catch (e) {
@@ -187,9 +200,12 @@ async function virarGif(video, saida, limite, ffmpegBin, corte = [], perfil) {
     }
   }
   for (const q of QUALIDADES) {
+    const inicio = perfil && performance.now();
     if (perfil) perfil.tentativas++;
     await rodar(ffmpegBin, [...corte, "-i", video, "-vf", filtroGif(q.largura, q.fps, q.cores), "-loop", "0", saida]);
     const tamanho = fs.statSync(saida).size;
+    if (perfil) perfil.tentativasGif.push({ motor: "ffmpeg", ...q, bytes: tamanho, limiteBytes: limite,
+      duracaoMs: performance.now() - inicio, coube: tamanho <= limite });
     if (tamanho <= limite) return { tamanho, ...q };
   }
   return null;                        // nem o menor coube
@@ -277,6 +293,7 @@ async function gerarClipes(bytes, lances, config = {}, aoFicarPronto = null) {
     const video = path.join(pasta, `lance-${i + 1}.mp4`), gif = path.join(pasta, `lance-${i + 1}.gif`);
     const bruto = path.join(pasta, `bruto-${i + 1}.mp4`);
     const perfil = medir ? { formato, indice: p.indice ?? i, framesEnviados: 0, tentativas: 0, fallbackMp4: false,
+      avancoCameraMs: 0, esperaDrainMs: 0, fimEncoderMs: 0, tentativasGif: [],
       campoMs: 0, placarMs: 0, faixaMs: 0, pixelsMs: 0, desenhoMs: 0, renderComEncoderMs: 0, conversaoMs: 0, bytesGif: 0, bytesMp4: 0, sucesso: false } : null;
     try {
       const fps = formato === "gif" ? 30 : (config.fpsVideo === 30 ? 30 : 60);

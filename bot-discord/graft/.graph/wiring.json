@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 155,
-    "edgeCount": 335,
+    "nodeCount": 156,
+    "edgeCount": 337,
     "languages": [
       "javascript"
     ],
@@ -598,12 +598,12 @@
       "name": "faixa.js",
       "kind": "file",
       "path": "clipes/faixa.js",
-      "span": "L1-L257",
+      "span": "L1-L269",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "9632c27c6c87b25f5edb7d88363eaa8dba546267a24bbeb7388ea8c9ccc73bba",
-      "chars": 13323,
+      "body_hash": "3ea70037ddecabe6a5bd87bac730806c184b89e0eb0f14ec10e0371d650fdc7f",
+      "chars": 13881,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -627,11 +627,11 @@
       "name": "desenharFaixa",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L78-L202",
+      "span": "L98-L213",
       "signature": "function desenharFaixa(ctx, info, t, jogador, tamanho = 1, tema = \"claro\")",
       "exported": false,
       "origin": "ast",
-      "body_hash": "20e735c45806ea07d0bf3def876247b8e819a63540bd92479d3e6d255e4ea526",
+      "body_hash": "845c8ce09af975869a22ffdfc39bf27514cad0141cd568050b04fe5680ffa383",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -641,7 +641,7 @@
       "name": "forma",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L118-L118",
+      "span": "L129-L129",
       "signature": "forma = ()",
       "exported": false,
       "origin": "ast",
@@ -655,7 +655,7 @@
       "name": "rgba",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L110-L110",
+      "span": "L121-L121",
       "signature": "rgba = (a)",
       "exported": false,
       "origin": "ast",
@@ -725,11 +725,11 @@
       "name": "letrasAnim",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L210-L227",
+      "span": "L221-L239",
       "signature": "function letrasAnim(ctx, p, x, y, cor, anim)",
       "exported": false,
       "origin": "ast",
-      "body_hash": "04c1edc12e919e9687507456839cff22c1a9ac3f8cce70126fe2e2ba0de624ef",
+      "body_hash": "fa41a8def558071862bda6ce38abad2b488c0b619619486552024b383827fd14",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -753,7 +753,7 @@
       "name": "misturar",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L205-L205",
+      "span": "L216-L216",
       "signature": "misturar = (a, b, m)",
       "exported": false,
       "origin": "ast",
@@ -781,7 +781,7 @@
       "name": "onda",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L207-L207",
+      "span": "L218-L218",
       "signature": "onda = (t, i, passo, dura = 0.36)",
       "exported": false,
       "origin": "ast",
@@ -795,11 +795,25 @@
       "name": "placarVirando",
       "kind": "function",
       "path": "clipes/faixa.js",
-      "span": "L230-L254",
+      "span": "L242-L266",
       "signature": "function placarVirando(ctx, p, r, b, time, corPlacar, xd, y, t)",
       "exported": false,
       "origin": "ast",
       "body_hash": "30a6d10f43c12af88dbe19fc723fa620373dd0da5723bf5a5b2e479601a26e8c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "clipes/faixa.js#prepararTextos",
+      "name": "prepararTextos",
+      "kind": "function",
+      "path": "clipes/faixa.js",
+      "span": "L78-L94",
+      "signature": "function prepararTextos(ctx, info, time, escala)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2c5d73a673af4afba15d20afc47f3a697dd7b0fe7d8ff97e97ab653c67b8f525",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -2917,6 +2931,12 @@
     },
     {
       "source": "clipes/faixa.js",
+      "target": "clipes/faixa.js#prepararTextos",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "clipes/faixa.js",
       "target": "clipes/faixa.js#preparoTexto",
       "relation": "contains",
       "confidence": "extracted"
@@ -2995,7 +3015,7 @@
     },
     {
       "source": "clipes/faixa.js#desenharFaixa",
-      "target": "clipes/faixa.js#preparoTexto",
+      "target": "clipes/faixa.js#prepararTextos",
       "relation": "calls",
       "confidence": "extracted"
     },
@@ -3076,6 +3096,12 @@
       "target": "clipes/placar.js#fonte",
       "relation": "calls",
       "confidence": "inferred"
+    },
+    {
+      "source": "clipes/faixa.js#prepararTextos",
+      "target": "clipes/faixa.js#preparoTexto",
+      "relation": "calls",
+      "confidence": "extracted"
     },
     {
       "source": "clipes/faixa.js#preparoTexto",
